@@ -1,0 +1,380 @@
+{
+  "projects": [
+    {
+      "id": 1,
+      "city": "almaty",
+      "name": "Arena City Balance",
+      "developer": "BI Group",
+      "address": "Алатау ауданы, Ғажайып шағын ауданы",
+      "completion": "2027 ж. III тоқсан",
+      "price": "32,6 млн ₸ бастап",
+      "details": "1 бөлме, 43,65 м² бастап",
+      "source": "https://bi.group/ru/special/kvartiry-v-almaty/gotovoe"
+    },
+    {
+      "id": 2,
+      "city": "almaty",
+      "name": "Arena City Sport",
+      "developer": "BI Group",
+      "address": "Момышұлы көшесі, 11/14а",
+      "completion": "2027 ж. IV тоқсан",
+      "price": "33,4 млн ₸ бастап",
+      "details": "2 бөлме, 44,77 м² бастап",
+      "source": "https://bi.group/ru/special/kvartiry-v-almaty/gotovoe"
+    },
+    {
+      "id": 3,
+      "city": "almaty",
+      "name": "Dream City Family",
+      "developer": "BI Group",
+      "address": "Қайрат шағын ауданы, 135",
+      "completion": "2027 ж. II тоқсан",
+      "price": "37,9 млн ₸ бастап",
+      "details": "2 бөлме, 44,59 м² бастап",
+      "source": "https://bi.group/ru/landing/dreamcity-family"
+    },
+    {
+      "id": 4,
+      "city": "almaty",
+      "name": "Arena City Park",
+      "developer": "BI Group",
+      "address": "Момышұлы мен Мөңке би көшелерінің қиылысы",
+      "completion": "2027 ж. III тоқсан",
+      "price": "35,4 млн ₸ бастап",
+      "details": "2 бөлме, 48,5 м² бастап",
+      "source": "https://bi.group/ru/special/kvartiry-v-almaty/gotovoe"
+    },
+    {
+      "id": 5,
+      "city": "astana",
+      "name": "Lavita City",
+      "developer": "BI Group",
+      "address": "Е111 және Е826 көшелерінің қиылысы",
+      "completion": "2027 ж. II тоқсан",
+      "price": "18,0 млн ₸ бастап",
+      "details": "Пәтер нұсқаларын компания сайтынан қараңыз",
+      "source": "https://bi.group/ru/special/kvartiry-v-astane/30mln"
+    },
+    {
+      "id": 6,
+      "city": "astana",
+      "name": "PARKLAND",
+      "developer": "BI Group",
+      "address": "Көктал саябағы маңы",
+      "completion": "2027 ж. II тоқсан",
+      "price": "19,9 млн ₸ бастап",
+      "details": "1 бөлме, 27,92 м² бастап",
+      "source": "https://bi.group/ru/special/kvartiry-v-astane/30mln"
+    },
+    {
+      "id": 7,
+      "city": "astana",
+      "name": "Riverland",
+      "developer": "BI Group",
+      "address": "Е. Серкебаев көшесі",
+      "completion": "2027 ж. II тоқсан",
+      "price": "17,2 млн ₸ бастап",
+      "details": "1 бөлме, 28,43 м² бастап",
+      "source": "https://bi.group/ru/special/kvartiry-v-astane/30mln"
+    },
+    {
+      "id": 8,
+      "city": "astana",
+      "name": "Bosaga",
+      "developer": "BI Group",
+      "address": "Ұлы Дала даңғылы бойында",
+      "completion": "2027 ж. II тоқсан",
+      "price": "23,3 млн ₸ бастап",
+      "details": "Пәтер нұсқаларын компания сайтынан қараңыз",
+      "source": "https://bi.group/ru/special/kvartiry-v-astane/30mln"
+    },
+    {
+      "id": 9,
+      "city": "kyzylorda",
+      "name": "Syr-Samaly",
+      "developer": "Altyn land (әкімдік дерегі)",
+      "address": "Тәуелсіздік пен Мұратбаев көшелерінің қиылысы",
+      "completion": "Нақтылау қажет",
+      "price": "Нақтылау қажет",
+      "details": "Каталогта салынып жатқан деп көрсетілген",
+      "source": "https://krisha.kz/complex/search/kyzylorda/"
+    },
+    {
+      "id": 10,
+      "city": "kyzylorda",
+      "name": "Ақ-Баян",
+      "developer": "Компанияны нақтылау қажет",
+      "address": "Желтоқсан көшесі, 3",
+      "completion": "Нақтылау қажет",
+      "price": "Нақтылау қажет",
+      "details": "Каталогта салынып жатқан деп көрсетілген",
+      "source": "https://krisha.kz/complex/search/kyzylorda/"
+    },
+    {
+      "id": 11,
+      "city": "kyzylorda",
+      "name": "Жаппасбай батыр көшесіндегі үй",
+      "developer": "Компанияны нақтылау қажет",
+      "address": "Жаппасбай батыр көшесі, 76",
+      "completion": "Нақтылау қажет",
+      "price": "Нақтылау қажет",
+      "details": "Каталогта салынып жатқан деп көрсетілген",
+      "source": "https://krisha.kz/complex/search/kyzylorda/"
+    },
+    {
+      "id": 12,
+      "city": "kyzylorda",
+      "name": "Демесінов көшесіндегі үй",
+      "developer": "Компанияны нақтылау қажет",
+      "address": "Демесінов көшесі, 77",
+      "completion": "Нақтылау қажет",
+      "price": "Нақтылау қажет",
+      "details": "Каталогта салынып жатқан деп көрсетілген",
+      "source": "https://krisha.kz/complex/search/kyzylorda/"
+    },
+    {
+      "id": 13,
+      "city": "kyzylorda",
+      "name": "Құралай",
+      "developer": "Компанияны нақтылау қажет",
+      "address": "Желтоқсан көшесі, 11в",
+      "completion": "Нақтылау қажет",
+      "price": "Нақтылау қажет",
+      "details": "Каталогта салынып жатқан деп көрсетілген",
+      "source": "https://krisha.kz/complex/search/kyzylorda/"
+    }
+  ],
+  "prices": [
+    {
+      "city": "Семей",
+      "new_price": 475795,
+      "resale_price": 469932
+    },
+    {
+      "city": "Көкшетау",
+      "new_price": 376843,
+      "resale_price": 393309
+    },
+    {
+      "city": "Ақтөбе",
+      "new_price": 372750,
+      "resale_price": 373563
+    },
+    {
+      "city": "Қонаев",
+      "new_price": 474766,
+      "resale_price": 463037
+    },
+    {
+      "city": "Атырау",
+      "new_price": 553394,
+      "resale_price": 523749
+    },
+    {
+      "city": "Орал",
+      "new_price": 349668,
+      "resale_price": 393344
+    },
+    {
+      "city": "Тараз",
+      "new_price": 422537,
+      "resale_price": 350755
+    },
+    {
+      "city": "Талдықорған",
+      "new_price": 484558,
+      "resale_price": 423078
+    },
+    {
+      "city": "Қарағанды",
+      "new_price": 401945,
+      "resale_price": 411181
+    },
+    {
+      "city": "Қостанай",
+      "new_price": 451351,
+      "resale_price": 449743
+    },
+    {
+      "city": "Қызылорда",
+      "new_price": 413009,
+      "resale_price": 346276
+    },
+    {
+      "city": "Ақтау",
+      "new_price": 474849,
+      "resale_price": 353675
+    },
+    {
+      "city": "Павлодар",
+      "new_price": 509261,
+      "resale_price": 469203
+    },
+    {
+      "city": "Петропавл",
+      "new_price": 413147,
+      "resale_price": 428544
+    },
+    {
+      "city": "Түркістан",
+      "new_price": 421478,
+      "resale_price": 391922
+    },
+    {
+      "city": "Жезқазған",
+      "new_price": 473151,
+      "resale_price": 386967
+    },
+    {
+      "city": "Өскемен",
+      "new_price": 526138,
+      "resale_price": 424398
+    },
+    {
+      "city": "Астана",
+      "new_price": 746490,
+      "resale_price": 742709
+    },
+    {
+      "city": "Алматы",
+      "new_price": 746673,
+      "resale_price": 756330
+    },
+    {
+      "city": "Шымкент",
+      "new_price": 544641,
+      "resale_price": 479879
+    }
+  ],
+  "pricesPeriod": "2026-10",
+  "listings": [
+    {
+      "city": "Астана",
+      "price": 24000000,
+      "area": 52,
+      "rooms": 2,
+      "floor": 1,
+      "floors": 12,
+      "source": "https://krisha.kz/a/show/1010857283",
+      "captured_at": "2026-11-21"
+    },
+    {
+      "city": "Алматы",
+      "price": 36000000,
+      "area": 46,
+      "rooms": 2,
+      "floor": 1,
+      "floors": 4,
+      "source": "https://krisha.kz/a/show/1015938770",
+      "captured_at": "2026-11-21"
+    },
+    {
+      "city": "Алматы",
+      "price": 49950000,
+      "area": 97,
+      "rooms": 3,
+      "floor": 5,
+      "floors": 9,
+      "source": "https://krisha.kz/a/show/1017070552",
+      "captured_at": "2026-11-21"
+    },
+    {
+      "city": "Алматы",
+      "price": 28500000,
+      "area": 44,
+      "rooms": 2,
+      "floor": 7,
+      "floors": 12,
+      "source": "https://krisha.kz/a/show/1017039378",
+      "captured_at": "2026-11-21"
+    },
+    {
+      "city": "Астана",
+      "price": 30000000,
+      "area": 39.8,
+      "rooms": 1,
+      "floor": 5,
+      "floors": 6,
+      "source": "https://krisha.kz/a/show/1017451526",
+      "captured_at": "2026-11-21"
+    },
+    {
+      "city": "Алматы",
+      "price": 26000000,
+      "area": 43,
+      "rooms": 1,
+      "floor": 5,
+      "floors": 5,
+      "source": "https://krisha.kz/a/show/699993518",
+      "captured_at": "2026-11-21"
+    },
+    {
+      "city": "Астана",
+      "price": 28900000,
+      "area": 58.7,
+      "rooms": 2,
+      "floor": 5,
+      "floors": 12,
+      "source": "https://krisha.kz/a/show/1015586662",
+      "captured_at": "2026-11-21"
+    },
+    {
+      "city": "Астана",
+      "price": 36500000,
+      "area": 48.1,
+      "rooms": 2,
+      "floor": 4,
+      "floors": 9,
+      "source": "https://krisha.kz/a/show/1015153601",
+      "captured_at": "2026-11-21"
+    },
+    {
+      "city": "Қызылорда",
+      "price": 46500000,
+      "area": 85,
+      "rooms": 3,
+      "floor": 1,
+      "floors": 3,
+      "source": "https://krisha.kz/a/show/1015924070",
+      "captured_at": "2026-11-19"
+    },
+    {
+      "city": "Қызылорда",
+      "price": 16000000,
+      "area": 74,
+      "rooms": 4,
+      "floor": 4,
+      "floors": 5,
+      "source": "https://krisha.kz/a/show/1014988356",
+      "captured_at": "2026-11-19"
+    },
+    {
+      "city": "Қызылорда",
+      "price": 21000000,
+      "area": 68,
+      "rooms": 2,
+      "floor": 4,
+      "floors": 5,
+      "source": "https://krisha.kz/a/show/1015602592",
+      "captured_at": "2026-11-19"
+    },
+    {
+      "city": "Қызылорда",
+      "price": 20000000,
+      "area": 81,
+      "rooms": 3,
+      "floor": 5,
+      "floors": 5,
+      "source": "https://krisha.kz/a/show/1016268398",
+      "captured_at": "2026-11-19"
+    }
+  ],
+  "pricesVerification": {
+    "source": "https://stat.gov.kz/api/iblock/element/304943/file/kk/",
+    "sourcePage": "https://stat.gov.kz/industries/economy/prices/spreadsheets/?name=19171",
+    "published": "2026-11-09",
+    "version": "bns-2026-10-20261123",
+    "period": "2026-10",
+    "checked": "2026-11-23"
+  }
+}

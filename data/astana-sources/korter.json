@@ -1,0 +1,5778 @@
+{
+  "checkedAt": "2026-12-12",
+  "projects": [
+    {
+      "id": "korter-2594",
+      "sourceId": 2594,
+      "name": "ЖК Europe City",
+      "address": "ул. Акмешит, 1, блок 1-7",
+      "lat": 51.12042629,
+      "lng": 71.42416339,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "elite",
+      "developers": [
+        "Orda Invest"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-europe-city-нур-султан-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-europe-city-нур-султан-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D1%8D%D0%BB%D0%B8%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-2368",
+      "sourceId": 2368,
+      "name": "ЖК Akbulak Riviera",
+      "address": "ул. Амман, 21",
+      "lat": 51.14811169,
+      "lng": 71.44312623,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "elite",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Алматинский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-akbulak-riviera-нур-султан-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-akbulak-riviera-нур-султан-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D1%8D%D0%BB%D0%B8%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-1554",
+      "sourceId": 1554,
+      "name": "КГ Tumar Grand Village",
+      "address": "ул. Фариза Онгарсынова, стр. 1-26",
+      "lat": 51.07457222,
+      "lng": 71.46775961,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "elite",
+      "developers": [
+        "Remstroy Almaty"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/кг-tumar-grand-village-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/кг-tumar-grand-village-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D1%8D%D0%BB%D0%B8%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-2643",
+      "sourceId": 2643,
+      "name": "Таунхаусы Nura Elite",
+      "address": "ул. Е 918, 1-24, ул. Е 919, 1-23",
+      "lat": 51.06053101,
+      "lng": 71.43674888,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "elite",
+      "developers": [
+        "MM Group"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/nura-elite-нур-султан-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/nura-elite-нур-султан-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D1%8D%D0%BB%D0%B8%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-890",
+      "sourceId": 890,
+      "name": "ЖК Golden Residence",
+      "address": "ул. Сагадата Нурмагамбетова, 32/1",
+      "lat": 51.12382893,
+      "lng": 71.4881444,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "elite",
+      "developers": [
+        "Асем Кала"
+      ],
+      "district": "Алматинский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-golden-residence-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-golden-residence-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D1%8D%D0%BB%D0%B8%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3895",
+      "sourceId": 3895,
+      "name": "ЖК LaVie",
+      "address": "просп. Ракымжан Кошкарбаев, 1",
+      "lat": 51.12977797,
+      "lng": 71.46284133,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "elite",
+      "developers": [
+        "Orda Invest"
+      ],
+      "district": "Алматинский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-lavie-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-lavie-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D1%8D%D0%BB%D0%B8%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3940",
+      "sourceId": 3940,
+      "name": "Коттеджный городок Saranda Park",
+      "address": "просп. Улы Дала",
+      "lat": 51.09277119,
+      "lng": 71.46672612,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "business",
+      "developers": [
+        "Mabetex Group"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/коттеджныи-городок-saranda-park-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/коттеджныи-городок-saranda-park-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4438",
+      "sourceId": 4438,
+      "name": "МЖК Aston Park",
+      "address": "ул. Е 669, уч. 34",
+      "lat": null,
+      "lng": null,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "elite",
+      "developers": [
+        "BAZIS-А"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/мжк-aston-park-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/мжк-aston-park-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D1%8D%D0%BB%D0%B8%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3715",
+      "sourceId": 3715,
+      "name": "GreenLine. Headliner Exclusive",
+      "address": "ул. Толе би, 52, 54, 54/1",
+      "lat": 51.1344055,
+      "lng": 71.39930882,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "business",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/greenline-headliner-exclusive-astana",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/greenline-headliner-exclusive-astana",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4008",
+      "sourceId": 4008,
+      "name": "Nexpo Classic Style",
+      "address": "ул Турар Рыскулов, 1/1",
+      "lat": 51.08683231,
+      "lng": 71.40619444,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "business",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/nexpo-classic-style-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/nexpo-classic-style-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3810",
+      "sourceId": 3810,
+      "name": "ЖК Tumar Club",
+      "address": "​ул. Анет баба, 4",
+      "lat": 51.1327941,
+      "lng": 71.38482355,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "business",
+      "developers": [
+        "Tumar Group"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-tumar-club-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-tumar-club-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3026",
+      "sourceId": 3026,
+      "name": "ЖК Evolution",
+      "address": "просп. Туран, уч. №39, блок 1-5",
+      "lat": 51.12888761,
+      "lng": 71.40272073,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "business",
+      "developers": [
+        "BAZIS-А"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-evolution-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-evolution-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3023",
+      "sourceId": 3023,
+      "name": "ЖК Honnete",
+      "address": "просп. Туран, 67",
+      "lat": 51.09590704,
+      "lng": 71.39165839,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "business",
+      "developers": [
+        "The Akan Building"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-honnete-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-honnete-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-342",
+      "sourceId": 342,
+      "name": "ЖК 5 Element",
+      "address": "ул. Шыганак, 3",
+      "lat": 51.1600522,
+      "lng": 71.40155975,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "business",
+      "developers": [
+        "Global Expert Development Group"
+      ],
+      "district": "Сарыарка",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-5-элемент-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-5-элемент-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-1030",
+      "sourceId": 1030,
+      "name": "ЖК Asylym",
+      "address": "просп. Мангилик Ел, 30",
+      "lat": 51.10696432,
+      "lng": 71.43251538,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "business",
+      "developers": [
+        "NAK"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-asylym-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-asylym-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-2513",
+      "sourceId": 2513,
+      "name": "ЖК Inju Promenade",
+      "address": "ул. Жумекен Нажимеденов, 5",
+      "lat": 51.11515325,
+      "lng": 71.50247544,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "business",
+      "developers": [
+        "Grey Plaza Holding"
+      ],
+      "district": "Алматинский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-inju-promenade-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-inju-promenade-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-914",
+      "sourceId": 914,
+      "name": "ЖК Istanbul",
+      "address": "ул. Баян сулу, 42",
+      "lat": 51.14441978,
+      "lng": 71.38658524,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "business",
+      "developers": [
+        "A-Group Development"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-istanbul-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-istanbul-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-52",
+      "sourceId": 52,
+      "name": "VIP городок Saranda",
+      "address": "VIP-городок Saranda",
+      "lat": 51.09703393,
+      "lng": 71.45728827,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "business",
+      "developers": [
+        "Mabetex Group"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/saranda-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/saranda-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-1597",
+      "sourceId": 1597,
+      "name": "Апарт-отель YE`S Астана",
+      "address": "ул. Туркестан, 16",
+      "lat": 51.10687515,
+      "lng": 71.4252409,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "business",
+      "developers": [
+        "QZ Apartmens"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/апарт-отель-ye-s-астана-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/апарт-отель-ye-s-астана-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3181",
+      "sourceId": 3181,
+      "name": "ЖК Shugyla",
+      "address": "ул. Казыбек би, 19",
+      "lat": 51.11113607,
+      "lng": 71.38744162,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "business",
+      "developers": [
+        "Rost Invest 1"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-shugyla-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-shugyla-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3184",
+      "sourceId": 3184,
+      "name": "ЖК Turan Palace",
+      "address": "просп. Туран, 83/1",
+      "lat": 51.08568789,
+      "lng": 71.38673665,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "business",
+      "developers": [
+        "Safi-K Group"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-turan-palace-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-turan-palace-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3347",
+      "sourceId": 3347,
+      "name": "ЖК Four Seasons",
+      "address": "​просп. Туран, уч. №39",
+      "lat": 51.127928,
+      "lng": 71.40369299,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "business",
+      "developers": [
+        "SAT-NS"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-four-seasons-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-four-seasons-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3729",
+      "sourceId": 3729,
+      "name": "ЖК Mangilik Park",
+      "address": "просп. Мангилик Ел, Е496",
+      "lat": 51.07407971,
+      "lng": 71.42407965,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "business",
+      "developers": [
+        "El Invest"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/ул-е496-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/ул-е496-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3876",
+      "sourceId": 3876,
+      "name": "ЖК Eva",
+      "address": "ул. Нарикбаева / ул. Баян-Сулу",
+      "lat": 51.14427161,
+      "lng": 71.38513355,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "business",
+      "developers": [
+        "ESTA Group"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-eva-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-eva-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4010",
+      "sourceId": 4010,
+      "name": "Atlant Unique",
+      "address": "ул. Динмухамед Конаев",
+      "lat": 51.13381517,
+      "lng": 71.41804036,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "business",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/atlant-unique-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/atlant-unique-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-2476",
+      "sourceId": 2476,
+      "name": "ЖК Ferrum City",
+      "address": "ул. Е 882, участок №7",
+      "lat": 51.16494649,
+      "lng": 71.39115777,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "business",
+      "developers": [
+        "Ferrum"
+      ],
+      "district": "Сарыарка",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-ferrum-city-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-ferrum-city-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4100",
+      "sourceId": 4100,
+      "name": "ЖК Altyn Adam",
+      "address": "ул. Керей, Жанибек хандар, 44/4",
+      "lat": 51.10421379,
+      "lng": 71.44495259,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "business",
+      "developers": [
+        "Svoy Dom"
+      ],
+      "district": null,
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-altyn-adam-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-altyn-adam-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4040",
+      "sourceId": 4040,
+      "name": "Nexpo Vision",
+      "address": "ул. Турар Рыскулов, 3",
+      "lat": 51.0863844,
+      "lng": 71.40880033,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "business",
+      "developers": [
+        "BI Group"
+      ],
+      "district": null,
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/nexpo-vision-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/nexpo-vision-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4119",
+      "sourceId": 4119,
+      "name": "GreenLine. 4YOU",
+      "address": "ул. Кайым Мухамедханов, 6/1",
+      "lat": 51.13813673,
+      "lng": 71.39455777,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "business",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/greenline-4you-astana",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/greenline-4you-astana",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4120",
+      "sourceId": 4120,
+      "name": "GreenLine. Aurora",
+      "address": "ул. Е-899, 3",
+      "lat": 51.13381344,
+      "lng": 71.38749921,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "business",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/greenline-aurora-astana",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/greenline-aurora-astana",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4130",
+      "sourceId": 4130,
+      "name": "ЖК Qasteev",
+      "address": "ул. Бухар жырау, 24",
+      "lat": 51.10328215,
+      "lng": 71.39936766,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "business",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-qasteev-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-qasteev-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4151",
+      "sourceId": 4151,
+      "name": "MOD Urban",
+      "address": "ул. Турар Рыскулов, 18",
+      "lat": 51.08047128,
+      "lng": 71.4369003,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "business",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/mod-urban-astana",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/mod-urban-astana",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4175",
+      "sourceId": 4175,
+      "name": "GreenLine. Verda",
+      "address": "ул. Е-899, 5/1​",
+      "lat": 51.13682528,
+      "lng": 71.38777552,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "business",
+      "developers": [
+        "BI Group"
+      ],
+      "district": null,
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/greenline-verda-astana",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/greenline-verda-astana",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4178",
+      "sourceId": 4178,
+      "name": "MOD Ultra",
+      "address": "ул. Хусейн бен Талал, 37",
+      "lat": 51.07908723,
+      "lng": 71.42948287,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "business",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/mod-ultra-astana",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/mod-ultra-astana",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4187",
+      "sourceId": 4187,
+      "name": "ЖК Kemenger",
+      "address": "ул. Шамши Калдаяков, 14, 14/1",
+      "lat": 51.11493687,
+      "lng": 71.47710483,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "business",
+      "developers": [
+        "Sensata Group"
+      ],
+      "district": null,
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-кеmenger-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-кеmenger-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4201",
+      "sourceId": 4201,
+      "name": "ЖК Family Gardens",
+      "address": "ул. Е-314, 12",
+      "lat": 51.06852339,
+      "lng": 71.42545843,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "business",
+      "developers": [
+        "BI Group"
+      ],
+      "district": null,
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-family-gardens-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-family-gardens-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4207",
+      "sourceId": 4207,
+      "name": "ЖК Alatau Plaza Residence",
+      "address": "просп. Кабанбай батыр, 57",
+      "lat": 51.07923487,
+      "lng": 71.39724833,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "business",
+      "developers": [
+        "BR Building"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-alatau-plaza-residence-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-alatau-plaza-residence-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4026",
+      "sourceId": 4026,
+      "name": "ЖК Salzburg",
+      "address": "ул. Абубакир Тыныбаев, 10",
+      "lat": 51.1146826,
+      "lng": 71.46041128,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "business",
+      "developers": [
+        "BAZIS-А"
+      ],
+      "district": "Алматинский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-salzburg-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-salzburg-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4238",
+      "sourceId": 4238,
+      "name": "Nexpo Aura",
+      "address": "просп. Мангилик Ел, 57",
+      "lat": 51.08857935,
+      "lng": 71.42298577,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "business",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/nexpo-aura-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/nexpo-aura-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4240",
+      "sourceId": 4240,
+      "name": "ЖК GreenLine. Garden",
+      "address": "​ул. Е-899, 7",
+      "lat": 51.13757679,
+      "lng": 71.39110949,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "business",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/greenline-garden-astana",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/greenline-garden-astana",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4251",
+      "sourceId": 4251,
+      "name": "ЖК Samal Park",
+      "address": "ул. Жошы хан, 17",
+      "lat": 51.10319316,
+      "lng": 71.44225858,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Svoy Dom"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-samal-park-астана-1",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-samal-park-астана-1",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4275",
+      "sourceId": 4275,
+      "name": "ЖК Grand Monaco",
+      "address": "ул. А 32, 2б",
+      "lat": 51.11536682,
+      "lng": 71.46305088,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "business",
+      "developers": [
+        "BAZIS-А"
+      ],
+      "district": "Алматинский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-grand-monaco-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-grand-monaco-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4291",
+      "sourceId": 4291,
+      "name": "ЖК Landmark Gold",
+      "address": "ул. Сыганак, 31",
+      "lat": 51.12544549,
+      "lng": 71.419565,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "business",
+      "developers": [
+        "BAZIS-А"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-landmark-gold-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-landmark-gold-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4303",
+      "sourceId": 4303,
+      "name": "ЖК Tansu",
+      "address": "Ивана Панфилова, 85",
+      "lat": 51.10592237,
+      "lng": 71.50132887,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "business",
+      "developers": [
+        "Svoy Dom"
+      ],
+      "district": null,
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-tansu-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-tansu-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4311",
+      "sourceId": 4311,
+      "name": "ЖК ABAT",
+      "address": "ул. Жошы хан, 12/3",
+      "lat": 51.10191215,
+      "lng": 71.44167536,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Svoy Dom"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-abat-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-abat-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-2998",
+      "sourceId": 2998,
+      "name": "GreenLine. Prima",
+      "address": "​ул. Е 900, 5",
+      "lat": 51.13472863,
+      "lng": 71.39183721,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "business",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/greenline-prima-astana",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/greenline-prima-astana",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3382",
+      "sourceId": 3382,
+      "name": "ЖК Wall Street",
+      "address": "просп. Аль-Фараби, 46/2",
+      "lat": 51.080415,
+      "lng": 71.44380835,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "business",
+      "developers": [
+        "DDDgroup"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-wall-street-астана-нур-султан",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-wall-street-астана-нур-султан",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4285",
+      "sourceId": 4285,
+      "name": "ЖК Cascade",
+      "address": "на пересечении улиц Калдаякова и Жургенова",
+      "lat": 51.11149634,
+      "lng": 71.49728829,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "business",
+      "developers": [
+        "BAZIS-А"
+      ],
+      "district": null,
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-cascade-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-cascade-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3234",
+      "sourceId": 3234,
+      "name": "Клубный дом Triumph Exclusive",
+      "address": "просп. Мангилик Ел, 36",
+      "lat": 51.10574503,
+      "lng": 71.43187165,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "business",
+      "developers": [
+        "NAK"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-asylym-exclusive-нур-султан-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-asylym-exclusive-нур-султан-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4371",
+      "sourceId": 4371,
+      "name": "ЖК Capital Park Vector",
+      "address": "​ул. Бухар жырау, 33/2",
+      "lat": 51.09939357,
+      "lng": 71.44602638,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "business",
+      "developers": [
+        "BI Group"
+      ],
+      "district": null,
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-capital-park-vector-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-capital-park-vector-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4373",
+      "sourceId": 4373,
+      "name": "ЖК Capital Park Art",
+      "address": "просп. Аль-Фараби, 3/2",
+      "lat": 51.10240844,
+      "lng": 71.45027038,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "business",
+      "developers": [
+        "BI Group"
+      ],
+      "district": null,
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-capital-park-art-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-capital-park-art-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4154",
+      "sourceId": 4154,
+      "name": "ЖК Äuez Park",
+      "address": "ул. Сагадат Нурмагамбетов, 15",
+      "lat": 51.11266033,
+      "lng": 71.48113336,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "business",
+      "developers": [
+        "BI Group"
+      ],
+      "district": null,
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-auez-park-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-auez-park-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4364",
+      "sourceId": 4364,
+      "name": "ЖК ŪIA.TARIH",
+      "address": "пересечение пр. Улы дала и ул. Айтматова",
+      "lat": 51.10260889,
+      "lng": 71.34896104,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "BI Group"
+      ],
+      "district": null,
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-uiatarih-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-uiatarih-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4384",
+      "sourceId": 4384,
+      "name": "ЖК Bayaan",
+      "address": "ул. Т. Рыскулова, 6а",
+      "lat": 51.08510949,
+      "lng": 71.40883291,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "business",
+      "developers": [
+        "NAK"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-bayaan-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-bayaan-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4396",
+      "sourceId": 4396,
+      "name": "JM CITY",
+      "address": "просп. Туран, 80",
+      "lat": 51.07505887,
+      "lng": 71.39339385,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "business",
+      "developers": [
+        "JM Capital"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/jm-city-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/jm-city-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4415",
+      "sourceId": 4415,
+      "name": "ЖК Birjan Sal",
+      "address": "ул. Ш. Қалдаяқов, уч. 10",
+      "lat": 51.11580465,
+      "lng": 71.47102676,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "business",
+      "developers": [
+        "Sensata Group"
+      ],
+      "district": null,
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-birjan-sal-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-birjan-sal-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4416",
+      "sourceId": 4416,
+      "name": "ЖК Alem Zerde",
+      "address": "ул. Казыбек би, уч. 91в",
+      "lat": 51.07060313,
+      "lng": 71.37836572,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "business",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-alem-zerde-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-alem-zerde-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4433",
+      "sourceId": 4433,
+      "name": "ЖК Riviera de Luxe",
+      "address": "г. Жезказган, ул. Восточно-Объездная дорога, 1/1",
+      "lat": null,
+      "lng": null,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "business",
+      "developers": [
+        "Jetisu"
+      ],
+      "district": null,
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-riviera-de-luxe-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-riviera-de-luxe-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4436",
+      "sourceId": 4436,
+      "name": "ЖК Tamga Hills",
+      "address": "ул. Е 117, уч. 54",
+      "lat": null,
+      "lng": null,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "business",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-tamga-hills-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-tamga-hills-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4290",
+      "sourceId": 4290,
+      "name": "ЖК Fortis",
+      "address": "ул. Казыбек би, 19а",
+      "lat": 51.11200339,
+      "lng": 71.38844264,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "BAZIS-А"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-fortis-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-fortis-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4430",
+      "sourceId": 4430,
+      "name": "ЖК Horizon",
+      "address": "рядом с «Барыс Ареной», по ул. Толе би",
+      "lat": 51.1113745,
+      "lng": 71.3861832,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "BAZIS-А"
+      ],
+      "district": null,
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-horizon-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-horizon-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4102",
+      "sourceId": 4102,
+      "name": "ЖК Salman City",
+      "address": "ул. ​Казыбек би, 41",
+      "lat": 51.09680671,
+      "lng": 71.38242857,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Ulytau Group"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/salman-city-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/salman-city-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3923",
+      "sourceId": 3923,
+      "name": "ЖК Rauda",
+      "address": "просп. Туран, 71​",
+      "lat": 51.09537744,
+      "lng": 71.39164482,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Isma Invest"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-rauda-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-rauda-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-2942",
+      "sourceId": 2942,
+      "name": "ЖК Tasty",
+      "address": "ул. Мухамеджан Тынышбайулы, стр. 6",
+      "lat": 51.11524585,
+      "lng": 71.53549995,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Beles"
+      ],
+      "district": "Алматинский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-tasty-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-tasty-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4281",
+      "sourceId": 4281,
+      "name": "ЖК Elios",
+      "address": "на пересечении улиц А. Байтурсынова, К. Азербаева и №23-16",
+      "lat": 51.1199476,
+      "lng": 71.496902,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "BAZIS-А"
+      ],
+      "district": null,
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-elios-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-elios-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4417",
+      "sourceId": 4417,
+      "name": "ЖК Alter",
+      "address": "прсч. ул. А. Байтұрсынұлы, К. Әзірбаева и 23-16",
+      "lat": 51.11899652,
+      "lng": 71.49503235,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "BAZIS-А"
+      ],
+      "district": null,
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-alter-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-alter-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4383",
+      "sourceId": 4383,
+      "name": "UIA. BIRLIK",
+      "address": "вдоль пр. Улы дала",
+      "lat": 51.10270977,
+      "lng": 71.36458668,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/uia-birlik-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/uia-birlik-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4075",
+      "sourceId": 4075,
+      "name": "ЖК Salt",
+      "address": "ул. Е-779, уч.32",
+      "lat": 51.08101886,
+      "lng": 71.49418509,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "Aiva Group"
+      ],
+      "district": null,
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-salt-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-salt-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3825",
+      "sourceId": 3825,
+      "name": "MOD Comfort",
+      "address": "ул. Турар Рыскулов, 16, 16/2",
+      "lat": 51.08090969,
+      "lng": 71.43041361,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/mod-comfort-astana",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/mod-comfort-astana",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3630",
+      "sourceId": 3630,
+      "name": "ЖК Muz Tau",
+      "address": "ул. Ахмет Байтурсынулы, 16/3",
+      "lat": 51.11635646,
+      "lng": 71.50959959,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Beles"
+      ],
+      "district": "Алматинский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-м-зтау-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-м-зтау-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4173",
+      "sourceId": 4173,
+      "name": "ЖК Uly Dala Park | Life",
+      "address": "​ул. Е 908, 24",
+      "lat": 51.10047414,
+      "lng": 71.37659333,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "Tumar Group"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-uly-dala-park-life-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-uly-dala-park-life-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3208",
+      "sourceId": 3208,
+      "name": "ЖК Bagystan (позиция 2, 4)",
+      "address": "ул. Е117",
+      "lat": 51.08025653,
+      "lng": 71.48900874,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "Шар-Құрылыс"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-newline-нур-султан-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-newline-нур-султан-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3137",
+      "sourceId": 3137,
+      "name": "ЖК Atamura",
+      "address": "ул. Сафуан Шаймерденов, 4/3",
+      "lat": 51.10785013,
+      "lng": 71.53196633,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Jetisu"
+      ],
+      "district": "Алматинский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-atamura-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-atamura-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-2880",
+      "sourceId": 2880,
+      "name": "ЖК Athletic City",
+      "address": "просп. Улы Дала, 25, 27, 29",
+      "lat": 51.10190844,
+      "lng": 71.39026523,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "Tumar Group"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-athletic-city-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-athletic-city-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-1658",
+      "sourceId": 1658,
+      "name": "ЖК Anisa",
+      "address": "ул. Кайым Мухамедханов, 23, 23а",
+      "lat": 51.14255252,
+      "lng": 71.37818655,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "SAT-NS"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-anisa-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-anisa-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-933",
+      "sourceId": 933,
+      "name": "КГ Уркер",
+      "address": "мкрн Уркер, Кургальжинское шоссе",
+      "lat": 51.13157495,
+      "lng": 71.29349394,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "АО Доступное жилье"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/кг-уркер-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/кг-уркер-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-785",
+      "sourceId": 785,
+      "name": "ЖК Техникум 2",
+      "address": "шоссе Коргалжын, 20Б, 20/2",
+      "lat": 51.15048377,
+      "lng": 71.36401428,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "АстанаСтройДом"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-техникум-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-техникум-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-2528",
+      "sourceId": 2528,
+      "name": "ЖК Bravo Family",
+      "address": "ул. Шамши Калдаяков, 23, 23а, 23/1-2",
+      "lat": 51.11555091,
+      "lng": 71.48633111,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "SAT-NS"
+      ],
+      "district": "Алматинский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-bravo-family-нур-султан-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-bravo-family-нур-султан-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-783",
+      "sourceId": 783,
+      "name": "ЖК Кристалл 2",
+      "address": "ул. Айтеке би, 9",
+      "lat": 51.1395565,
+      "lng": 71.38021767,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "АстанаСтройДом"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-кристалл-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-кристалл-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-2412",
+      "sourceId": 2412,
+      "name": "ЖК Adam Armany",
+      "address": "ул. Жумекен Нажимеденов, 40",
+      "lat": 51.11212358,
+      "lng": 71.50992389,
+      "status": "unknown",
+      "statusText": "project",
+      "housingClass": "comfort",
+      "developers": [
+        "VIP жилье"
+      ],
+      "district": "Алматинский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-adam-armany-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-adam-armany-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-2087",
+      "sourceId": 2087,
+      "name": "ЖК Oner",
+      "address": "ул. Анет баба, 9, 9/1а-в, 9/2, 9/3",
+      "lat": 51.13716674,
+      "lng": 71.38383329,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Группа компаний Биком"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-oner-нур-султан-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-oner-нур-султан-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-629",
+      "sourceId": 629,
+      "name": "ЖК Әулет",
+      "address": "просп. Ракымжан Кошкарбаев, 48",
+      "lat": 51.12783034,
+      "lng": 71.49575651,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "NAK"
+      ],
+      "district": "Алматинский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-аулет-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-аулет-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-1371",
+      "sourceId": 1371,
+      "name": "ЖК Мирадж",
+      "address": "ул. Кайым Мухамедханов, 25",
+      "lat": 51.14338659,
+      "lng": 71.37340553,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "ТОО Дилан-Куш"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/мжк-мирадж-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/мжк-мирадж-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-828",
+      "sourceId": 828,
+      "name": "ЖК Столичный 2",
+      "address": "просп. Абая, 10",
+      "lat": 51.16524241,
+      "lng": 71.40672326,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Meridian Stroy LTD"
+      ],
+      "district": "Сарыарка",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-столичный-2-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-столичный-2-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-2673",
+      "sourceId": 2673,
+      "name": "ЖК Inju Ansar",
+      "address": "просп. Ракымжан Кошкарбаев, 52",
+      "lat": 51.1285432,
+      "lng": 71.50008224,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Группа компаний Inju",
+        "Grey Plaza Holding"
+      ],
+      "district": "Алматинский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-inju-ansar-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-inju-ansar-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-2444",
+      "sourceId": 2444,
+      "name": "ЖК Miami",
+      "address": "​ул. Сыганак, 13",
+      "lat": 51.13056059,
+      "lng": 71.38146356,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "A-Group Development"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-miami-нур-султан-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-miami-нур-султан-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-1780",
+      "sourceId": 1780,
+      "name": "ЖК ArmanTau Comfort 2",
+      "address": "ул. Ахмет Байтурсынулы, 20",
+      "lat": 51.11687235,
+      "lng": 71.51529908,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Aizia Invest"
+      ],
+      "district": "Алматинский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-armantau-comfort-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-armantau-comfort-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-2670",
+      "sourceId": 2670,
+      "name": "ЖК Жулдыз",
+      "address": "ул. А 91, 16",
+      "lat": 51.11816793,
+      "lng": 71.52610201,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Aman Building Company"
+      ],
+      "district": "Алматинский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-жулдыз-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-жулдыз-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-2490",
+      "sourceId": 2490,
+      "name": "ЖК Inju City",
+      "address": "ул. Илияс Омаров, 19, 19/1, 21/1",
+      "lat": 51.13807211,
+      "lng": 71.36799724,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Группа компаний Inju"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-inju-city-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-inju-city-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-2889",
+      "sourceId": 2889,
+      "name": "ЖК Koktal Apartments",
+      "address": "ул. Ардагерлер, 38/3",
+      "lat": 51.18527572,
+      "lng": 71.34800739,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Alpaut Group",
+        "Seed Development"
+      ],
+      "district": "Сарыарка",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-koktal-apartments-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-koktal-apartments-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-2952",
+      "sourceId": 2952,
+      "name": "ЖК Kerey Comfort",
+      "address": "ул. Е-410, Е-428, Е-429",
+      "lat": 51.1535354,
+      "lng": 71.36006892,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "Алуа-Строй"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-kerey-comfort-нур-султан-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-kerey-comfort-нур-султан-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3105",
+      "sourceId": 3105,
+      "name": "ЖК Madi",
+      "address": "ул. Сыганак, 9",
+      "lat": 51.13298319,
+      "lng": 71.37392494,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Mabex Trade LTD"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-madi-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-madi-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3124",
+      "sourceId": 3124,
+      "name": "ЖК Auen",
+      "address": "ул. Алиби Жангельдин, 14",
+      "lat": 51.17255284,
+      "lng": 71.40227616,
+      "status": "unknown",
+      "statusText": "unknown",
+      "housingClass": "comfort",
+      "developers": [
+        "Tevis Group"
+      ],
+      "district": "Сарыарка",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-auen-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-auen-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3215",
+      "sourceId": 3215,
+      "name": "ЖК Azure",
+      "address": "просп. Тауелсиздик, уч. 60",
+      "lat": 51.11362631,
+      "lng": 71.46595736,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "Qazaq Stroy"
+      ],
+      "district": "Алматинский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-azure-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-azure-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-479",
+      "sourceId": 479,
+      "name": "ЖК A-City",
+      "address": "ул. Жургенова / ул. Байтурсынова",
+      "lat": 51.11754583,
+      "lng": 71.50001049,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Qazaq Stroy"
+      ],
+      "district": "Алматинский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-a-city-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-a-city-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3110",
+      "sourceId": 3110,
+      "name": "ЖК Zurich",
+      "address": "ул. Жумекен Нажимеденов, 38",
+      "lat": 51.11204321,
+      "lng": 71.51345372,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "G-Park"
+      ],
+      "district": "Алматинский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-zurich-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-zurich-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3237",
+      "sourceId": 3237,
+      "name": "ЖК Amal'",
+      "address": "ул. Бухар жырау, 34б",
+      "lat": 51.09816251,
+      "lng": 71.4367587,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "ЖСК Amal House"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-amal-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-amal-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3267",
+      "sourceId": 3267,
+      "name": "ЖК Q-Way",
+      "address": "ул. А62 / ул. А91",
+      "lat": 51.11607257,
+      "lng": 71.53875422,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Qamqor Qurylys"
+      ],
+      "district": "Алматинский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-q-way-нур-султан-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-q-way-нур-султан-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-2498",
+      "sourceId": 2498,
+      "name": "ЖК Aruna City",
+      "address": "ул. Култегин, 23",
+      "lat": 51.1397572,
+      "lng": 71.37477284,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "ТОО Lake House 1"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-aruna-city-нур-султан-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-aruna-city-нур-султан-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3330",
+      "sourceId": 3330,
+      "name": "ЖК Амирель",
+      "address": "улица А 102, 1",
+      "lat": 51.13009898,
+      "lng": 71.54494398,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "ТОО Монтаж и К 2022"
+      ],
+      "district": "Алматинский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-амирель-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-амирель-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3370",
+      "sourceId": 3370,
+      "name": "ЖК Eco Park",
+      "address": "ул. Сыганак, 28",
+      "lat": 51.12757229,
+      "lng": 71.3917807,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "NAK"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-eco-park-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-eco-park-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3465",
+      "sourceId": 3465,
+      "name": "ЖК Яссауи",
+      "address": "просп. Кабанбай батыр, 63​",
+      "lat": 51.0742815,
+      "lng": 71.39552209,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Aizia Invest"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-яссауи-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-яссауи-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-1602",
+      "sourceId": 1602,
+      "name": "ЖК Парус",
+      "address": "ул. Майлина, 6",
+      "lat": 51.14271516,
+      "lng": 71.46853565,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Акмоластрой"
+      ],
+      "district": "Алматинский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-парус-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-парус-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3554",
+      "sourceId": 3554,
+      "name": "ЖК Aisar",
+      "address": "​ул. Е-321, 4, 6, 6/2, 6/3",
+      "lat": 51.06352789,
+      "lng": 71.42323271,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-aisar-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-aisar-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-2517",
+      "sourceId": 2517,
+      "name": "ЖК Burabay 2",
+      "address": "ул. Сафуан Шаймерденов, 4/8",
+      "lat": 51.10859828,
+      "lng": 71.5355307,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "economy",
+      "developers": [
+        "ASTI Group"
+      ],
+      "district": "Алматинский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-burabay-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-burabay-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D1%8D%D0%BA%D0%BE%D0%BD%D0%BE%D0%BC-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3661",
+      "sourceId": 3661,
+      "name": "ЖК Yrys",
+      "address": "​трасса Астана-Караганда, 4/3",
+      "lat": 51.13199319,
+      "lng": 71.5420397,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "The Akan Building"
+      ],
+      "district": "Алматинский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-yrys-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-yrys-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3695",
+      "sourceId": 3695,
+      "name": "ЖК Феникс",
+      "address": "ул. Е-810, 2/21",
+      "lat": 51.09995153,
+      "lng": 71.50934011,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Полёт-М"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-феникс-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-феникс-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3278",
+      "sourceId": 3278,
+      "name": "ЖК Respublika",
+      "address": "ул. Сыганак",
+      "lat": 51.12673891,
+      "lng": 71.38505179,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "SAT-NS"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-resbublika-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-resbublika-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-2777",
+      "sourceId": 2777,
+      "name": "ЖК Жана",
+      "address": "​шоссе Коргалжын, 3",
+      "lat": 51.14808308,
+      "lng": 71.35388621,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Номад-Курылыс"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-жана-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-жана-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3760",
+      "sourceId": 3760,
+      "name": "ЖК Manar",
+      "address": "улица Е 496, 7",
+      "lat": 51.07129947,
+      "lng": 71.42320116,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "Sensata Group"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-manar-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-manar-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-919",
+      "sourceId": 919,
+      "name": "ЖК Esil Tower",
+      "address": "ул. Шәймерден Қосшығұлұлы, 13/7",
+      "lat": 51.16485705,
+      "lng": 71.38714257,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Ferrum"
+      ],
+      "district": "Сарыарка",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-esil-tower-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-esil-tower-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3805",
+      "sourceId": 3805,
+      "name": "ЖК Green Town",
+      "address": "ул. Култегин, 4",
+      "lat": 51.12853887,
+      "lng": 71.37253522,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Favorite Group"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-green-town-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-green-town-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3623",
+      "sourceId": 3623,
+      "name": "ЖК Energy",
+      "address": "ул. Чингиза Айтматова, 71",
+      "lat": 51.16067889,
+      "lng": 71.37211917,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "Сарыарка Инвест Строй"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/ул-чингиз-аитматов-астана-1",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/ул-чингиз-аитматов-астана-1",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3499",
+      "sourceId": 3499,
+      "name": "ЖК Snegiri",
+      "address": "ул. Шаймерден Косшыгулулы, 3/2",
+      "lat": 51.16674159,
+      "lng": 71.39282373,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Turan NS"
+      ],
+      "district": "Сарыарка",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-snegiri-астана-нур-султан",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-snegiri-астана-нур-султан",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3934",
+      "sourceId": 3934,
+      "name": "ЖК Happy Land",
+      "address": "шоссе Коргалжын, 111а",
+      "lat": 51.11976785,
+      "lng": 71.27894268,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Uidomhome Development"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-happy-land-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-happy-land-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3800",
+      "sourceId": 3800,
+      "name": "ЖК Delta",
+      "address": "ул. Жубан Молдагалиев, 3",
+      "lat": 51.1260704,
+      "lng": 71.3677321,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "SAT-NS"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-delta-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-delta-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3975",
+      "sourceId": 3975,
+      "name": "ЖК Alatau Eco Park",
+      "address": "ул. Е430",
+      "lat": 51.14672125,
+      "lng": 71.36444914,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "BR Building"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-alatau-eco-park-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-alatau-eco-park-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4019",
+      "sourceId": 4019,
+      "name": "ЖК Тан",
+      "address": "Коргалжинское шоссе",
+      "lat": 51.1485453,
+      "lng": 71.35817772,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Полёт-М"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-тан-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-тан-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-2842",
+      "sourceId": 2842,
+      "name": "ЖК Washington",
+      "address": "ул. Алихан Бокейхан, 13",
+      "lat": 51.10683147,
+      "lng": 71.43590258,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "G-Park"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-washington-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-washington-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-2416",
+      "sourceId": 2416,
+      "name": "ЖК Gold Land",
+      "address": "ул. Маймекен, 2-6/1, ​ул. Е-321, 2",
+      "lat": 51.07053738,
+      "lng": 71.43810511,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "ERZO.PROPERTY"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-gold-land-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-gold-land-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-2421",
+      "sourceId": 2421,
+      "name": "ЖК Sapsan",
+      "address": "просп. Тауелсиздик, 34/8",
+      "lat": 51.13941681,
+      "lng": 71.4688164,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Жануя Инвест"
+      ],
+      "district": "Алматинский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-sapsan-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-sapsan-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4047",
+      "sourceId": 4047,
+      "name": "ЖК Dauir",
+      "address": "ул. Казыбек би, 7/1",
+      "lat": 51.12117375,
+      "lng": 71.3914083,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Favorite Group"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-dauir-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-dauir-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4088",
+      "sourceId": 4088,
+      "name": "ЖК Sardar Family",
+      "address": "ул. А 62, 4/1",
+      "lat": 51.10902075,
+      "lng": 71.53255446,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Sardar Group"
+      ],
+      "district": "Алматинский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-sardar-family-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-sardar-family-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4090",
+      "sourceId": 4090,
+      "name": "ЖК Maryam Residence",
+      "address": "ул. Чингиз Айтматов, стр. 57",
+      "lat": 51.15516832,
+      "lng": 71.37037154,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "ТОО Инград Строй"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-maryam-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-maryam-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4038",
+      "sourceId": 4038,
+      "name": "AruPark",
+      "address": "ул. Е 652, 18",
+      "lat": 51.0552792,
+      "lng": 71.42650187,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "BI Group"
+      ],
+      "district": null,
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/arupark-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/arupark-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4131",
+      "sourceId": 4131,
+      "name": "ЖК Arena Style",
+      "address": "ул. Бухар жырау, 57/6",
+      "lat": 51.10571769,
+      "lng": 71.39061812,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-arena-style-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-arena-style-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3804",
+      "sourceId": 3804,
+      "name": "ЖК Arena Towers",
+      "address": "просп. Туран, 55/12",
+      "lat": 51.10694844,
+      "lng": 71.39582436,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-arena-towers-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-arena-towers-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4132",
+      "sourceId": 4132,
+      "name": "ЖК Äuez",
+      "address": "ул. Сагадата Нурмагамбетова, 17",
+      "lat": 51.11375741,
+      "lng": 71.48184844,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "BI Group"
+      ],
+      "district": null,
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-auez-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-auez-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4148",
+      "sourceId": 4148,
+      "name": "Jetisu Kerbez Comfort",
+      "address": "​ул. Е 915, 19",
+      "lat": 51.08633977,
+      "lng": 71.46386836,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "BI Group"
+      ],
+      "district": null,
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/jetisu-kerbez-comfor-astana",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/jetisu-kerbez-comfor-astana",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4150",
+      "sourceId": 4150,
+      "name": "ЖК DOS",
+      "address": "ул. Керей-Жанибек хандар, 44/6",
+      "lat": 51.10521819,
+      "lng": 71.44491505,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Svoy Dom"
+      ],
+      "district": null,
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-dos-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-dos-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4176",
+      "sourceId": 4176,
+      "name": "MOD Style",
+      "address": "ул. Турар Рыскулов, 18/1",
+      "lat": 51.08001785,
+      "lng": 71.43259631,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/mod-style-astana",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/mod-style-astana",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4193",
+      "sourceId": 4193,
+      "name": "ЖК Baizaman",
+      "address": "ул. Е-15, 5",
+      "lat": 51.12817176,
+      "lng": 71.36180802,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-baizaman-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-baizaman-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4194",
+      "sourceId": 4194,
+      "name": "ЖК Izbasar",
+      "address": "просп. Магжана Жумабаева, 38",
+      "lat": 51.11325735,
+      "lng": 71.49805184,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Алматинский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-izbasar-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-izbasar-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4199",
+      "sourceId": 4199,
+      "name": "ЖК Space Plus",
+      "address": "вдоль пр. Туран",
+      "lat": 51.08072168,
+      "lng": 71.38035122,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-space-plus-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-space-plus-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3785",
+      "sourceId": 3785,
+      "name": "ЖК Sani City",
+      "address": "ул. Е 430, 3",
+      "lat": 51.14779619,
+      "lng": 71.36044873,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "TS Company"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/suni-city-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/suni-city-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4200",
+      "sourceId": 4200,
+      "name": "ЖК Sardar Compass",
+      "address": "ул. Шамши Калдаяков, 59",
+      "lat": 51.10620608,
+      "lng": 71.53159633,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "Sardar Group"
+      ],
+      "district": "Алматинский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-sardar-compass-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-sardar-compass-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4205",
+      "sourceId": 4205,
+      "name": "ЖК Casa Mia",
+      "address": "ул. Чингиз Айтматов, 63",
+      "lat": 51.15529337,
+      "lng": 71.36870565,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "VAO Group"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-casa-mia-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-casa-mia-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4126",
+      "sourceId": 4126,
+      "name": "ЖК Sardar Exclusive",
+      "address": "ул. Шамши Калдаяков, 55а",
+      "lat": 51.10921408,
+      "lng": 71.52570824,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Sardar Group"
+      ],
+      "district": "Алматинский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-sardar-exclusive-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-sardar-exclusive-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4223",
+      "sourceId": 4223,
+      "name": "ЖК Abyroi",
+      "address": "ул. Турар Рыскулов, 18/5",
+      "lat": 51.08007936,
+      "lng": 71.43943289,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-abyroi-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-abyroi-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4224",
+      "sourceId": 4224,
+      "name": "ЖК Arena Vista",
+      "address": "​просп. Туран, 57д",
+      "lat": 51.10898332,
+      "lng": 71.3913449,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "BI Group"
+      ],
+      "district": null,
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-arena-vista-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-arena-vista-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4227",
+      "sourceId": 4227,
+      "name": "ЖК Bosağa",
+      "address": "вдоль проспекта Улы Дала",
+      "lat": 51.08649156,
+      "lng": 71.48476576,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-bosaga-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-bosaga-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4228",
+      "sourceId": 4228,
+      "name": "Capital Park. Melody",
+      "address": "пересечение ул. Бухар Жырау и Жошы Хана",
+      "lat": 51.10011971,
+      "lng": 71.43980035,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/capital-park-melody-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/capital-park-melody-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4229",
+      "sourceId": 4229,
+      "name": "ЖК Darmen",
+      "address": "ул. Кенесары, 54",
+      "lat": 51.16690363,
+      "lng": 71.44346389,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-darmen-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-darmen-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4233",
+      "sourceId": 4233,
+      "name": "MOD Frame",
+      "address": "ул. Турар Рыскулов, 18/7",
+      "lat": 51.07827422,
+      "lng": 71.43595187,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/mod-frame-astana",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/mod-frame-astana",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4241",
+      "sourceId": 4241,
+      "name": "GreenLine. Sakura",
+      "address": "ул. Е 900, 8",
+      "lat": 51.13564647,
+      "lng": 71.3951749,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/greenline-sakura-astana",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/greenline-sakura-astana",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4247",
+      "sourceId": 4247,
+      "name": "ЖК Tamasha 2",
+      "address": "просп. Тауелсиздик, 25/2",
+      "lat": 51.14324672,
+      "lng": 71.4595013,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Svoy Dom"
+      ],
+      "district": "Алматинский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-tamasha-2-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-tamasha-2-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4248",
+      "sourceId": 4248,
+      "name": "ЖК Alaköl",
+      "address": "ул. Ермек Серкебаев, 49",
+      "lat": 51.16809448,
+      "lng": 71.37405087,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Svoy Dom"
+      ],
+      "district": "Сарыарка",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-alakol-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-alakol-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4250",
+      "sourceId": 4250,
+      "name": "ЖК Sandi Qala",
+      "address": "ул. Бухар жырау, 12/2",
+      "lat": 51.10139143,
+      "lng": 71.44031063,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Svoy Dom"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-sandi-qala-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-sandi-qala-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4252",
+      "sourceId": 4252,
+      "name": "ЖК Dauys",
+      "address": "ул. Жумекен Нажимеденов, 28",
+      "lat": 51.1153618,
+      "lng": 71.49414921,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Svoy Dom"
+      ],
+      "district": "Алматинский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-dauys-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-dauys-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4255",
+      "sourceId": 4255,
+      "name": "ЖК Qaiyndy 3",
+      "address": "ул. Чингиз Айтматов, 77/7",
+      "lat": 51.16615688,
+      "lng": 71.3687144,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Svoy Dom"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-qaiyndy-3-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-qaiyndy-3-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4270",
+      "sourceId": 4270,
+      "name": "ЖК Eleven",
+      "address": "Левый берег, ул. Култегин, 4а",
+      "lat": 51.12648865,
+      "lng": 71.37185044,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "SAT-NS"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-eleven-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-eleven-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3991",
+      "sourceId": 3991,
+      "name": "ЖК Abai Joly",
+      "address": "ул. Ермек Серкебаев, 22",
+      "lat": 51.16448618,
+      "lng": 71.39445806,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Ulytau Group"
+      ],
+      "district": "Сарыарка",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-абаи-жолы-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-абаи-жолы-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4271",
+      "sourceId": 4271,
+      "name": "ЖК Bozjyra",
+      "address": "​просп. Улы Дала, 28",
+      "lat": 51.0989649,
+      "lng": 71.39113267,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Tumar Group"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-bozjyra-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-bozjyra-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4318",
+      "sourceId": 4318,
+      "name": "ЖК Gala One",
+      "address": "просп. Улы Дала, 40",
+      "lat": 51.10075532,
+      "lng": 71.382496,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Galamat Group"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-gala-one-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-gala-one-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4320",
+      "sourceId": 4320,
+      "name": "ЖК Altyn Emel",
+      "address": "ул. Чингиз Айтматов, 79/1",
+      "lat": 51.16838803,
+      "lng": 71.37165161,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "Svoy Dom"
+      ],
+      "district": "Сарыарка",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-altyn-emel-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-altyn-emel-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4325",
+      "sourceId": 4325,
+      "name": "ЖК Turan Plaza",
+      "address": "ул. Кенесары, 7",
+      "lat": 51.16329891,
+      "lng": 71.40407893,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Meridian Stroy LTD"
+      ],
+      "district": "Сарыарка",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-turan-plaza-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-turan-plaza-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4329",
+      "sourceId": 4329,
+      "name": "ЖК La Familia",
+      "address": "улица Е 354, 5",
+      "lat": 51.05351555,
+      "lng": 71.42907822,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "VAO Group"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-la-familia-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-la-familia-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4147",
+      "sourceId": 4147,
+      "name": "ЖК Dariya",
+      "address": "ул. Сыганак, 12",
+      "lat": 51.12975884,
+      "lng": 71.37206978,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "NAK"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-dariya-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-dariya-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3507",
+      "sourceId": 3507,
+      "name": "ЖК Akan city",
+      "address": "ул. Бейбарыс Султан, 15а",
+      "lat": 51.1691352,
+      "lng": 71.36919104,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "The Akan Building"
+      ],
+      "district": "Сарыарка",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-akan-city-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-akan-city-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3867",
+      "sourceId": 3867,
+      "name": "Jetisu Kerbez",
+      "address": "ул. Е 915, уч. 15",
+      "lat": 51.08767019,
+      "lng": 71.4651548,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/jetisu-kerbez-astana",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/jetisu-kerbez-astana",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4344",
+      "sourceId": 4344,
+      "name": "ЖК Ümit",
+      "address": "ул. Жубан Молдагалиев, 6г",
+      "lat": 51.12316296,
+      "lng": 71.36495401,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "Svoy Dom"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-umit-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-umit-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4346",
+      "sourceId": 4346,
+      "name": "ЖК GALAXY STAR",
+      "address": "район ул. Ч. Айтматова",
+      "lat": 51.12166883,
+      "lng": 71.36505249,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "Galamat Group"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-galaxy-star-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-galaxy-star-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3820",
+      "sourceId": 3820,
+      "name": "ЖК Arai Towers",
+      "address": "просп. Мәңгілік Ел, 62",
+      "lat": 51.08403343,
+      "lng": 71.42387432,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "NAK"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-arai-towers-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-arai-towers-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-1771",
+      "sourceId": 1771,
+      "name": "ЖК Cosmic City",
+      "address": "просп. Туран, 89а",
+      "lat": 51.07885531,
+      "lng": 71.38277113,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "comfort",
+      "developers": [
+        "King Development"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/cosmic-city-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/cosmic-city-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4350",
+      "sourceId": 4350,
+      "name": "ЖК Araily",
+      "address": "ул. ​Жумекен Нажимеденов, 5",
+      "lat": 51.11667225,
+      "lng": 71.49221346,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "Svoy Dom"
+      ],
+      "district": null,
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-araily-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-araily-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4354",
+      "sourceId": 4354,
+      "name": "ЖК OİU",
+      "address": "вдоль шоссе Коргалжын",
+      "lat": 51.1526492,
+      "lng": 71.35966861,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "BI Group"
+      ],
+      "district": null,
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-oiu-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-oiu-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4355",
+      "sourceId": 4355,
+      "name": "ЖК KOKJIEK",
+      "address": "р. Сарайшық, ул. А 431, уч. 13",
+      "lat": 51.12621789,
+      "lng": 71.53885336,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "GBG (Grand Building Group)"
+      ],
+      "district": null,
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-kokjiek-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-kokjiek-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4356",
+      "sourceId": 4356,
+      "name": "ЖК Beles City. Baq Sarai",
+      "address": "ул. Е 118, уч. 2",
+      "lat": 51.09157038,
+      "lng": 71.4906778,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "Beles"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-beles-city-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-beles-city-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4359",
+      "sourceId": 4359,
+      "name": "ЖК TRIBECA",
+      "address": "пересечение ул. Керей, Жанибек хандар, Бұқар Жырау, д. 37, 38, кв. 2А/1",
+      "lat": 51.10577338,
+      "lng": 71.44330703,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "BAZIS-А"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-tribeka-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-tribeka-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4360",
+      "sourceId": 4360,
+      "name": "ЖК Örnek",
+      "address": "ул. К. Мухамедханова, 41д",
+      "lat": 51.14536991,
+      "lng": 71.36294022,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "BI Group"
+      ],
+      "district": null,
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-ornek-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-ornek-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4369",
+      "sourceId": 4369,
+      "name": "ЖК TŪLĞA",
+      "address": "ул. Е20, уч. 4",
+      "lat": 51.12046617,
+      "lng": 71.37548391,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-tulga-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-tulga-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4235",
+      "sourceId": 4235,
+      "name": "ŪIA. DARYN",
+      "address": "просп. Улы Дала, 10",
+      "lat": 51.10493145,
+      "lng": 71.35239156,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/uia-burkit-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/uia-burkit-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4324",
+      "sourceId": 4324,
+      "name": "Jetisu Aspan",
+      "address": "ул. Е-915, уч. 21",
+      "lat": 51.08124905,
+      "lng": 71.46804041,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/jetisu-aspan-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/jetisu-aspan-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4348",
+      "sourceId": 4348,
+      "name": "ЖК Arna Urpaq",
+      "address": "вдоль улицы Хусейн Бен Талал и Зеленого пояса",
+      "lat": 51.08734904,
+      "lng": 71.37287735,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-arna-urpaq-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-arna-urpaq-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4378",
+      "sourceId": 4378,
+      "name": "ЖК Aqterek",
+      "address": "ул. К. Мухамедханов, уч. 43",
+      "lat": 51.14601245,
+      "lng": 71.35924137,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "Svoy Dom"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-aqterek-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-aqterek-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4379",
+      "sourceId": 4379,
+      "name": "ЖК Baiqadam",
+      "address": "ул. Жумекен Нажимеденов, 6",
+      "lat": 51.1163626,
+      "lng": 71.4959309,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "Altyn El Construction"
+      ],
+      "district": null,
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-baiqadam-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-baiqadam-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4381",
+      "sourceId": 4381,
+      "name": "ЖК Arman Meken",
+      "address": "ул. Е 429, уч. 12б",
+      "lat": 51.14167319,
+      "lng": 71.3623186,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "Svoy Dom"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-arman-meken-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-arman-meken-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4403",
+      "sourceId": 4403,
+      "name": "ЖК Next Seven",
+      "address": "ул. Толе Би, 21",
+      "lat": 51.09631849,
+      "lng": 71.38534138,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "Orynbor Capital Group"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-next-seven-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-next-seven-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4404",
+      "sourceId": 4404,
+      "name": "ЖК ABAI CITY. Mahabbat",
+      "address": "ул. Е 908, уч. 23",
+      "lat": 51.10161867,
+      "lng": 71.37353505,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "SAT-NS"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-abai-city-mahabbat-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-abai-city-mahabbat-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4405",
+      "sourceId": 4405,
+      "name": "ЖК Dala Jusan",
+      "address": "ул. Толе би, 10/1",
+      "lat": 51.09539371,
+      "lng": 71.38804444,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "Orynbor Capital Group"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-dala-jusan-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-dala-jusan-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4407",
+      "sourceId": 4407,
+      "name": "ЖК Family Nest",
+      "address": "ул. Е354",
+      "lat": 51.05438218,
+      "lng": 71.43500576,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "BI Group"
+      ],
+      "district": null,
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-family-nest-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-family-nest-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4408",
+      "sourceId": 4408,
+      "name": "ЖК Elaman",
+      "address": "ул. Шамши Калдаякова, 53",
+      "lat": 51.10921531,
+      "lng": 71.52419791,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "Svoy Dom"
+      ],
+      "district": null,
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-elaman-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-elaman-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4410",
+      "sourceId": 4410,
+      "name": "ЖК Next One",
+      "address": "ул. Айтматова, 19",
+      "lat": 51.12054454,
+      "lng": 71.35586264,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "Capital Construction Development"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-next-one-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-next-one-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4411",
+      "sourceId": 4411,
+      "name": "ЖК GALAXY MOON",
+      "address": "район ул. Роза Бағланова, уч. 23",
+      "lat": 51.11932018,
+      "lng": 71.36427702,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "Galamat Group"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-galaxy-moon-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-galaxy-moon-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4421",
+      "sourceId": 4421,
+      "name": "ЖК Livento",
+      "address": "ул. А. Иманова и Ш. Уалиханова",
+      "lat": 51.16400658,
+      "lng": 71.44259422,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "Orda Invest"
+      ],
+      "district": "Байконурский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-livento-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-livento-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4425",
+      "sourceId": 4425,
+      "name": "ЖК GALAXY MARS",
+      "address": "ул. Роза Бағланова, 23 Б",
+      "lat": 51.12081516,
+      "lng": 71.36508497,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "Galamat Group"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-galaxy-mars-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-galaxy-mars-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4426",
+      "sourceId": 4426,
+      "name": "ЖК Anyz Avenue",
+      "address": "ул. E 882, 13в",
+      "lat": 51.16437494,
+      "lng": 71.39271244,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "Ulytau Group"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-anyz-avenue-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-anyz-avenue-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4427",
+      "sourceId": 4427,
+      "name": "ЖК Gala Next",
+      "address": "просп. Улы Дала / просп. Туран",
+      "lat": 51.09856659,
+      "lng": 71.38329054,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "Galamat Group"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-gala-next-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-gala-next-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4432",
+      "sourceId": 4432,
+      "name": "ЖК Alem. Dara",
+      "address": "ул. Казыбек Би, уч. 63",
+      "lat": 51.07306544,
+      "lng": 71.37419287,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-alem-dara-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-alem-dara-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4434",
+      "sourceId": 4434,
+      "name": "МЖК Beles Park",
+      "address": "ул. Ж. Нажимеденова, 15/1",
+      "lat": null,
+      "lng": null,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "Beles"
+      ],
+      "district": null,
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/мжк-beles-park-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/мжк-beles-park-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4439",
+      "sourceId": 4439,
+      "name": "ЖК Ai SAULE",
+      "address": "ул. Е-15, 7",
+      "lat": null,
+      "lng": null,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "Akbarys Construction"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-ai-saule-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-ai-saule-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4447",
+      "sourceId": 4447,
+      "name": "ЖК Aibat",
+      "address": "ул. Б. Сұлтан, 8",
+      "lat": 51.17156905,
+      "lng": 71.36884559,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "Akbarys Construction"
+      ],
+      "district": "Сарыарка",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-aibat-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-aibat-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4450",
+      "sourceId": 4450,
+      "name": "ЖК Impulse. Sport 1",
+      "address": "ш. Каркаралы",
+      "lat": 51.06779345,
+      "lng": 71.39715872,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "BI Group"
+      ],
+      "district": null,
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-impulse-sport-1-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-impulse-sport-1-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4453",
+      "sourceId": 4453,
+      "name": "ЖК Beles Prime",
+      "address": "ул. Ж. Нәжімеденов, 21/1",
+      "lat": 51.113388,
+      "lng": 71.51806753,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "comfort",
+      "developers": [
+        "Beles"
+      ],
+      "district": null,
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-beles-prime-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-beles-prime-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D0%BA%D0%BE%D0%BC%D1%84%D0%BE%D1%80%D1%82-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-1182",
+      "sourceId": 1182,
+      "name": "МЖК Астана",
+      "address": "ул. Актамберды жырау",
+      "lat": 51.12292114,
+      "lng": 71.26343985,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "economy",
+      "developers": [
+        "Pangaea Construction"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/мжк-астана-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/мжк-астана-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D1%8D%D0%BA%D0%BE%D0%BD%D0%BE%D0%BC-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4049",
+      "sourceId": 4049,
+      "name": "ЖК Samat",
+      "address": "ул. Азербаев, 20",
+      "lat": 51.12328456,
+      "lng": 71.4946204,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "economy",
+      "developers": [
+        "Азат-НТ Курылыс"
+      ],
+      "district": "Алматинский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-samat-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-samat-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D1%8D%D0%BA%D0%BE%D0%BD%D0%BE%D0%BC-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3020",
+      "sourceId": 3020,
+      "name": "Jetisu Aqsu",
+      "address": "просп. Улы Дала, 46",
+      "lat": 51.08420348,
+      "lng": 71.46729827,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "economy",
+      "developers": [
+        "BI Group"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/jetisu-aksu-astana",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/jetisu-aksu-astana",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D1%8D%D0%BA%D0%BE%D0%BD%D0%BE%D0%BC-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-3632",
+      "sourceId": 3632,
+      "name": "ЖК Abadan",
+      "address": "ул. Чингиз Айтматов, 33",
+      "lat": 51.12412735,
+      "lng": 71.35723238,
+      "status": "completed",
+      "statusText": "ready",
+      "housingClass": "economy",
+      "developers": [
+        "Ken Qurylys"
+      ],
+      "district": "Нура",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-по-ул-чингиза-аитматова-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-по-ул-чингиза-аитматова-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D1%8D%D0%BA%D0%BE%D0%BD%D0%BE%D0%BC-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "korter-4334",
+      "sourceId": 4334,
+      "name": "ЖК ADAMANT Plus (пятна 10,11)",
+      "address": "прсч. ул. Орынбор и Е357., д. пятна 10, 11",
+      "lat": 51.06869302,
+      "lng": 71.41976887,
+      "status": "building",
+      "statusText": "construction",
+      "housingClass": "economy",
+      "developers": [
+        "BAZIS-А"
+      ],
+      "district": "Есильский",
+      "salesStatus": "available",
+      "sourceUrl": "https://korter.kz/жк-adamant-plus-пятна-1011-астана",
+      "sources": [
+        {
+          "name": "Korter",
+          "url": "https://korter.kz/жк-adamant-plus-пятна-1011-астана",
+          "checkedAt": "2026-12-12"
+        },
+        {
+          "name": "Korter class filter",
+          "url": "https://korter.kz/%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8-%D0%B0%D1%81%D1%82%D0%B0%D0%BD%D1%8B-%D1%8D%D0%BA%D0%BE%D0%BD%D0%BE%D0%BC-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0",
+          "checkedAt": "2026-12-12"
+        }
+      ]
+    }
+  ]
+}

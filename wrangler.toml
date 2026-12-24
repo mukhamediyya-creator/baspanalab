@@ -1,0 +1,11 @@
+name = "baspana-lab"
+main = "dist/server/index.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "baspana-lab"
+# Вставьте сюда database_id, который выдаст команда: npx wrangler d1 create baspana-lab
+database_id = "0a500f54-a740-4144-ada3-6b45c3434f37"
+migrations_dir = "drizzle"

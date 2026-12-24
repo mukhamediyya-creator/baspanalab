@@ -1,0 +1,53 @@
+const $=id=>document.getElementById(id);let content=null,editingId=null,editingListingId=null,pendingListings=[],listingFileVersion=0,listingImportBusy=false;
+const cities={almaty:'Алматы',astana:'Астана',kyzylorda:'Кызылорда'};
+function notify(text,error=false){$('notice').textContent=text;$('notice').classList.remove('hidden');$('notice').classList.toggle('error',error);}
+async function api(path,method='GET',data){const tk=sessionStorage.getItem('adminToken'),res=await fetch(path,{method,headers:{...(method==='GET'?{}:{'Content-Type':'application/json'}),...(tk?{'x-admin-token':tk}:{})},body:data===undefined?undefined:JSON.stringify(data)});const result=await res.json();if(res.status===401&&path!=='/api/login'){showLogin();throw Error('Сессия завершилась. Войдите снова.')}if(!res.ok)throw Error(result.error||'Ошибка запроса.');return result;}
+function showLogin(){$('login').classList.remove('hidden');$('dashboard').classList.add('hidden');$('logout').classList.add('hidden');$('username').textContent='';content=null;editingId=null;editingListingId=null;pendingListings=[];listingFileVersion++;$('importListingsButton').disabled=true;}
+async function showDashboard(user){$('username').textContent=user.username;$('login').classList.add('hidden');$('dashboard').classList.remove('hidden');$('logout').classList.remove('hidden');await load();}
+function create(tag,text){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el;}
+async function load(){content=await api('/api/content');$('projectCount').textContent=content.projects.length+' проектов';renderProjects();renderPrices();renderListings();}
+function renderProjects(){$('projectsList').replaceChildren();for(const p of content.projects){const row=create('div');row.className='project';const info=create('div');info.append(create('h3',p.name),create('p',cities[p.city]+' · '+p.developer));const button=create('button','Изменить');button.className='secondary';button.addEventListener('click',()=>edit(p));row.append(info,button);$('projectsList').append(row);}if(!content.projects.length)$('projectsList').append(create('p','Проектов пока нет. Добавьте первый.'));}
+function edit(p){editingId=p.id;for(const key of ['city','name','developer','address','completion','price','details','source'])$(key).value=p[key];$('editorTitle').textContent='Редактирование проекта';$('deleteProject').classList.remove('hidden');$('projectForm').scrollIntoView({behavior:'smooth',block:'start'});}
+function reset(){editingId=null;$('projectForm').reset();$('editorTitle').textContent='Новый проект';$('deleteProject').classList.add('hidden');}
+function renderPrices(){$('pricesBody').replaceChildren();$('pricesPeriod').value=content.pricesPeriod;for(const p of content.prices){const row=create('tr');row.dataset.city=p.city;row.append(create('td',p.city));for(const key of ['new_price','resale_price']){const cell=create('td'),input=create('input');Object.assign(input,{type:'number',min:'1',max:'100000000',step:'1',required:true,value:p[key]});input.dataset.key=key;input.setAttribute('aria-label',p.city+' '+(key==='new_price'?'новое жильё':'вторичное жильё'));cell.append(input);row.append(cell);}$('pricesBody').append(row);}}
+$('logout').addEventListener('click',()=>{sessionStorage.removeItem('adminToken');location.reload()});
+$('projectForm').addEventListener('submit',async e=>{e.preventDefault();const button=e.target.querySelector('[type=submit]');button.disabled=true;try{const data=Object.fromEntries(['city','name','developer','address','completion','price','details','source'].map(key=>[key,$(key).value.trim()]));await api('/api/admin/projects'+(editingId?'/'+editingId:''),editingId?'PUT':'POST',data);reset();await load();notify('Проект сохранён и опубликован на сайте.')}catch(e){notify(e.message,true)}finally{button.disabled=false}});
+$('resetProject').addEventListener('click',reset);
+$('deleteProject').addEventListener('click',async()=>{if(!editingId||!confirm('Удалить этот проект с сайта?'))return;try{await api('/api/admin/projects/'+editingId,'DELETE',{});reset();await load();notify('Проект удалён.')}catch(e){notify(e.message,true)}});
+$('pricesForm').addEventListener('submit',async e=>{e.preventDefault();const button=e.target.querySelector('button');button.disabled=true;try{const prices=[...$('pricesBody').rows].map(row=>({city:row.dataset.city,...Object.fromEntries([...row.querySelectorAll('input')].map(i=>[i.dataset.key,Number(i.value)]))}));await api('/api/admin/prices','PUT',{prices,pricesPeriod:$('pricesPeriod').value});await load();notify('Цены сохранены.')}catch(e){notify(e.message,true)}finally{button.disabled=false}});
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));$('projectsPanel').classList.toggle('hidden',b.dataset.tab!=='projects');$('pricesPanel').classList.toggle('hidden',b.dataset.tab!=='prices');$('listingsPanel').classList.toggle('hidden',b.dataset.tab!=='listings')}));
+(async()=>{try{const tk=sessionStorage.getItem('adminToken'),res=await fetch('/api/me',{headers:tk?{'x-admin-token':tk}:{}});if(res.status===401){showLogin();return;}if(!res.ok)throw Error('Не удалось подключиться к серверу.');await showDashboard(await res.json());}catch(e){showLogin();notify(e.message,true)}})();
+
+const listingFields={city:'listingCity',price:'listingPrice',area:'listingArea',rooms:'listingRooms',floor:'listingFloor',floors:'listingFloors',source:'listingSource',captured_at:'listingDate'};
+function listingToday(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Qyzylorda',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
+function renderListings(){
+ const selected=$('listingCity').value;$('listingCity').replaceChildren();for(const p of content.prices){const option=create('option',p.city);option.value=p.city;$('listingCity').append(option)}if(selected)$('listingCity').value=selected;
+ if(!$('listingDate').value)$('listingDate').value=listingToday();
+ const rows=content.listings||[];$('listingCount').textContent='Квартиры в каталоге: '+rows.length;$('listingsList').replaceChildren();
+ for(const row of rows){const item=create('div');item.className='project';const info=create('div');info.append(create('h3',row.city+' · '+row.rooms+' комн. · '+row.area+' м²'),create('p',new Intl.NumberFormat('ru-RU').format(row.price)+' ₸ · '+row.captured_at));const editButton=create('button','Изменить');editButton.className='secondary';editButton.addEventListener('click',()=>{editingListingId=row.id;for(const [key,id] of Object.entries(listingFields))$(id).value=row[key]??'';$('listingEditorTitle').textContent='Редактирование квартиры';$('deleteListing').classList.remove('hidden');$('listingForm').scrollIntoView({behavior:'smooth',block:'start'});});item.append(info,editButton);$('listingsList').append(item);}
+ if(!rows.length)$('listingsList').append(create('p','Записей пока нет. Добавьте квартиру или импортируйте JSON.'));
+}
+function resetListing(){editingListingId=null;$('listingForm').reset();$('listingDate').value=listingToday();$('listingEditorTitle').textContent='Новая квартира';$('deleteListing').classList.add('hidden');}
+$('resetListing').addEventListener('click',resetListing);
+$('listingForm').addEventListener('submit',async event=>{event.preventDefault();const button=event.target.querySelector('[type=submit]');button.disabled=true;try{const row={};for(const [key,id] of Object.entries(listingFields)){const value=$(id).value.trim();row[key]=['price','area','rooms','floor','floors'].includes(key)?(value===''?null:Number(value)):value;}await api('/api/admin/listings'+(editingListingId?'/'+editingListingId:''),editingListingId?'PUT':'POST',row);resetListing();await load();notify('Квартира сохранена на сайте.')}catch(e){notify(e.message,true)}finally{button.disabled=false}});
+$('deleteListing').addEventListener('click',async()=>{if(!editingListingId||!confirm('Удалить квартиру из каталога?'))return;const button=$('deleteListing');button.disabled=true;try{await api('/api/admin/listings/'+editingListingId,'DELETE',{});resetListing();await load();notify('Квартира удалена.')}catch(e){notify(e.message,true)}finally{button.disabled=false}});
+$('listingImportFile').addEventListener('change',async event=>{
+ if(listingImportBusy)return;
+ const version=++listingFileVersion;pendingListings=[];$('importListingsButton').disabled=true;$('listingImportPreview').classList.add('hidden');const file=event.target.files[0];if(!file)return;
+ try{
+  if(file.size>131072)throw Error('Файл должен быть не больше 128 КБ.');
+  const text=await file.text();if(version!==listingFileVersion||listingImportBusy)return;
+  const json=JSON.parse(text);
+  if(!json||!Array.isArray(json.listings)||!json.listings.length||json.listings.length>100||!json.listings.every(row=>row&&typeof row==='object'&&!Array.isArray(row)&&Object.keys(listingFields).every(key=>['floor','floors'].includes(key)||key in row)))throw Error('Ожидается объект с массивом listings от 1 до 100 записей.');
+  pendingListings=json.listings.map(row=>Object.fromEntries(Object.keys(listingFields).map(key=>[key,row[key]??null])));$('listingImportPreview').textContent='Готово к импорту: '+pendingListings.length+' записей. Первые города: '+pendingListings.slice(0,3).map(row=>row.city).join(', ')+'. Поля будут проверены при импорте.';$('listingImportPreview').classList.remove('hidden');$('importListingsButton').disabled=listingImportBusy||!pendingListings.length;
+ }catch(e){if(version===listingFileVersion)notify(e.message,true)}
+});
+$('importListingsButton').addEventListener('click',async()=>{
+ if(listingImportBusy||!pendingListings.length)return;
+ const button=$('importListingsButton'),picker=$('listingImportFile'),rows=pendingListings;listingImportBusy=true;listingFileVersion++;button.disabled=true;picker.disabled=true;
+ try{const result=await api('/api/admin/listings/import','POST',{listings:rows});pendingListings=[];picker.value='';$('listingImportPreview').classList.add('hidden');await load();notify('Импортировано записей: '+result.count+'.')}
+ catch(e){notify(e.message,true)}
+ finally{listingImportBusy=false;picker.disabled=false;button.disabled=!pendingListings.length}
+});
+
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();sessionStorage.setItem('adminToken',$('adminToken').value.trim());try{const res=await fetch('/api/me',{headers:{'x-admin-token':sessionStorage.getItem('adminToken')}});if(!res.ok)throw Error('Неверный ключ.');$('adminToken').value='';await showDashboard(await res.json())}catch(err){sessionStorage.removeItem('adminToken');notify(err.message,true)}});

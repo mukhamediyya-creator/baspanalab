@@ -1,0 +1,2085 @@
+{
+  "kn-101": {
+    "id": "kn-101",
+    "developer": "Aldar Properties PJSC",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/abudhabiplaza/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-1018": {
+    "id": "kn-1018",
+    "developer": "Континент inc",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/kerege/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-1026": {
+    "id": "kn-1026",
+    "developer": "ЖСК Алматы",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/debjut/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-1031": {
+    "id": "kn-1031",
+    "developer": "АстанаДорИндустрия",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/po-kudajberdyuly/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-1040": {
+    "id": "kn-1040",
+    "developer": "ЖСК Алматы",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/ashyk-aspan/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-1070": {
+    "id": "kn-1070",
+    "developer": "ЖСК Алматы",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/yrys/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-1168": {
+    "id": "kn-1168",
+    "developer": "ЖСК Алматы",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/titanik/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-1191": {
+    "id": "kn-1191",
+    "developer": "ЖСК Алматы",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/svechki/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-1214": {
+    "id": "kn-1214",
+    "developer": null,
+    "sourceUrl": null,
+    "confidence": "not-found",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-1216": {
+    "id": "kn-1216",
+    "developer": "ЖСК Алматы",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/sajahat/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-1340": {
+    "id": "kn-1340",
+    "developer": "ИП Застройщик",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/adina/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-1420": {
+    "id": "kn-1420",
+    "developer": "ЖСК Алматы",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/ak-saraj-2/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-1722": {
+    "id": "kn-1722",
+    "developer": "ЖСК Алматы",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/ak-bota/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-2030": {
+    "id": "kn-2030",
+    "developer": "ЖСК Алматы",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/kitajskaja-stena/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-2033": {
+    "id": "kn-2033",
+    "developer": "ЖСК Алматы",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/zhasyl-el/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-2035": {
+    "id": "kn-2035",
+    "developer": "ЖСК Алматы",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/danija/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-215": {
+    "id": "kn-215",
+    "developer": null,
+    "sourceUrl": null,
+    "confidence": "not-found",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-222": {
+    "id": "kn-222",
+    "developer": "Астана Недвижимость",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/kapital/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-247": {
+    "id": "kn-247",
+    "developer": "ТОО Тұран құрылыс НС",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/kurmet/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-2647": {
+    "id": "kn-2647",
+    "developer": "Alash way",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/sarman/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-268": {
+    "id": "kn-268",
+    "developer": "ЖСК Алматы",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/samruk/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-2911": {
+    "id": "kn-2911",
+    "developer": null,
+    "sourceUrl": null,
+    "confidence": "not-found",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-328": {
+    "id": "kn-328",
+    "developer": "Favorite Group",
+    "sourceUrl": "https://krisha.kz/complex/show/diva/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-448": {
+    "id": "kn-448",
+    "developer": "ЖСК Алматы",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/novosel/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-458": {
+    "id": "kn-458",
+    "developer": "ЖСК Алматы",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/asar/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-534": {
+    "id": "kn-534",
+    "developer": "ЖСК Алматы",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/zhansaja/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-556": {
+    "id": "kn-556",
+    "developer": "АстанаСтройДом",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/technikum2/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-582": {
+    "id": "kn-582",
+    "developer": "Корпорация Ак ауыл АО",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/avangard/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-583": {
+    "id": "kn-583",
+    "developer": "ЖСК Алматы",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/dzhungarskie-vorota/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-585": {
+    "id": "kn-585",
+    "developer": "Жилстройсбербанк Казахстан",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/saryarka/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-612": {
+    "id": "kn-612",
+    "developer": "ЖСК Алматы",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/jetalon/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-622": {
+    "id": "kn-622",
+    "developer": "ЖСК Алматы",
+    "sourceUrl": "https://krisha.kz/complex/show/medik/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-671": {
+    "id": "kn-671",
+    "developer": "ИП Застройщик",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/avesta/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-698": {
+    "id": "kn-698",
+    "developer": "ЖСК Алматы",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/danijar/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-7": {
+    "id": "kn-7",
+    "developer": "ЖСК Байтас Инвест",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/one-house/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-737": {
+    "id": "kn-737",
+    "developer": "ЖСК Алматы",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/vizit/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-837": {
+    "id": "kn-837",
+    "developer": "ЖСК Алматы",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/tamyr/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-838": {
+    "id": "kn-838",
+    "developer": "Компания-НурайСтрой ТОО",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/nuraj/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-845": {
+    "id": "kn-845",
+    "developer": "ЖСК Алматы",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/edelveys/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-881": {
+    "id": "kn-881",
+    "developer": "ЖСК Алматы",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/stepnoy-1/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-896": {
+    "id": "kn-896",
+    "developer": null,
+    "sourceUrl": null,
+    "confidence": "not-found",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-899": {
+    "id": "kn-899",
+    "developer": null,
+    "sourceUrl": null,
+    "confidence": "not-found",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-919": {
+    "id": "kn-919",
+    "developer": "ЖСК Алматы",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/akkord-pljus/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-921": {
+    "id": "kn-921",
+    "developer": "ЖСК Алматы",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/krasnaja-derevnja/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-945": {
+    "id": "kn-945",
+    "developer": "ЖСК Алматы",
+    "sourceUrl": "https://krisha.kz/complex/show/nauryz-1/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-946": {
+    "id": "kn-946",
+    "developer": "ЖСК Алматы",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/minima/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-955": {
+    "id": "kn-955",
+    "developer": "ЖСК Алматы",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/kukuruza/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "kn-988": {
+    "id": "kn-988",
+    "developer": "Строй-Контракт",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/ak-bulak/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-10078741": {
+    "id": "krisha-10078741",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/asylmura/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-10111113": {
+    "id": "krisha-10111113",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/freedom/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-10138789": {
+    "id": "krisha-10138789",
+    "developer": "Жануя Инвест",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/otan2/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-10355737": {
+    "id": "krisha-10355737",
+    "developer": "BI Group Север",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/headliner/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-10372525": {
+    "id": "krisha-10372525",
+    "developer": "КазСтройПодряд ТОО",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/abylaihana/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-10464033": {
+    "id": "krisha-10464033",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/capitalpark/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-10630955": {
+    "id": "krisha-10630955",
+    "developer": "СК Рахат",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/esilpark/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-10681701": {
+    "id": "krisha-10681701",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/arukala/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-10731623": {
+    "id": "krisha-10731623",
+    "developer": "NAK",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/autlet/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-10764327": {
+    "id": "krisha-10764327",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/vella-village/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-10780709": {
+    "id": "krisha-10780709",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/grandturan/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-10977534": {
+    "id": "krisha-10977534",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/pokolenie/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-11037234": {
+    "id": "krisha-11037234",
+    "developer": "Полет М",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/mercuriy/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-11437690": {
+    "id": "krisha-11437690",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/sezimqala/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-11468902": {
+    "id": "krisha-11468902",
+    "developer": "Comfort Development",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/asylarman/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-11498102": {
+    "id": "krisha-11498102",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/davinci/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-11620422": {
+    "id": "krisha-11620422",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/terra/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-11679842": {
+    "id": "krisha-11679842",
+    "developer": "BJ Engineering",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/forestparkvillage/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-11762222": {
+    "id": "krisha-11762222",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/sezimqalasenim/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-11916700": {
+    "id": "krisha-11916700",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/velatown/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-11925748": {
+    "id": "krisha-11925748",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/aura/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-11987163": {
+    "id": "krisha-11987163",
+    "developer": "AIZIA INVEST",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/armantau-comfort2/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-12018135": {
+    "id": "krisha-12018135",
+    "developer": "MM Group",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/nuraelite/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-12210607": {
+    "id": "krisha-12210607",
+    "developer": "Тоо Астана Оптима",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/klubniydomroditelskiy/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-12250399": {
+    "id": "krisha-12250399",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/nexpounion/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-12349785": {
+    "id": "krisha-12349785",
+    "developer": "ТОО Sayran Социал",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/social/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-12515591": {
+    "id": "krisha-12515591",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/bivillagedeluxe/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-12533431": {
+    "id": "krisha-12533431",
+    "developer": "АстанаСтройДом",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/tselinograd4/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-12533443": {
+    "id": "krisha-12533443",
+    "developer": "Елорда Курылыс Компаниясы",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/nakenesary-sembinova/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-12542607": {
+    "id": "krisha-12542607",
+    "developer": "Nurzher Astana",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/nurzher/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-12950437": {
+    "id": "krisha-12950437",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/nexpoclassic/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-13243157": {
+    "id": "krisha-13243157",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/greenlineaqua/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-13425875": {
+    "id": "krisha-13425875",
+    "developer": "Компания Halyk Stroy",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/siroccoclub/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-13770585": {
+    "id": "krisha-13770585",
+    "developer": "MG Development",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/stregisastana/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-13863245": {
+    "id": "krisha-13863245",
+    "developer": "G-Park",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/geneva/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-13913849": {
+    "id": "krisha-13913849",
+    "developer": "ТОО \"ТД Алькор KZ (КЗ)\"",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/ferdinand/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-14078041": {
+    "id": "krisha-14078041",
+    "developer": "ТОО «МАЯК LTD»",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/jaisan/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-14739245": {
+    "id": "krisha-14739245",
+    "developer": "Black Gold Development",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/skycity/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-14739399": {
+    "id": "krisha-14739399",
+    "developer": "Елорда Курылыс Компаниясы",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/aisanamdeluxe/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-14739555": {
+    "id": "krisha-14739555",
+    "developer": "NAK",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/assyltau/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-14741269": {
+    "id": "krisha-14741269",
+    "developer": "Atlant Engineering",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/magistralnyi/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-14745481": {
+    "id": "krisha-14745481",
+    "developer": "ИП Застройщик",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/telmannpark/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-15053645": {
+    "id": "krisha-15053645",
+    "developer": "Шар-Құрылыс",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/bagystan2/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-15368665": {
+    "id": "krisha-15368665",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/greenlinevita/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-15467125": {
+    "id": "krisha-15467125",
+    "developer": "Tumar Group",
+    "sourceUrl": "https://krisha.kz/complex/show/ulydalaavenue/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-15635123": {
+    "id": "krisha-15635123",
+    "developer": "Ellington Hills",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/aspanroyalpark/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-15770797": {
+    "id": "krisha-15770797",
+    "developer": "ТОО BASCAR-U",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/baskaru2/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-16691209": {
+    "id": "krisha-16691209",
+    "developer": "KAZ CAPITAL INVEST",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/otbasy/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-16964691": {
+    "id": "krisha-16964691",
+    "developer": "AIZ QURYLYS",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/aviator/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-17005429": {
+    "id": "krisha-17005429",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/greenlineflora/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-17013367": {
+    "id": "krisha-17013367",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/shattyq/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-17111695": {
+    "id": "krisha-17111695",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/velahouse/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-17549827": {
+    "id": "krisha-17549827",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/capitalparklight/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-17774261": {
+    "id": "krisha-17774261",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/modstandart/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-18033567": {
+    "id": "krisha-18033567",
+    "developer": "BI Group Север",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/arenatowers/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-18043709": {
+    "id": "krisha-18043709",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/greenlineatmosfera/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-18091699": {
+    "id": "krisha-18091699",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/greenlineviva/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-18142785": {
+    "id": "krisha-18142785",
+    "developer": "BI Group Север",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/nexpotrend/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-18392189": {
+    "id": "krisha-18392189",
+    "developer": "BI Group Север",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/sezimqalabaqyttowers/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-18724557": {
+    "id": "krisha-18724557",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/asylmurajubanov/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-19565371": {
+    "id": "krisha-19565371",
+    "developer": "BI Group Север",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/astra/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-19608847": {
+    "id": "krisha-19608847",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/capitalparkwater/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-19675966": {
+    "id": "krisha-19675966",
+    "developer": "BI Group Север",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/capitalparksky/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-19707814": {
+    "id": "krisha-19707814",
+    "developer": "BI Group Север",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/capitalparkemotions/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-19854344": {
+    "id": "krisha-19854344",
+    "developer": "Sardar Group",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/sardarcity2/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-19991227": {
+    "id": "krisha-19991227",
+    "developer": "BI Group Север",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/silva/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-20059946": {
+    "id": "krisha-20059946",
+    "developer": "ULYTAU GROUP",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/buqarjyrauexclusive2/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-20188748": {
+    "id": "krisha-20188748",
+    "developer": "BI Group Север",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/arenaunity/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-20300682": {
+    "id": "krisha-20300682",
+    "developer": "BI Group Север",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/sezimqalaorken/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-20314616": {
+    "id": "krisha-20314616",
+    "developer": "BI Group Север",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/arenalite/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-20383580": {
+    "id": "krisha-20383580",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/grandturanbusiness/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-20428835": {
+    "id": "krisha-20428835",
+    "developer": "BI Group Север",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/mone/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-20620639": {
+    "id": "krisha-20620639",
+    "developer": "BI Group Север",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/auez/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-20657366": {
+    "id": "krisha-20657366",
+    "developer": "BAZIS–А",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/adamantlife/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-20820666": {
+    "id": "krisha-20820666",
+    "developer": "NAK",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/dariya/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-21021178": {
+    "id": "krisha-21021178",
+    "developer": "BI Group Север",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/auezpark/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-21198987": {
+    "id": "krisha-21198987",
+    "developer": "BI Group Север",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/jetisusatti/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-21319257": {
+    "id": "krisha-21319257",
+    "developer": "BI Group Север",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/jetisunauryz/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-21340183": {
+    "id": "krisha-21340183",
+    "developer": "BI Group Север",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/uiasunqar/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-21562765": {
+    "id": "krisha-21562765",
+    "developer": "BI Group Север",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/familynest/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-21743672": {
+    "id": "krisha-21743672",
+    "developer": "GBG",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/bilim/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-21784611": {
+    "id": "krisha-21784611",
+    "developer": "Жар Курылыс",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/kultigen/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-21818092": {
+    "id": "krisha-21818092",
+    "developer": "BI Group Север",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/uiatarih/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-21855251": {
+    "id": "krisha-21855251",
+    "developer": "BI Group Север",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/uiabirlik/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-21855267": {
+    "id": "krisha-21855267",
+    "developer": "BI Group Север",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/uiadaryn/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-22047258": {
+    "id": "krisha-22047258",
+    "developer": "DFK Group",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/rauda2/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-22138271": {
+    "id": "krisha-22138271",
+    "developer": "BI Group Север",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/velora/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-22138538": {
+    "id": "krisha-22138538",
+    "developer": "BI Group Север",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/lavitacity/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-22247202": {
+    "id": "krisha-22247202",
+    "developer": "Sardar Group",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/sardarresidence/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-22279970": {
+    "id": "krisha-22279970",
+    "developer": "GBG",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/baqyt/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-22331184": {
+    "id": "krisha-22331184",
+    "developer": "G-Park",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/geneva2/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-22331202": {
+    "id": "krisha-22331202",
+    "developer": "G-Park",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/geneva3/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-22331217": {
+    "id": "krisha-22331217",
+    "developer": "G-Park",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/geneva4/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-22333347": {
+    "id": "krisha-22333347",
+    "developer": "BI Group Север",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/capitalparkjoy/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-22909450": {
+    "id": "krisha-22909450",
+    "developer": "ТОО \"Габа-Астана 01\"",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/naryskulova/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-23025464": {
+    "id": "krisha-23025464",
+    "developer": "BI Group Север",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/alemsana/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-23195976": {
+    "id": "krisha-23195976",
+    "developer": "BI Group Север",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/modfusion/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-23239060": {
+    "id": "krisha-23239060",
+    "developer": "SAT-NS",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/respublicatowers/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-23394590": {
+    "id": "krisha-23394590",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/onlysun/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-23395392": {
+    "id": "krisha-23395392",
+    "developer": "АстанаСтройДом",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/golfvillage/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-23546740": {
+    "id": "krisha-23546740",
+    "developer": "BI Group Север",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/greenlinetiara/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-23639822": {
+    "id": "krisha-23639822",
+    "developer": "Inju Invest",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/injudala/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-23646100": {
+    "id": "krisha-23646100",
+    "developer": "Меркурий и К",
+    "sourceUrl": "https://krisha.kz/complex/show/almaty/mjkaitmatova/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-23646158": {
+    "id": "krisha-23646158",
+    "developer": "Меркурий и К",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/mjke10/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-23676546": {
+    "id": "krisha-23676546",
+    "developer": "SAT-NS",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/abaicity/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-23824444": {
+    "id": "krisha-23824444",
+    "developer": "BI Group Север",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/alemzerde/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-24147694": {
+    "id": "krisha-24147694",
+    "developer": "Kalina Group",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/arucomfort/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-24238598": {
+    "id": "krisha-24238598",
+    "developer": "Aiva Group",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/aivabusiness/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-24546576": {
+    "id": "krisha-24546576",
+    "developer": "ТОО Raaf Group",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/swisscollection/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-24612834": {
+    "id": "krisha-24612834",
+    "developer": "BI Group Север",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/impulsesport/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-24639874": {
+    "id": "krisha-24639874",
+    "developer": "Beles",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/aqsarai/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8477044": {
+    "id": "krisha-8477044",
+    "developer": "NAK",
+    "sourceUrl": "https://krisha.kz/complex/show/akbulak-nak/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8477048": {
+    "id": "krisha-8477048",
+    "developer": "NAK",
+    "sourceUrl": "https://krisha.kz/complex/show/orynbor/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8477050": {
+    "id": "krisha-8477050",
+    "developer": "NAK",
+    "sourceUrl": "https://krisha.kz/complex/show/aray-1/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8477064": {
+    "id": "krisha-8477064",
+    "developer": "Tarlan Development",
+    "sourceUrl": "https://krisha.kz/complex/show/yasmin/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8477132": {
+    "id": "krisha-8477132",
+    "developer": "Найза-Курылыс",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/cmt/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8477234": {
+    "id": "krisha-8477234",
+    "developer": "Полет М",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/skazka/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8477272": {
+    "id": "krisha-8477272",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/sarmat-2/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8477274": {
+    "id": "krisha-8477274",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/sarmat/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8477280": {
+    "id": "krisha-8477280",
+    "developer": "Тамыз Инвест Групп",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/san-siti/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8477308": {
+    "id": "krisha-8477308",
+    "developer": "Астана Недвижимость",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/otyrar/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8477314": {
+    "id": "krisha-8477314",
+    "developer": "Инвестиционная строительная компания ASI",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/otel-diplomat/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8477320": {
+    "id": "krisha-8477320",
+    "developer": "ORDA INVEST",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/orken-de-ljuks/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8477330": {
+    "id": "krisha-8477330",
+    "developer": "Тамыз Инвест Групп",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/orbita-2/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8477418": {
+    "id": "krisha-8477418",
+    "developer": "Азбука Жилья Новостройки",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/mahabbat-2/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8477484": {
+    "id": "krisha-8477484",
+    "developer": "Жана Курылыс",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/karavan-1/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8477506": {
+    "id": "krisha-8477506",
+    "developer": "Альянсстройинвест",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/infiniti/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8477522": {
+    "id": "krisha-8477522",
+    "developer": "Бахус",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/zapad/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8477582": {
+    "id": "krisha-8477582",
+    "developer": "Номад Строй-ЭК",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/esil/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8477594": {
+    "id": "krisha-8477594",
+    "developer": "ORDA INVEST",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/evropa-palas/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8477644": {
+    "id": "krisha-8477644",
+    "developer": "Инвестиционная строительная компания ASI",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/vostok/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8477808": {
+    "id": "krisha-8477808",
+    "developer": "Стройинвест-СК ТОО",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/abaj-na-otyrar/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8477810": {
+    "id": "krisha-8477810",
+    "developer": "Mainstreet",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/victoria-palace/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8477814": {
+    "id": "krisha-8477814",
+    "developer": "Континет-Строй",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/7-kontinent/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8477818": {
+    "id": "krisha-8477818",
+    "developer": "ЖСК Алматы",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/7-bochek/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478170": {
+    "id": "krisha-8478170",
+    "developer": "Корпорация Астана-Стройинвест ТОО",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/abaj-na-pobedy/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478184": {
+    "id": "krisha-8478184",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/akbulak-town/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478208": {
+    "id": "krisha-8478208",
+    "developer": "Инвестиционная строительная компания ASI",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/zhagalau-2/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478218": {
+    "id": "krisha-8478218",
+    "developer": "Жана Курылыс",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/kulan-2/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478222": {
+    "id": "krisha-8478222",
+    "developer": "Бонита Инжиниринг",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/nursaja-bonita/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478230": {
+    "id": "krisha-8478230",
+    "developer": "Орал-дизайн-стройсервис",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/po-sejfullina/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478304": {
+    "id": "krisha-8478304",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/family-village-kg/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478340": {
+    "id": "krisha-8478340",
+    "developer": "Ромул",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/talapkerskij/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478350": {
+    "id": "krisha-8478350",
+    "developer": "Сади Групп",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/celinograd-2/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478468": {
+    "id": "krisha-8478468",
+    "developer": "Лея",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/aktanleya/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478486": {
+    "id": "krisha-8478486",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/bi-village-kg/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478490": {
+    "id": "krisha-8478490",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/garden-village-kg/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478496": {
+    "id": "krisha-8478496",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/vremena-goda/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478532": {
+    "id": "krisha-8478532",
+    "developer": "Технополисжилстрой",
+    "sourceUrl": "https://krisha.kz/complex/show/molodaya-sem-ya-pana/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478544": {
+    "id": "krisha-8478544",
+    "developer": "Шар-Құрылыс",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/altyn-shar/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478582": {
+    "id": "krisha-8478582",
+    "developer": "АстанаСтройДом",
+    "sourceUrl": "https://krisha.kz/complex/show/celinograd-3/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478666": {
+    "id": "krisha-8478666",
+    "developer": "Лея",
+    "sourceUrl": "https://krisha.kz/complex/show/leya-plyus/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478708": {
+    "id": "krisha-8478708",
+    "developer": "ЖСК Алматы",
+    "sourceUrl": "https://krisha.kz/complex/show/seyfullina-9-1/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478732": {
+    "id": "krisha-8478732",
+    "developer": "Толендi ЖСК",
+    "sourceUrl": "https://krisha.kz/complex/show/tolendy/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478746": {
+    "id": "krisha-8478746",
+    "developer": "Бахус-Астана",
+    "sourceUrl": "https://krisha.kz/complex/show/vostok-bahus/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478762": {
+    "id": "krisha-8478762",
+    "developer": "Азат-НТ Курылыс",
+    "sourceUrl": "https://krisha.kz/complex/show/po-koshkarbaeva/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478822": {
+    "id": "krisha-8478822",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/triumfal-naya-arka-apartment-for-rent/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478846": {
+    "id": "krisha-8478846",
+    "developer": "Елорда Курылыс Компаниясы",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/zhubanova-4/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478870": {
+    "id": "krisha-8478870",
+    "developer": "СК СЭТ-Теплопромстрой ТОО",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/teplotranzit/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478880": {
+    "id": "krisha-8478880",
+    "developer": "TS Com",
+    "sourceUrl": "https://krisha.kz/complex/show/zhiloy-dom-po-ul-aynakol/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478884": {
+    "id": "krisha-8478884",
+    "developer": "СК Астанатрансстрой",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/al-farabi-20/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478910": {
+    "id": "krisha-8478910",
+    "developer": "ЖСК Алматы",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/magistralnyj-2/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478914": {
+    "id": "krisha-8478914",
+    "developer": "Бахус",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/bahus/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478922": {
+    "id": "krisha-8478922",
+    "developer": "Толендi ЖСК",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/nipi-2/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478938": {
+    "id": "krisha-8478938",
+    "developer": "BAZIS–А",
+    "sourceUrl": "https://krisha.kz/complex/show/expo-gorodok/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478950": {
+    "id": "krisha-8478950",
+    "developer": "ЖСК Алматы",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/nord/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478970": {
+    "id": "krisha-8478970",
+    "developer": "Елорда Курылыс Компаниясы",
+    "sourceUrl": "https://krisha.kz/complex/show/elorda-damu-po-baytursynova/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478972": {
+    "id": "krisha-8478972",
+    "developer": "Ahsel",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/mkr-samal/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478974": {
+    "id": "krisha-8478974",
+    "developer": "Алматыкурылыс",
+    "sourceUrl": "https://krisha.kz/complex/show/mkr-sarayshik/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478976": {
+    "id": "krisha-8478976",
+    "developer": "BAZIS–А",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/3-gektara/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8478982": {
+    "id": "krisha-8478982",
+    "developer": "СК Астанатрансстрой",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/satti-7/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8479018": {
+    "id": "krisha-8479018",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/kamal-2/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8479056": {
+    "id": "krisha-8479056",
+    "developer": "Елорда Курылыс Компаниясы",
+    "sourceUrl": "https://krisha.kz/complex/show/merkuriy-2/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8479062": {
+    "id": "krisha-8479062",
+    "developer": "Елорда Курылыс Компаниясы",
+    "sourceUrl": "https://krisha.kz/complex/show/elorda-damu-po-aytmatova/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8479100": {
+    "id": "krisha-8479100",
+    "developer": "Номад Строй-ЭК",
+    "sourceUrl": "https://krisha.kz/complex/show/esil-bokeyhana-30/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8479104": {
+    "id": "krisha-8479104",
+    "developer": "КазСтройПодряд ТОО",
+    "sourceUrl": "https://krisha.kz/complex/show/elorda-damu-po-uly-dala/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8479126": {
+    "id": "krisha-8479126",
+    "developer": "ПСК Клен",
+    "sourceUrl": "https://krisha.kz/complex/show/del-fin-2/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8479178": {
+    "id": "krisha-8479178",
+    "developer": "Лея",
+    "sourceUrl": "https://krisha.kz/complex/show/leya-za-rekoy/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8479196": {
+    "id": "krisha-8479196",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/vremena-goda-zima/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8479198": {
+    "id": "krisha-8479198",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/vremena-goda-vesna/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8479202": {
+    "id": "krisha-8479202",
+    "developer": "Альянсстройинвест",
+    "sourceUrl": "https://krisha.kz/complex/show/gradkompleks-5/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8479224": {
+    "id": "krisha-8479224",
+    "developer": "ORDA INVEST",
+    "sourceUrl": "https://krisha.kz/complex/show/europe-palace-ii/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8479226": {
+    "id": "krisha-8479226",
+    "developer": "Елорда Курылыс Компаниясы",
+    "sourceUrl": "https://krisha.kz/complex/show/elorda-damu-na-sauran/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8479274": {
+    "id": "krisha-8479274",
+    "developer": "TS Com",
+    "sourceUrl": "https://krisha.kz/complex/show/astana-s-n/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8479292": {
+    "id": "krisha-8479292",
+    "developer": "Береке Курылыс 2030",
+    "sourceUrl": "https://krisha.kz/complex/show/briz/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8529528": {
+    "id": "krisha-8529528",
+    "developer": "ТОО «Pangaea Construction»",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/mjk-astana/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8538506": {
+    "id": "krisha-8538506",
+    "developer": "ФАО «Доступное жилье»",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/kg-urker/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8543554": {
+    "id": "krisha-8543554",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/bi-city-seoul/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8543556": {
+    "id": "krisha-8543556",
+    "developer": "Жана Курылыс",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/tursyn-astana/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8543582": {
+    "id": "krisha-8543582",
+    "developer": "Жана Курылыс",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/tursyn-astana-1/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8543588": {
+    "id": "krisha-8543588",
+    "developer": "Mabex Trade LTD",
+    "sourceUrl": "https://krisha.kz/complex/show/status/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8543602": {
+    "id": "krisha-8543602",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/bi-city-tokyo/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8543606": {
+    "id": "krisha-8543606",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/dream-city/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8543620": {
+    "id": "krisha-8543620",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/vremena-goda-leto/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8543650": {
+    "id": "krisha-8543650",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/botanicheskiy/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8561534": {
+    "id": "krisha-8561534",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/zelyonyy-kvartal/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8596270": {
+    "id": "krisha-8596270",
+    "developer": "Tumar Construction Company",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/tumar-grand-village/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8596960": {
+    "id": "krisha-8596960",
+    "developer": "BAZIS–А",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/millenium-park/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8632784": {
+    "id": "krisha-8632784",
+    "developer": "Шанг Хи Груп",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/exponewlife-2/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8636526": {
+    "id": "krisha-8636526",
+    "developer": "Шанырак 2006-НС",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/suleyman/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8699606": {
+    "id": "krisha-8699606",
+    "developer": "Global Expert Development",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/5-element/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8699702": {
+    "id": "krisha-8699702",
+    "developer": "Самрук Казына",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/pohuseinbentalal/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8702718": {
+    "id": "krisha-8702718",
+    "developer": "КазТемiрТрейд-2012 ТОО",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/inju/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8707482": {
+    "id": "krisha-8707482",
+    "developer": "Лея",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/leya-koktal/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8709020": {
+    "id": "krisha-8709020",
+    "developer": "Pucha",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/nordhaus/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-8709194": {
+    "id": "krisha-8709194",
+    "developer": "МС-7 ТОО",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/samal/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-9188548": {
+    "id": "krisha-9188548",
+    "developer": "General Capital Company",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/seven/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-9638263": {
+    "id": "krisha-9638263",
+    "developer": "G-Park",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/baqytpremium/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-9647471": {
+    "id": "krisha-9647471",
+    "developer": "Sardar Group",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/sapphire/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-9711627": {
+    "id": "krisha-9711627",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/astana/onlymoon/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-9718147": {
+    "id": "krisha-9718147",
+    "developer": "AC Estate",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/greenhouse/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-9817099": {
+    "id": "krisha-9817099",
+    "developer": "BI Group Юг",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/bitown/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  },
+  "krisha-9947469": {
+    "id": "krisha-9947469",
+    "developer": "ТОО «NTB Projects»",
+    "sourceUrl": "https://krisha.kz/complex/show/nur-sultan/aitumar/",
+    "confidence": "direct-published-field",
+    "method": "published-sidebar-field",
+    "checkedAt": "2026-12-12"
+  }
+}

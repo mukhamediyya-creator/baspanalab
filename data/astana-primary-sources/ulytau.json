@@ -1,0 +1,1317 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-13",
+  "developer": "ULYTAU Group",
+  "source": "https://property.ulytau-group.kz/projects",
+  "projects": [
+    {
+      "name": "ЖК Farabi park",
+      "developer": "ULYTAU Group",
+      "code": "farabipark",
+      "sourceUrl": "https://property.ulytau-group.kz/projects/farabipark/list",
+      "salesStatus": "active",
+      "construction": {
+        "statusId": "7d5be52d-52fa-4e14-a3bb-fa61757d4587",
+        "statusCode": "building",
+        "statusName": null,
+        "quarter": 4,
+        "year": 2027,
+        "acceptanceDate": null,
+        "registrationDate": null
+      },
+      "class": "comfort_plus",
+      "coordinates": {
+        "lat": 51.073506,
+        "lng": 71.44098
+      },
+      "address": "пр. Әл-Фараби, уч.51",
+      "officialProjectUrl": "https://farabipark.kz/",
+      "bookletUrl": "https://platform.ulytau-group.kz/storage/7750/Farabi-Park-_Elektr_-buklet.pdf",
+      "availableApartments": 209,
+      "allApartments": 312,
+      "statuses": {
+        "available": 209,
+        "sold": 102,
+        "reserved": 1
+      },
+      "minAvailablePrice": 22791336,
+      "minAvailableArea": 39.72,
+      "verifiedAt": "2026-12-13",
+      "finish": "rough",
+      "finishNote": "Not exposed in inventory JSON; need official booklet for completed project eligibility.",
+      "stockEvidence": {
+        "sourceUrl": "https://property.ulytau-group.kz/projects/farabipark/list",
+        "verifiedAt": "2026-12-13",
+        "availabilityScope": "project/phase",
+        "allowedPremiseType": "apartment",
+        "allowedUnitStatus": "available",
+        "availableApartmentCount": 209,
+        "excludes": [
+          "reserved",
+          "hold",
+          "sold",
+          "contract_check",
+          "deposit_check",
+          "commercial",
+          "parking",
+          "storage"
+        ],
+        "rawAvailableApartmentCount": 209,
+        "requiresMeaningfulPriceAndResidentialUnit": true
+      },
+      "availableExamples": [
+        {
+          "id": "01a217de-96b9-7874-a2ac-a15fe4b00289",
+          "number": "309",
+          "rooms": 1,
+          "floor": 9,
+          "area": 39.72,
+          "price": 22791336,
+          "pricePerMeter": 573800,
+          "status": "available",
+          "type": "apartment"
+        },
+        {
+          "id": "01a217de-96bd-7de7-b56a-94dacb58da1b",
+          "number": "310",
+          "rooms": 1,
+          "floor": 9,
+          "area": 41.12,
+          "price": 23376720,
+          "pricePerMeter": 568500,
+          "status": "available",
+          "type": "apartment"
+        },
+        {
+          "id": "01a217de-97c7-7cb1-a640-c4736d96dfa8",
+          "number": "275",
+          "rooms": 1,
+          "floor": 2,
+          "area": 41.12,
+          "price": 23376720,
+          "pricePerMeter": 568500,
+          "status": "available",
+          "type": "apartment"
+        }
+      ],
+      "finishEvidence": {
+        "sourceUrl": "https://homeportal.kz/ru/projects/zk-farabi-park",
+        "sourceApiUrl": "https://api.homeportal.kz/api/v1/objects-detail/1537",
+        "field": "apartmentData[].interior_finishing",
+        "value": "Черновая",
+        "scope": "exact registry project/phase",
+        "verifiedAt": "2026-12-13"
+      },
+      "coordinateEvidence": {
+        "sourceUrl": "https://homeportal.kz/ru/projects/zk-farabi-park",
+        "sourceApiUrl": "https://api.homeportal.kz/api/v1/objects-detail/1537",
+        "method": "exact named project + literal address/official linked website; inventory missing/duplicate error replaced",
+        "verifiedAt": "2026-12-13",
+        "registryAddress": "г.Астана, район Есиль, проспект Әл-Фараби, д. 51"
+      },
+      "include": true,
+      "rawAvailableApartments": 209,
+      "usableAvailableApartments": 209,
+      "sourceQuality": "meaningful_residential_offers",
+      "stockValidation": {
+        "guards": {
+          "minimumTotalPrice": 1000000,
+          "minimumPricePerSquareMetre": 10000,
+          "minimumApartmentArea": 10,
+          "maximumApartmentArea": 1000,
+          "minimumResidentialFloor": 1,
+          "minimumRooms": 1
+        },
+        "rawAvailableCount": 209,
+        "usableAvailableCount": 209,
+        "rejectedPlaceholderCount": 0,
+        "rejectedUnits": [],
+        "checkedAt": "2026-12-13",
+        "note": "Counts are observed source inventory snapshots; sentinel guards detect obvious placeholders, not valuations or a guarantee that units remain free."
+      }
+    },
+    {
+      "name": "ЖК \"Martebe\"",
+      "developer": "ULYTAU Group",
+      "code": "martebe",
+      "sourceUrl": "https://property.ulytau-group.kz/projects/martebe/list",
+      "salesStatus": "active",
+      "construction": {
+        "statusId": "7d5be52d-52fa-4e14-a3bb-fa61757d4587",
+        "statusCode": "building",
+        "statusName": null,
+        "quarter": 4,
+        "year": 2027,
+        "acceptanceDate": null,
+        "registrationDate": null
+      },
+      "class": "business",
+      "coordinates": {
+        "lat": 51.104748,
+        "lng": 71.356287
+      },
+      "address": "пр. Ұлы Дала, уч.8",
+      "officialProjectUrl": "https://ulytau.group/ru/martebe-demo-78612234/index.html",
+      "bookletUrl": "https://platform.ulytau-group.kz/storage/7248/MARTEBE-_Elektr_-prezentatsiia_szhataia-2-_1.pdf",
+      "availableApartments": 130,
+      "allApartments": 200,
+      "statuses": {
+        "sold": 70,
+        "available": 130
+      },
+      "minAvailablePrice": 30711020,
+      "minAvailableArea": 45.35,
+      "verifiedAt": "2026-12-13",
+      "finish": "rough",
+      "finishNote": "Not exposed in inventory JSON; need official booklet for completed project eligibility.",
+      "stockEvidence": {
+        "sourceUrl": "https://property.ulytau-group.kz/projects/martebe/list",
+        "verifiedAt": "2026-12-13",
+        "availabilityScope": "project/phase",
+        "allowedPremiseType": "apartment",
+        "allowedUnitStatus": "available",
+        "availableApartmentCount": 130,
+        "excludes": [
+          "reserved",
+          "hold",
+          "sold",
+          "contract_check",
+          "deposit_check",
+          "commercial",
+          "parking",
+          "storage"
+        ],
+        "rawAvailableApartmentCount": 130,
+        "requiresMeaningfulPriceAndResidentialUnit": true
+      },
+      "availableExamples": [
+        {
+          "id": "01a1eeb2-0122-744c-92e4-8afca8bb36e3",
+          "number": "103",
+          "rooms": 1,
+          "floor": 2,
+          "area": 45.35,
+          "price": 30711020,
+          "pricePerMeter": 677200,
+          "status": "available",
+          "type": "apartment"
+        },
+        {
+          "id": "01a1eeb2-012d-75c6-b543-43f0fa7585d3",
+          "number": "127",
+          "rooms": 1,
+          "floor": 6,
+          "area": 45.35,
+          "price": 30865210,
+          "pricePerMeter": 680600,
+          "status": "available",
+          "type": "apartment"
+        },
+        {
+          "id": "01a1eeb2-01ba-7ead-969c-80ef50aca486",
+          "number": "198",
+          "rooms": 1,
+          "floor": 18,
+          "area": 45.35,
+          "price": 30996725,
+          "pricePerMeter": 683500,
+          "status": "available",
+          "type": "apartment"
+        }
+      ],
+      "finishEvidence": {
+        "sourceUrl": "https://homeportal.kz/ru/projects/mzk-martebe",
+        "sourceApiUrl": "https://api.homeportal.kz/api/v1/objects-detail/1536",
+        "field": "apartmentData[].interior_finishing",
+        "value": "Черновая",
+        "scope": "exact registry project/phase",
+        "verifiedAt": "2026-12-13"
+      },
+      "coordinateEvidence": {
+        "sourceUrl": "https://homeportal.kz/ru/projects/mzk-martebe",
+        "sourceApiUrl": "https://api.homeportal.kz/api/v1/objects-detail/1536",
+        "method": "exact named project + literal address/official linked website; inventory missing/duplicate error replaced",
+        "verifiedAt": "2026-12-13",
+        "registryAddress": "г.Астана, район Нұра, проспект Улы Дала, д. 8"
+      },
+      "include": true,
+      "rawAvailableApartments": 130,
+      "usableAvailableApartments": 130,
+      "sourceQuality": "meaningful_residential_offers",
+      "stockValidation": {
+        "guards": {
+          "minimumTotalPrice": 1000000,
+          "minimumPricePerSquareMetre": 10000,
+          "minimumApartmentArea": 10,
+          "maximumApartmentArea": 1000,
+          "minimumResidentialFloor": 1,
+          "minimumRooms": 1
+        },
+        "rawAvailableCount": 130,
+        "usableAvailableCount": 130,
+        "rejectedPlaceholderCount": 0,
+        "rejectedUnits": [],
+        "checkedAt": "2026-12-13",
+        "note": "Counts are observed source inventory snapshots; sentinel guards detect obvious placeholders, not valuations or a guarantee that units remain free."
+      }
+    },
+    {
+      "name": "ЖК Anyz Avenue",
+      "developer": "ULYTAU Group",
+      "code": "anyz-avenue",
+      "sourceUrl": "https://property.ulytau-group.kz/projects/anyz-avenue/list",
+      "salesStatus": "active",
+      "construction": {
+        "statusId": "7d5be52d-52fa-4e14-a3bb-fa61757d4587",
+        "statusCode": "building",
+        "statusName": null,
+        "quarter": 4,
+        "year": 2026,
+        "acceptanceDate": null,
+        "registrationDate": null
+      },
+      "class": "comfort_plus",
+      "coordinates": {
+        "lat": 51.164127,
+        "lng": 71.392465
+      },
+      "address": "г. Астана, район Нура, ул. Е 882, уч. 13В",
+      "officialProjectUrl": null,
+      "bookletUrl": "https://platform.ulytau-group.kz/storage/6892/Elektr_-buklet-Anyz-Avenue-RUS-_04_08_2026.pdf",
+      "availableApartments": 110,
+      "allApartments": 403,
+      "statuses": {
+        "sold": 276,
+        "available": 110,
+        "deposit_check": 16,
+        "reserved": 1
+      },
+      "minAvailablePrice": 23306634,
+      "minAvailableArea": 40.17,
+      "verifiedAt": "2026-12-13",
+      "finish": "rough",
+      "finishNote": "Not exposed in inventory JSON; need official booklet for completed project eligibility.",
+      "stockEvidence": {
+        "sourceUrl": "https://property.ulytau-group.kz/projects/anyz-avenue/list",
+        "verifiedAt": "2026-12-13",
+        "availabilityScope": "project/phase",
+        "allowedPremiseType": "apartment",
+        "allowedUnitStatus": "available",
+        "availableApartmentCount": 110,
+        "excludes": [
+          "reserved",
+          "hold",
+          "sold",
+          "contract_check",
+          "deposit_check",
+          "commercial",
+          "parking",
+          "storage"
+        ],
+        "rawAvailableApartmentCount": 110,
+        "requiresMeaningfulPriceAndResidentialUnit": true
+      },
+      "availableExamples": [
+        {
+          "id": "019fefd3-1eac-7ea6-8c1d-dbe6eb25edf0",
+          "number": "211",
+          "rooms": 1,
+          "floor": 10,
+          "area": 40.17,
+          "price": 23306634,
+          "pricePerMeter": 580200,
+          "status": "available",
+          "type": "apartment"
+        },
+        {
+          "id": "019fefd3-1ed9-75f0-9dd0-8284dd3209c6",
+          "number": "248",
+          "rooms": 1,
+          "floor": 17,
+          "area": 41.36,
+          "price": 23500752,
+          "pricePerMeter": 568200,
+          "status": "available",
+          "type": "apartment"
+        },
+        {
+          "id": "019fefd3-1ed8-70eb-9728-4c85829ac80d",
+          "number": "247",
+          "rooms": 1,
+          "floor": 17,
+          "area": 43.75,
+          "price": 24670625,
+          "pricePerMeter": 563900,
+          "status": "available",
+          "type": "apartment"
+        }
+      ],
+      "finishEvidence": {
+        "sourceUrl": "https://homeportal.kz/ru/projects/mzk-anyz-avenue",
+        "sourceApiUrl": "https://api.homeportal.kz/api/v1/objects-detail/1449",
+        "field": "apartmentData[].interior_finishing",
+        "value": "Черновая",
+        "scope": "exact registry project/phase",
+        "verifiedAt": "2026-12-13"
+      },
+      "coordinateEvidence": {
+        "sourceUrl": "https://homeportal.kz/ru/projects/mzk-anyz-avenue",
+        "sourceApiUrl": "https://api.homeportal.kz/api/v1/objects-detail/1449",
+        "method": "exact named project + literal address/official linked website; inventory missing/duplicate error replaced",
+        "verifiedAt": "2026-12-13",
+        "registryAddress": "г. Астана, р. Нұра, ул. E 882, д. 13В"
+      },
+      "include": true,
+      "rawAvailableApartments": 110,
+      "usableAvailableApartments": 110,
+      "sourceQuality": "meaningful_residential_offers",
+      "stockValidation": {
+        "guards": {
+          "minimumTotalPrice": 1000000,
+          "minimumPricePerSquareMetre": 10000,
+          "minimumApartmentArea": 10,
+          "maximumApartmentArea": 1000,
+          "minimumResidentialFloor": 1,
+          "minimumRooms": 1
+        },
+        "rawAvailableCount": 110,
+        "usableAvailableCount": 110,
+        "rejectedPlaceholderCount": 0,
+        "rejectedUnits": [],
+        "checkedAt": "2026-12-13",
+        "note": "Counts are observed source inventory snapshots; sentinel guards detect obvious placeholders, not valuations or a guarantee that units remain free."
+      }
+    },
+    {
+      "name": "ЖК Shakarim Avenue",
+      "developer": "ULYTAU Group",
+      "code": "shakarim-avenue",
+      "sourceUrl": "https://property.ulytau-group.kz/projects/shakarim-avenue/list",
+      "salesStatus": "active",
+      "construction": {
+        "statusId": "7d5be52d-52fa-4e14-a3bb-fa61757d4587",
+        "statusCode": "building",
+        "statusName": null,
+        "quarter": 4,
+        "year": 2026,
+        "acceptanceDate": null,
+        "registrationDate": null
+      },
+      "class": "comfort_plus",
+      "coordinates": {
+        "lat": 51.164181,
+        "lng": 71.390873
+      },
+      "address": null,
+      "officialProjectUrl": "https://shakarimavenue.kz",
+      "bookletUrl": "https://platform.ulytau-group.kz/storage/6774/Elektr_-buklet-Shakarim-avenue-RUS-_15_05_2026.pdf",
+      "availableApartments": 121,
+      "allApartments": 418,
+      "statuses": {
+        "sold": 289,
+        "available": 121,
+        "reserved": 7,
+        "contract_check": 1
+      },
+      "minAvailablePrice": 23426751,
+      "minAvailableArea": 40.19,
+      "verifiedAt": "2026-12-13",
+      "finish": "unknown",
+      "finishNote": "Not exposed in inventory JSON; need official booklet for completed project eligibility.",
+      "stockEvidence": {
+        "sourceUrl": "https://property.ulytau-group.kz/projects/shakarim-avenue/list",
+        "verifiedAt": "2026-12-13",
+        "availabilityScope": "project/phase",
+        "allowedPremiseType": "apartment",
+        "allowedUnitStatus": "available",
+        "availableApartmentCount": 121,
+        "excludes": [
+          "reserved",
+          "hold",
+          "sold",
+          "contract_check",
+          "deposit_check",
+          "commercial",
+          "parking",
+          "storage"
+        ],
+        "rawAvailableApartmentCount": 121,
+        "requiresMeaningfulPriceAndResidentialUnit": true
+      },
+      "availableExamples": [
+        {
+          "id": "019e2592-ff83-7805-8bd1-80603dfe222b",
+          "number": "248",
+          "rooms": 1,
+          "floor": 17,
+          "area": 40.19,
+          "price": 23426751,
+          "pricePerMeter": 582900,
+          "status": "available",
+          "type": "apartment"
+        },
+        {
+          "id": "019e2592-ffbf-7715-9c98-19de385f75b0",
+          "number": "42",
+          "rooms": 1,
+          "floor": 2,
+          "area": 44.29,
+          "price": 25152291,
+          "pricePerMeter": 567900,
+          "status": "available",
+          "type": "apartment"
+        },
+        {
+          "id": "019e2593-0042-79ba-bff7-1b23fa21cb00",
+          "number": "44",
+          "rooms": 1,
+          "floor": 2,
+          "area": 44.59,
+          "price": 25309284,
+          "pricePerMeter": 567600,
+          "status": "available",
+          "type": "apartment"
+        }
+      ],
+      "finishEvidence": null,
+      "coordinateEvidence": {
+        "sourceUrl": "https://property.ulytau-group.kz/projects",
+        "method": "official inventory project coordinates",
+        "verifiedAt": "2026-12-13"
+      },
+      "include": true,
+      "rawAvailableApartments": 121,
+      "usableAvailableApartments": 121,
+      "sourceQuality": "meaningful_residential_offers",
+      "stockValidation": {
+        "guards": {
+          "minimumTotalPrice": 1000000,
+          "minimumPricePerSquareMetre": 10000,
+          "minimumApartmentArea": 10,
+          "maximumApartmentArea": 1000,
+          "minimumResidentialFloor": 1,
+          "minimumRooms": 1
+        },
+        "rawAvailableCount": 121,
+        "usableAvailableCount": 121,
+        "rejectedPlaceholderCount": 0,
+        "rejectedUnits": [],
+        "checkedAt": "2026-12-13",
+        "note": "Counts are observed source inventory snapshots; sentinel guards detect obvious placeholders, not valuations or a guarantee that units remain free."
+      }
+    },
+    {
+      "name": "ЖК Boztorgai",
+      "developer": "ULYTAU Group",
+      "code": "boztorgai",
+      "sourceUrl": "https://property.ulytau-group.kz/projects/boztorgai/list",
+      "salesStatus": "active",
+      "construction": {
+        "statusId": "7d5be52d-52fa-4e14-a3bb-fa61757d4587",
+        "statusCode": "building",
+        "statusName": null,
+        "quarter": 4,
+        "year": 2026,
+        "acceptanceDate": null,
+        "registrationDate": null
+      },
+      "class": "comfort_plus",
+      "coordinates": {
+        "lat": 51.11255817,
+        "lng": 71.49064178
+      },
+      "address": null,
+      "officialProjectUrl": "https://boztorgai.ulytau.group/",
+      "bookletUrl": "https://platform.ulytau-group.kz/storage/2219/Elektr_-buklet-Boztorgai-RUS-_13_04_2026.pdf",
+      "availableApartments": 34,
+      "allApartments": 340,
+      "statuses": {
+        "sold": 303,
+        "available": 34,
+        "reserved": 3
+      },
+      "minAvailablePrice": 22907357,
+      "minAvailableArea": 37.51,
+      "verifiedAt": "2026-12-13",
+      "finish": "unknown",
+      "finishNote": "Not exposed in inventory JSON; need official booklet for completed project eligibility.",
+      "stockEvidence": {
+        "sourceUrl": "https://property.ulytau-group.kz/projects/boztorgai/list",
+        "verifiedAt": "2026-12-13",
+        "availabilityScope": "project/phase",
+        "allowedPremiseType": "apartment",
+        "allowedUnitStatus": "available",
+        "availableApartmentCount": 34,
+        "excludes": [
+          "reserved",
+          "hold",
+          "sold",
+          "contract_check",
+          "deposit_check",
+          "commercial",
+          "parking",
+          "storage"
+        ],
+        "rawAvailableApartmentCount": 34,
+        "requiresMeaningfulPriceAndResidentialUnit": true
+      },
+      "availableExamples": [
+        {
+          "id": "019d8080-3b67-7334-9cd4-437327c8106b",
+          "number": "66",
+          "rooms": 1,
+          "floor": 12,
+          "area": 37.51,
+          "price": 22907357,
+          "pricePerMeter": 610700,
+          "status": "available",
+          "type": "apartment"
+        },
+        {
+          "id": "019d8080-3c8f-765c-ae94-129f560602ee",
+          "number": "182",
+          "rooms": 1,
+          "floor": 12,
+          "area": 37.51,
+          "price": 23087405,
+          "pricePerMeter": 615500,
+          "status": "available",
+          "type": "apartment"
+        },
+        {
+          "id": "019d8080-3ce7-7828-afd4-d0428c1644c8",
+          "number": "187",
+          "rooms": 1,
+          "floor": 12,
+          "area": 37.51,
+          "price": 23087405,
+          "pricePerMeter": 615500,
+          "status": "available",
+          "type": "apartment"
+        }
+      ],
+      "finishEvidence": null,
+      "coordinateEvidence": {
+        "sourceUrl": "https://property.ulytau-group.kz/projects",
+        "method": "official inventory project coordinates",
+        "verifiedAt": "2026-12-13"
+      },
+      "include": true,
+      "rawAvailableApartments": 34,
+      "usableAvailableApartments": 34,
+      "sourceQuality": "meaningful_residential_offers",
+      "stockValidation": {
+        "guards": {
+          "minimumTotalPrice": 1000000,
+          "minimumPricePerSquareMetre": 10000,
+          "minimumApartmentArea": 10,
+          "maximumApartmentArea": 1000,
+          "minimumResidentialFloor": 1,
+          "minimumRooms": 1
+        },
+        "rawAvailableCount": 34,
+        "usableAvailableCount": 34,
+        "rejectedPlaceholderCount": 0,
+        "rejectedUnits": [],
+        "checkedAt": "2026-12-13",
+        "note": "Counts are observed source inventory snapshots; sentinel guards detect obvious placeholders, not valuations or a guarantee that units remain free."
+      }
+    },
+    {
+      "name": "ЖК Abay Joly Avenue 5",
+      "developer": "ULYTAU Group",
+      "code": "abai-joly-avenue",
+      "sourceUrl": "https://property.ulytau-group.kz/projects/abai-joly-avenue/list",
+      "salesStatus": "active",
+      "construction": {
+        "statusId": "7d5be52d-52fa-4e14-a3bb-fa61757d4587",
+        "statusCode": "building",
+        "statusName": null,
+        "quarter": 4,
+        "year": 2026,
+        "acceptanceDate": null,
+        "registrationDate": null
+      },
+      "class": "comfort_plus",
+      "coordinates": {
+        "lat": 51.1656,
+        "lng": 71.3924
+      },
+      "address": null,
+      "officialProjectUrl": "https://abaijoly-avenue.kz/",
+      "bookletUrl": "https://platform.ulytau-group.kz/storage/67/Elektronnyi_-buklet-ABAI-JOLY-AVENUE-_03_12_-_3.pdf",
+      "availableApartments": 19,
+      "allApartments": 282,
+      "statuses": {
+        "sold": 256,
+        "contract_check": 1,
+        "available": 19,
+        "reserved": 6
+      },
+      "minAvailablePrice": 27103560,
+      "minAvailableArea": 44,
+      "verifiedAt": "2026-12-13",
+      "finish": "unknown",
+      "finishNote": "Not exposed in inventory JSON; need official booklet for completed project eligibility.",
+      "stockEvidence": {
+        "sourceUrl": "https://property.ulytau-group.kz/projects/abai-joly-avenue/list",
+        "verifiedAt": "2026-12-13",
+        "availabilityScope": "project/phase",
+        "allowedPremiseType": "apartment",
+        "allowedUnitStatus": "available",
+        "availableApartmentCount": 19,
+        "excludes": [
+          "reserved",
+          "hold",
+          "sold",
+          "contract_check",
+          "deposit_check",
+          "commercial",
+          "parking",
+          "storage"
+        ],
+        "rawAvailableApartmentCount": 19,
+        "requiresMeaningfulPriceAndResidentialUnit": true
+      },
+      "availableExamples": [
+        {
+          "id": "019d2d77-32fa-7788-853d-0ce8751f2cd1",
+          "number": "212",
+          "rooms": 1,
+          "floor": 6,
+          "area": 44,
+          "price": 27103560,
+          "pricePerMeter": 615990,
+          "status": "available",
+          "type": "apartment"
+        },
+        {
+          "id": "019d2d77-341a-7d1d-856d-f77c09bbf07c",
+          "number": "74",
+          "rooms": 2,
+          "floor": 12,
+          "area": 48.6,
+          "price": 31152114,
+          "pricePerMeter": 640990,
+          "status": "available",
+          "type": "apartment"
+        },
+        {
+          "id": "019d2d77-33a5-7197-b488-5e0520b2ac89",
+          "number": "94",
+          "rooms": 2,
+          "floor": 15,
+          "area": 52.6,
+          "price": 32138074,
+          "pricePerMeter": 610990,
+          "status": "available",
+          "type": "apartment"
+        }
+      ],
+      "finishEvidence": null,
+      "coordinateEvidence": {
+        "sourceUrl": "https://property.ulytau-group.kz/projects",
+        "method": "official inventory project coordinates",
+        "verifiedAt": "2026-12-13"
+      },
+      "include": true,
+      "rawAvailableApartments": 19,
+      "usableAvailableApartments": 19,
+      "sourceQuality": "meaningful_residential_offers",
+      "stockValidation": {
+        "guards": {
+          "minimumTotalPrice": 1000000,
+          "minimumPricePerSquareMetre": 10000,
+          "minimumApartmentArea": 10,
+          "maximumApartmentArea": 1000,
+          "minimumResidentialFloor": 1,
+          "minimumRooms": 1
+        },
+        "rawAvailableCount": 19,
+        "usableAvailableCount": 19,
+        "rejectedPlaceholderCount": 0,
+        "rejectedUnits": [],
+        "checkedAt": "2026-12-13",
+        "note": "Counts are observed source inventory snapshots; sentinel guards detect obvious placeholders, not valuations or a guarantee that units remain free."
+      }
+    },
+    {
+      "name": "ALTYN SAULET 3",
+      "developer": "ULYTAU Group",
+      "code": "altyn-saulet-3",
+      "sourceUrl": "https://property.ulytau-group.kz/projects/altyn-saulet-3/list",
+      "salesStatus": "active",
+      "construction": {
+        "statusId": "133add61-e8b0-4390-bbc3-1fbdb9621e35",
+        "statusCode": "commissioned",
+        "statusName": null,
+        "quarter": 3,
+        "year": 2025,
+        "acceptanceDate": null,
+        "registrationDate": null
+      },
+      "class": "comfort",
+      "coordinates": {
+        "lat": 51.13972,
+        "lng": 71.359292
+      },
+      "address": "Астана , район Нұра, улица Е 429, дом 14/2",
+      "officialProjectUrl": "https://altyn-saulet.kz/",
+      "bookletUrl": "https://platform.ulytau-group.kz/storage/89/Elektr_-prez_-ALTYN-SAULET-3-_14_03_2025_-_2_-_1.pdf",
+      "availableApartments": 3,
+      "allApartments": 405,
+      "statuses": {
+        "sold": 396,
+        "available": 3,
+        "reserved": 6
+      },
+      "minAvailablePrice": 43420800,
+      "minAvailableArea": 95.9,
+      "verifiedAt": "2026-12-13",
+      "finish": "rough",
+      "finishNote": "Not exposed in inventory JSON; need official booklet for completed project eligibility.",
+      "stockEvidence": {
+        "sourceUrl": "https://property.ulytau-group.kz/projects/altyn-saulet-3/list",
+        "verifiedAt": "2026-12-13",
+        "availabilityScope": "project/phase",
+        "allowedPremiseType": "apartment",
+        "allowedUnitStatus": "available",
+        "availableApartmentCount": 3,
+        "excludes": [
+          "reserved",
+          "hold",
+          "sold",
+          "contract_check",
+          "deposit_check",
+          "commercial",
+          "parking",
+          "storage"
+        ],
+        "rawAvailableApartmentCount": 3,
+        "requiresMeaningfulPriceAndResidentialUnit": true
+      },
+      "availableExamples": [
+        {
+          "id": "019d2d74-4025-7a66-a110-4364aee3cfa1",
+          "number": "151",
+          "rooms": 3,
+          "floor": 14,
+          "area": 96,
+          "price": 43420800,
+          "pricePerMeter": 452300,
+          "status": "available",
+          "type": "apartment"
+        },
+        {
+          "id": "019d2d74-406f-70f2-ba5e-0f198dd021ba",
+          "number": "131",
+          "rooms": 3,
+          "floor": 10,
+          "area": 95.9,
+          "price": 44208941,
+          "pricePerMeter": 460990,
+          "status": "available",
+          "type": "apartment"
+        },
+        {
+          "id": "019d2d74-4050-7211-b348-8282fe357109",
+          "number": "136",
+          "rooms": 3,
+          "floor": 11,
+          "area": 96,
+          "price": 44255040,
+          "pricePerMeter": 460990,
+          "status": "available",
+          "type": "apartment"
+        }
+      ],
+      "finishEvidence": {
+        "sourceUrl": "https://homeportal.kz/ru/projects/zk-altyn-saulet-3-ocered",
+        "sourceApiUrl": "https://api.homeportal.kz/api/v1/objects-detail/1060",
+        "field": "apartmentData[].interior_finishing",
+        "value": "Черновая",
+        "scope": "exact registry project/phase",
+        "verifiedAt": "2026-12-13"
+      },
+      "coordinateEvidence": {
+        "sourceUrl": "https://property.ulytau-group.kz/projects",
+        "method": "official inventory project coordinates",
+        "verifiedAt": "2026-12-13"
+      },
+      "include": true,
+      "rawAvailableApartments": 3,
+      "usableAvailableApartments": 3,
+      "sourceQuality": "meaningful_residential_offers",
+      "stockValidation": {
+        "guards": {
+          "minimumTotalPrice": 1000000,
+          "minimumPricePerSquareMetre": 10000,
+          "minimumApartmentArea": 10,
+          "maximumApartmentArea": 1000,
+          "minimumResidentialFloor": 1,
+          "minimumRooms": 1
+        },
+        "rawAvailableCount": 3,
+        "usableAvailableCount": 3,
+        "rejectedPlaceholderCount": 0,
+        "rejectedUnits": [],
+        "checkedAt": "2026-12-13",
+        "note": "Counts are observed source inventory snapshots; sentinel guards detect obvious placeholders, not valuations or a guarantee that units remain free."
+      }
+    }
+  ],
+  "negativeControls": [
+    {
+      "name": "ALTYN SAULET 2",
+      "developer": "ULYTAU Group",
+      "code": "altyn-saulet-2",
+      "sourceUrl": "https://property.ulytau-group.kz/projects/altyn-saulet-2/list",
+      "salesStatus": "active",
+      "construction": {
+        "statusId": "133add61-e8b0-4390-bbc3-1fbdb9621e35",
+        "statusCode": "commissioned",
+        "statusName": null,
+        "quarter": 3,
+        "year": 2025,
+        "acceptanceDate": null,
+        "registrationDate": null
+      },
+      "class": "comfort",
+      "coordinates": {
+        "lat": 51.140721,
+        "lng": 71.36016
+      },
+      "address": "Астана , район Нұра, улица Е 429, дом 14/2",
+      "officialProjectUrl": "https://altyn-saulet.kz/",
+      "bookletUrl": "https://platform.ulytau-group.kz/storage/159/El_-buklet-ALTYN-SAULET-2-Ochered-_14_03_2025_-_1.pdf",
+      "availableApartments": 0,
+      "allApartments": 466,
+      "statuses": {
+        "sold": 463,
+        "reserved": 2,
+        "available": 1
+      },
+      "minAvailablePrice": null,
+      "minAvailableArea": null,
+      "verifiedAt": "2026-12-13",
+      "finish": "rough",
+      "finishNote": "Not exposed in inventory JSON; need official booklet for completed project eligibility.",
+      "stockEvidence": {
+        "sourceUrl": "https://property.ulytau-group.kz/projects/altyn-saulet-2/list",
+        "verifiedAt": "2026-12-13",
+        "availabilityScope": "project/phase",
+        "allowedPremiseType": "apartment",
+        "allowedUnitStatus": "available",
+        "availableApartmentCount": 0,
+        "excludes": [
+          "reserved",
+          "hold",
+          "sold",
+          "contract_check",
+          "deposit_check",
+          "commercial",
+          "parking",
+          "storage"
+        ],
+        "rawAvailableApartmentCount": 1,
+        "requiresMeaningfulPriceAndResidentialUnit": true
+      },
+      "availableExamples": [],
+      "finishEvidence": {
+        "sourceUrl": "https://homeportal.kz/ru/projects/zk-altyn-saulet-2-ocered",
+        "sourceApiUrl": "https://api.homeportal.kz/api/v1/objects-detail/1046",
+        "field": "apartmentData[].interior_finishing",
+        "value": "Черновая",
+        "scope": "exact registry project/phase",
+        "verifiedAt": "2026-12-13"
+      },
+      "coordinateEvidence": {
+        "sourceUrl": "https://property.ulytau-group.kz/projects",
+        "method": "official inventory project coordinates",
+        "verifiedAt": "2026-12-13"
+      },
+      "include": false,
+      "rawAvailableApartments": 1,
+      "usableAvailableApartments": 0,
+      "sourceQuality": "placeholder_only",
+      "stockValidation": {
+        "guards": {
+          "minimumTotalPrice": 1000000,
+          "minimumPricePerSquareMetre": 10000,
+          "minimumApartmentArea": 10,
+          "maximumApartmentArea": 1000,
+          "minimumResidentialFloor": 1,
+          "minimumRooms": 1
+        },
+        "rawAvailableCount": 1,
+        "usableAvailableCount": 0,
+        "rejectedPlaceholderCount": 1,
+        "rejectedUnits": [
+          {
+            "id": "019d2d76-177c-7919-bdb2-b9ba98a94b65",
+            "number": "288",
+            "floor": 0,
+            "rooms": 1,
+            "area": 41.01,
+            "price": 41,
+            "pricePerMeter": 1,
+            "reasons": [
+              "missing_or_placeholder_total_price",
+              "missing_or_placeholder_price_per_m2",
+              "missing_or_nonresidential_floor"
+            ]
+          }
+        ],
+        "checkedAt": "2026-12-13",
+        "note": "Counts are observed source inventory snapshots; sentinel guards detect obvious placeholders, not valuations or a guarantee that units remain free."
+      },
+      "exclusionReason": "only_placeholder_available_record_no_meaningful_offer"
+    },
+    {
+      "name": "ЖК New City Life",
+      "developer": "ULYTAU Group",
+      "code": "new-city-life",
+      "sourceUrl": "https://property.ulytau-group.kz/projects/new-city-life/list",
+      "salesStatus": "active",
+      "construction": {
+        "statusId": "133add61-e8b0-4390-bbc3-1fbdb9621e35",
+        "statusCode": "commissioned",
+        "statusName": null,
+        "quarter": 4,
+        "year": 2025,
+        "acceptanceDate": null,
+        "registrationDate": null
+      },
+      "class": "comfort_plus",
+      "coordinates": {
+        "lat": 51.1652,
+        "lng": 71.3892
+      },
+      "address": "Астана , район «Нұра», улица Е882, дом 7",
+      "officialProjectUrl": "https://newcitylife.kz/",
+      "bookletUrl": "https://platform.ulytau-group.kz/storage/39/Elektr_-bukl_-NEW-CITY-LIFE-_22_04.pdf",
+      "availableApartments": 0,
+      "allApartments": 717,
+      "statuses": {
+        "sold": 697,
+        "reserved": 20
+      },
+      "minAvailablePrice": null,
+      "minAvailableArea": null,
+      "verifiedAt": "2026-12-13",
+      "finish": "unknown",
+      "finishNote": "Not exposed in inventory JSON; need official booklet for completed project eligibility.",
+      "stockEvidence": {
+        "sourceUrl": "https://property.ulytau-group.kz/projects/new-city-life/list",
+        "verifiedAt": "2026-12-13",
+        "availabilityScope": "project/phase",
+        "allowedPremiseType": "apartment",
+        "allowedUnitStatus": "available",
+        "availableApartmentCount": 0,
+        "excludes": [
+          "reserved",
+          "hold",
+          "sold",
+          "contract_check",
+          "deposit_check",
+          "commercial",
+          "parking",
+          "storage"
+        ],
+        "rawAvailableApartmentCount": 0,
+        "requiresMeaningfulPriceAndResidentialUnit": true
+      },
+      "availableExamples": [],
+      "finishEvidence": null,
+      "coordinateEvidence": {
+        "sourceUrl": "https://property.ulytau-group.kz/projects",
+        "method": "official inventory project coordinates",
+        "verifiedAt": "2026-12-13"
+      },
+      "include": false,
+      "exclusionReason": "zero_available_apartments",
+      "rawAvailableApartments": 0,
+      "usableAvailableApartments": 0,
+      "sourceQuality": "no_available_apartments",
+      "stockValidation": {
+        "guards": {
+          "minimumTotalPrice": 1000000,
+          "minimumPricePerSquareMetre": 10000,
+          "minimumApartmentArea": 10,
+          "maximumApartmentArea": 1000,
+          "minimumResidentialFloor": 1,
+          "minimumRooms": 1
+        },
+        "rawAvailableCount": 0,
+        "usableAvailableCount": 0,
+        "rejectedPlaceholderCount": 0,
+        "rejectedUnits": [],
+        "checkedAt": "2026-12-13",
+        "note": "Counts are observed source inventory snapshots; sentinel guards detect obvious placeholders, not valuations or a guarantee that units remain free."
+      }
+    },
+    {
+      "name": "ЖК SALMAN CITY 2",
+      "developer": "ULYTAU Group",
+      "code": "salman-city-2",
+      "sourceUrl": "https://property.ulytau-group.kz/projects/salman-city-2/list",
+      "salesStatus": "active",
+      "construction": {
+        "statusId": "133add61-e8b0-4390-bbc3-1fbdb9621e35",
+        "statusCode": "commissioned",
+        "statusName": null,
+        "quarter": 4,
+        "year": 2025,
+        "acceptanceDate": null,
+        "registrationDate": null
+      },
+      "class": "comfort_plus",
+      "coordinates": {
+        "lat": 51.09584,
+        "lng": 71.381291
+      },
+      "address": "Астана , район «Нұра», улица Қазыбек би, дом 41",
+      "officialProjectUrl": "https://salman-city.kz/",
+      "bookletUrl": "https://platform.ulytau-group.kz/storage/80/Elektr_buklet-SALMAN-CITY-2-_25_02_2025.pdf",
+      "availableApartments": 0,
+      "allApartments": 315,
+      "statuses": {
+        "sold": 313,
+        "reserved": 2
+      },
+      "minAvailablePrice": null,
+      "minAvailableArea": null,
+      "verifiedAt": "2026-12-13",
+      "finish": "unknown",
+      "finishNote": "Not exposed in inventory JSON; need official booklet for completed project eligibility.",
+      "stockEvidence": {
+        "sourceUrl": "https://property.ulytau-group.kz/projects/salman-city-2/list",
+        "verifiedAt": "2026-12-13",
+        "availabilityScope": "project/phase",
+        "allowedPremiseType": "apartment",
+        "allowedUnitStatus": "available",
+        "availableApartmentCount": 0,
+        "excludes": [
+          "reserved",
+          "hold",
+          "sold",
+          "contract_check",
+          "deposit_check",
+          "commercial",
+          "parking",
+          "storage"
+        ],
+        "rawAvailableApartmentCount": 0,
+        "requiresMeaningfulPriceAndResidentialUnit": true
+      },
+      "availableExamples": [],
+      "finishEvidence": null,
+      "coordinateEvidence": {
+        "sourceUrl": "https://property.ulytau-group.kz/projects",
+        "method": "official inventory project coordinates",
+        "verifiedAt": "2026-12-13"
+      },
+      "include": false,
+      "exclusionReason": "zero_available_apartments",
+      "rawAvailableApartments": 0,
+      "usableAvailableApartments": 0,
+      "sourceQuality": "no_available_apartments",
+      "stockValidation": {
+        "guards": {
+          "minimumTotalPrice": 1000000,
+          "minimumPricePerSquareMetre": 10000,
+          "minimumApartmentArea": 10,
+          "maximumApartmentArea": 1000,
+          "minimumResidentialFloor": 1,
+          "minimumRooms": 1
+        },
+        "rawAvailableCount": 0,
+        "usableAvailableCount": 0,
+        "rejectedPlaceholderCount": 0,
+        "rejectedUnits": [],
+        "checkedAt": "2026-12-13",
+        "note": "Counts are observed source inventory snapshots; sentinel guards detect obvious placeholders, not valuations or a guarantee that units remain free."
+      }
+    },
+    {
+      "name": "ABAI JOLY 3",
+      "developer": "ULYTAU Group",
+      "code": "abai-joly-3",
+      "sourceUrl": "https://property.ulytau-group.kz/projects/abai-joly-3/list",
+      "salesStatus": "active",
+      "construction": {
+        "statusId": "133add61-e8b0-4390-bbc3-1fbdb9621e35",
+        "statusCode": "commissioned",
+        "statusName": null,
+        "quarter": 3,
+        "year": 2025,
+        "acceptanceDate": null,
+        "registrationDate": null
+      },
+      "class": "comfort_plus",
+      "coordinates": {
+        "lat": 51.164642,
+        "lng": 71.393968
+      },
+      "address": null,
+      "officialProjectUrl": "https://abaijoly.kz",
+      "bookletUrl": "https://platform.ulytau-group.kz/storage/149/ABAI-JOLY-3-_elektronnyi_-buklet_ULYTAU-GROUP_01.pdf",
+      "availableApartments": 0,
+      "allApartments": 392,
+      "statuses": {
+        "sold": 392
+      },
+      "minAvailablePrice": null,
+      "minAvailableArea": null,
+      "verifiedAt": "2026-12-13",
+      "finish": "unknown",
+      "finishNote": "Not exposed in inventory JSON; need official booklet for completed project eligibility.",
+      "stockEvidence": {
+        "sourceUrl": "https://property.ulytau-group.kz/projects/abai-joly-3/list",
+        "verifiedAt": "2026-12-13",
+        "availabilityScope": "project/phase",
+        "allowedPremiseType": "apartment",
+        "allowedUnitStatus": "available",
+        "availableApartmentCount": 0,
+        "excludes": [
+          "reserved",
+          "hold",
+          "sold",
+          "contract_check",
+          "deposit_check",
+          "commercial",
+          "parking",
+          "storage"
+        ],
+        "rawAvailableApartmentCount": 0,
+        "requiresMeaningfulPriceAndResidentialUnit": true
+      },
+      "availableExamples": [],
+      "finishEvidence": null,
+      "coordinateEvidence": {
+        "sourceUrl": "https://property.ulytau-group.kz/projects",
+        "method": "official inventory project coordinates",
+        "verifiedAt": "2026-12-13"
+      },
+      "include": false,
+      "exclusionReason": "zero_available_apartments",
+      "rawAvailableApartments": 0,
+      "usableAvailableApartments": 0,
+      "sourceQuality": "no_available_apartments",
+      "stockValidation": {
+        "guards": {
+          "minimumTotalPrice": 1000000,
+          "minimumPricePerSquareMetre": 10000,
+          "minimumApartmentArea": 10,
+          "maximumApartmentArea": 1000,
+          "minimumResidentialFloor": 1,
+          "minimumRooms": 1
+        },
+        "rawAvailableCount": 0,
+        "usableAvailableCount": 0,
+        "rejectedPlaceholderCount": 0,
+        "rejectedUnits": [],
+        "checkedAt": "2026-12-13",
+        "note": "Counts are observed source inventory snapshots; sentinel guards detect obvious placeholders, not valuations or a guarantee that units remain free."
+      }
+    },
+    {
+      "name": "ЖК SALMAN CITY 1",
+      "developer": "ULYTAU Group",
+      "code": "salman-city-1",
+      "sourceUrl": "https://property.ulytau-group.kz/projects/salman-city-1/list",
+      "salesStatus": "active",
+      "construction": {
+        "statusId": "133add61-e8b0-4390-bbc3-1fbdb9621e35",
+        "statusCode": "commissioned",
+        "statusName": null,
+        "quarter": 2,
+        "year": 2025,
+        "acceptanceDate": null,
+        "registrationDate": null
+      },
+      "class": "comfort_plus",
+      "coordinates": {
+        "lat": 51.097172,
+        "lng": 71.382378
+      },
+      "address": null,
+      "officialProjectUrl": "https://salman-city.kz/",
+      "bookletUrl": "https://platform.ulytau-group.kz/storage/2228/Elektr_-prezent_-SALMAN-CITY-_ULYTAU-Group_-19_11_-_Novye-rendera-noyabr.pdf",
+      "availableApartments": 0,
+      "allApartments": 281,
+      "statuses": {
+        "sold": 281
+      },
+      "minAvailablePrice": null,
+      "minAvailableArea": null,
+      "verifiedAt": "2026-12-13",
+      "finish": "unknown",
+      "finishNote": "Not exposed in inventory JSON; need official booklet for completed project eligibility.",
+      "stockEvidence": {
+        "sourceUrl": "https://property.ulytau-group.kz/projects/salman-city-1/list",
+        "verifiedAt": "2026-12-13",
+        "availabilityScope": "project/phase",
+        "allowedPremiseType": "apartment",
+        "allowedUnitStatus": "available",
+        "availableApartmentCount": 0,
+        "excludes": [
+          "reserved",
+          "hold",
+          "sold",
+          "contract_check",
+          "deposit_check",
+          "commercial",
+          "parking",
+          "storage"
+        ],
+        "rawAvailableApartmentCount": 0,
+        "requiresMeaningfulPriceAndResidentialUnit": true
+      },
+      "availableExamples": [],
+      "finishEvidence": null,
+      "coordinateEvidence": {
+        "sourceUrl": "https://property.ulytau-group.kz/projects",
+        "method": "official inventory project coordinates",
+        "verifiedAt": "2026-12-13"
+      },
+      "include": false,
+      "exclusionReason": "zero_available_apartments",
+      "rawAvailableApartments": 0,
+      "usableAvailableApartments": 0,
+      "sourceQuality": "no_available_apartments",
+      "stockValidation": {
+        "guards": {
+          "minimumTotalPrice": 1000000,
+          "minimumPricePerSquareMetre": 10000,
+          "minimumApartmentArea": 10,
+          "maximumApartmentArea": 1000,
+          "minimumResidentialFloor": 1,
+          "minimumRooms": 1
+        },
+        "rawAvailableCount": 0,
+        "usableAvailableCount": 0,
+        "rejectedPlaceholderCount": 0,
+        "rejectedUnits": [],
+        "checkedAt": "2026-12-13",
+        "note": "Counts are observed source inventory snapshots; sentinel guards detect obvious placeholders, not valuations or a guarantee that units remain free."
+      }
+    }
+  ],
+  "coverage": {
+    "catalogProjects": 12,
+    "included": 7,
+    "excluded": 5,
+    "rawAvailableApartmentCount": 627,
+    "usableAvailableApartmentCount": 626,
+    "rejectedPlaceholderApartmentCount": 1
+  },
+  "limitations": [
+    "Availability is an observed inventory snapshot, changes at developer; no reservation or banking approval assumed.",
+    "Completed properties included only if official phase specification says Черновая and current available apartment count is positive.",
+    "Building project finish may remain unknown; no renovated-ready units are advertised by this dataset.",
+    "Bad duplicated developer coordinates for Farabi/Martebe and missing Anyz coords corrected using exact matching official registry project/address, no geocoding approximation.",
+    "ALTYN SAULET2 was removed: its only available source record had total price41KZT, price/m²1KZT, floor0. It is not shown as a real developer offer."
+  ],
+  "auditVersion": "2026-12-13.2"
+}

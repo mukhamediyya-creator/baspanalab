@@ -1,0 +1,795 @@
+{
+  "schemaVersion": 1,
+  "version": "2026-12-09.1",
+  "verifiedAt": "2026-12-09",
+  "reviewAfterDays": 90,
+  "currency": "KZT",
+  "planningDebtRatio": 0.5,
+  "programs": [
+    {
+      "id": "72025",
+      "name": {
+        "kk": "7-20-25",
+        "ru": "7-20-25",
+        "en": "7-20-25"
+      },
+      "bank": "ҚФУ / КФУ",
+      "model": "annuity",
+      "rate": {
+        "min": 7,
+        "max": 7,
+        "gesv": "7.2–7.8%"
+      },
+      "minAge": 18,
+      "ageRequiresBankCheck": true,
+      "minYears": 1,
+      "maxYears": 25,
+      "downPercent": 20,
+      "markets": [
+        "new"
+      ],
+      "propertyKinds": [
+        "apartment"
+      ],
+      "maxPriceByCity": {
+        "astana": 30000000,
+        "almaty": 30000000,
+        "aktau": 30000000,
+        "atyrau": 30000000,
+        "shymkent": 30000000,
+        "karaganda": 25000000,
+        "default": 20000000
+      },
+      "requirements": [
+        {
+          "field": "citizenship",
+          "value": "citizen",
+          "reason": "citizenOnly",
+          "severity": "ineligible"
+        },
+        {
+          "field": "noHome18",
+          "value": "yes",
+          "reason": "noHome18",
+          "severity": "ineligible"
+        },
+        {
+          "field": "activeMortgage",
+          "value": "no",
+          "reason": "activeMortgage",
+          "severity": "ineligible"
+        },
+        {
+          "field": "previous72025",
+          "value": "no",
+          "reason": "previous72025",
+          "severity": "ineligible"
+        },
+        {
+          "field": "officialIncome6",
+          "value": "yes",
+          "reason": "incomeEvidence",
+          "severity": "conditional"
+        }
+      ],
+      "availability": "check_intake",
+      "sources": [
+        {
+          "url": "https://baspana72025.kz/ru/faq",
+          "title": "7-20-25 · FAQ",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://kfu.kz/itogi-realizaczii-programmy-7-20-25-za-iii-kvartal-2026-goda/",
+          "title": "ҚФУ · 2026 III",
+          "checkedAt": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "otbasy-standard",
+      "name": {
+        "kk": "Отбасы банк · тұрғын үй заемы",
+        "ru": "Отбасы банк · жилищный заем",
+        "en": "Otbasy · housing savings loan"
+      },
+      "bank": "Отбасы банк",
+      "model": "annuity",
+      "rate": {
+        "min": 3.5,
+        "max": 5,
+        "gesv": "3.54–6.95%",
+        "assessmentTiers": [
+          [
+            16,
+            5,
+            6
+          ],
+          [
+            20,
+            4.8,
+            7
+          ],
+          [
+            25,
+            4.5,
+            8
+          ],
+          [
+            29,
+            4.2,
+            9
+          ],
+          [
+            35,
+            4,
+            10
+          ],
+          [
+            41,
+            3.8,
+            11
+          ],
+          [
+            45,
+            3.7,
+            12
+          ],
+          [
+            48,
+            3.5,
+            14
+          ],
+          [
+            53,
+            3.5,
+            16
+          ],
+          [
+            57,
+            3.5,
+            18
+          ],
+          [
+            61,
+            3.5,
+            21
+          ],
+          [
+            66,
+            3.5,
+            23
+          ],
+          [
+            74,
+            3.5,
+            25
+          ]
+        ]
+      },
+      "minAge": 18,
+      "ageRequiresBankCheck": true,
+      "minYears": 1,
+      "maxYears": 25,
+      "maxLoan": 100000000,
+      "downPercent": 50,
+      "markets": [
+        "new",
+        "resale"
+      ],
+      "propertyKinds": [
+        "apartment",
+        "house"
+      ],
+      "deposit": {
+        "minBalanceRatio": 0.5,
+        "minMonths": 36,
+        "minAssessment": 16
+      },
+      "requirements": [
+        {
+          "field": "officialIncome6",
+          "value": "yes",
+          "reason": "incomeEvidence",
+          "severity": "conditional"
+        }
+      ],
+      "availability": "published_product",
+      "notes": [
+        "standardDeposit"
+      ],
+      "sources": [
+        {
+          "url": "https://hcsbk.kz/ru/save/the-answers-to-the-questions/?SEC=2562",
+          "title": "Отбасы · тұрғын үй заемы",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://hcsbk.kz/ru/faq/2562/2595/",
+          "title": "Отбасы · заем шектері",
+          "checkedAt": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "otau",
+      "name": {
+        "kk": "Отбасы банк · Отау",
+        "ru": "Отбасы банк · Отау",
+        "en": "Otbasy · Otau"
+      },
+      "bank": "Отбасы банк",
+      "model": "staged",
+      "rate": {
+        "min": 7,
+        "max": 9,
+        "social": 7,
+        "gesv": "7.12–12.99%"
+      },
+      "minAge": 18,
+      "maxAgeAtApplication": 63,
+      "minYears": 1,
+      "maxYears": 19,
+      "downPercent": 20,
+      "downBasisNeedsConfirmation": true,
+      "markets": [
+        "new",
+        "resale"
+      ],
+      "propertyKinds": [
+        "apartment"
+      ],
+      "secondaryOutsideRegionalCentres": [
+        "mono",
+        "rural",
+        "district"
+      ],
+      "maxLoanByCity": {
+        "astana": 36000000,
+        "almaty": 36000000,
+        "default": 30000000
+      },
+      "deposit": {
+        "minBalance": 1000000
+      },
+      "requirements": [
+        {
+          "field": "citizenship",
+          "value": [
+            "citizen",
+            "kandas"
+          ],
+          "reason": "citizenKandas",
+          "severity": "ineligible"
+        },
+        {
+          "field": "noHome60",
+          "value": "yes",
+          "reason": "noHome60",
+          "severity": "ineligible"
+        },
+        {
+          "field": "officialIncome6",
+          "value": "yes",
+          "reason": "income6",
+          "severity": "conditional"
+        }
+      ],
+      "availability": "competitive",
+      "notes": [
+        "depositTariff",
+        "familyCompetition"
+      ],
+      "sources": [
+        {
+          "url": "https://hcsbk.kz/to-get-a-loan/otau/index.php",
+          "title": "Отбасы · Отау",
+          "checkedAt": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "nauryz",
+      "name": {
+        "kk": "Отбасы банк · Наурыз",
+        "ru": "Отбасы банк · Наурыз",
+        "en": "Otbasy · Nauryz"
+      },
+      "bank": "Отбасы банк",
+      "model": "staged",
+      "rate": {
+        "min": 7,
+        "max": 9,
+        "social": 7,
+        "gesv": "7.12–12.99%"
+      },
+      "minAge": 18,
+      "maxAgeAtApplication": 63,
+      "minYears": 1,
+      "maxYears": 19,
+      "downPercent": 20,
+      "finishedNewDownPercent": 10,
+      "downBasisNeedsConfirmation": true,
+      "markets": [
+        "new",
+        "resale"
+      ],
+      "propertyKinds": [
+        "apartment"
+      ],
+      "secondaryOutsideRegionalCentres": [
+        "mono",
+        "rural"
+      ],
+      "maxLoanByCity": {
+        "astana": 36000000,
+        "almaty": 36000000,
+        "default": 30000000
+      },
+      "deposit": {
+        "minBalance": 2000000
+      },
+      "requirements": [
+        {
+          "field": "citizenship",
+          "value": [
+            "citizen",
+            "kandas"
+          ],
+          "reason": "citizenKandas",
+          "severity": "ineligible"
+        },
+        {
+          "field": "noHome60",
+          "value": "yes",
+          "reason": "noHome60",
+          "severity": "ineligible"
+        },
+        {
+          "field": "officialIncome6",
+          "value": "yes",
+          "reason": "income6",
+          "severity": "conditional"
+        }
+      ],
+      "availability": "competitive",
+      "notes": [
+        "depositTariff",
+        "familyCompetition"
+      ],
+      "sources": [
+        {
+          "url": "https://hcsbk.kz/ru/to-get-a-loan/nauryz/",
+          "title": "Отбасы · Наурыз",
+          "checkedAt": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "askeri-preliminary",
+      "name": {
+        "kk": "Әскери баспана · алдын ала заем",
+        "ru": "Әскери баспана · предварительный заем",
+        "en": "Askeri Baspana · preliminary loan"
+      },
+      "bank": "Отбасы банк",
+      "model": "staged",
+      "rate": {
+        "min": 18,
+        "max": 18,
+        "gesv": "23.57–24.33%"
+      },
+      "minAge": 18,
+      "ageRequiresBankCheck": true,
+      "minYears": 1,
+      "maxYears": 8,
+      "downPercent": 20,
+      "markets": [
+        "resale"
+      ],
+      "propertyKinds": [
+        "apartment",
+        "house"
+      ],
+      "requirements": [
+        {
+          "field": "housingPayments",
+          "value": "yes",
+          "reason": "housingPayments",
+          "severity": "ineligible"
+        }
+      ],
+      "availability": "check_intake",
+      "notes": [
+        "militaryVerification"
+      ],
+      "sources": [
+        {
+          "url": "https://hcsbk.kz/ru/to-get-a-loan/military-product/",
+          "title": "Отбасы · Әскери баспана",
+          "checkedAt": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "askeri-interim",
+      "name": {
+        "kk": "Әскери баспана · аралық заем",
+        "ru": "Әскери баспана · промежуточный заем",
+        "en": "Askeri Baspana · interim loan"
+      },
+      "bank": "Отбасы банк",
+      "model": "staged",
+      "rate": {
+        "min": 8.5,
+        "max": 8.5,
+        "gesv": "8.91–9.54%"
+      },
+      "minAge": 18,
+      "ageRequiresBankCheck": true,
+      "minYears": 1,
+      "maxYears": 25,
+      "maxLoan": 200000000,
+      "downPercent": 50,
+      "markets": [
+        "new",
+        "resale"
+      ],
+      "propertyKinds": [
+        "apartment",
+        "house"
+      ],
+      "deposit": {
+        "minBalanceRatio": 0.5
+      },
+      "requirements": [
+        {
+          "field": "housingPayments",
+          "value": "yes",
+          "reason": "housingPayments",
+          "severity": "ineligible"
+        }
+      ],
+      "availability": "check_intake",
+      "notes": [
+        "militaryVerification"
+      ],
+      "sources": [
+        {
+          "url": "https://hcsbk.kz/ru/to-get-a-loan/military-product/",
+          "title": "Отбасы · Әскери баспана",
+          "checkedAt": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "umai",
+      "name": {
+        "kk": "Отбасы банк · Ұмай",
+        "ru": "Отбасы банк · Ұмай",
+        "en": "Otbasy · Umai"
+      },
+      "bank": "Отбасы банк",
+      "model": "staged",
+      "rate": {
+        "min": 14.8,
+        "max": 14.8,
+        "gesv": "16.30–16.80%"
+      },
+      "minAge": 18,
+      "ageRequiresBankCheck": true,
+      "minYears": 1,
+      "maxYears": 25,
+      "maxLoan": 50000000,
+      "downPercent": 15,
+      "downPercentByCity": {
+        "astana": 20,
+        "almaty": 20
+      },
+      "markets": [
+        "new",
+        "resale"
+      ],
+      "propertyKinds": [
+        "apartment",
+        "house"
+      ],
+      "minBuiltYear": 2016,
+      "householdIncomeCap": 1250000,
+      "requirements": [
+        {
+          "field": "gender",
+          "value": "female",
+          "reason": "womenOnly",
+          "severity": "ineligible"
+        },
+        {
+          "field": "citizenship",
+          "value": "citizen",
+          "reason": "citizenOnly",
+          "severity": "ineligible"
+        },
+        {
+          "field": "officialIncome6",
+          "value": "yes",
+          "reason": "income6",
+          "severity": "conditional"
+        }
+      ],
+      "availability": "check_intake",
+      "notes": [
+        "umaiDeposit"
+      ],
+      "sources": [
+        {
+          "url": "https://hcsbk.kz/ru/to-get-a-loan/umai-asian-bank/",
+          "title": "Отбасы · Ұмай",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://hcsbk.kz/ru/news/publications/otbasy-bank-obyavil-datu-zapuska-programmy-umay/",
+          "title": "Ұмай · 27.08.2026",
+          "checkedAt": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "bcc-standard",
+      "name": {
+        "kk": "Банк ЦентрКредит · #Ипотека",
+        "ru": "Банк ЦентрКредит · #Ипотека",
+        "en": "Bank CenterCredit · #Ipoteka"
+      },
+      "bank": "Банк ЦентрКредит",
+      "model": "annuity",
+      "rate": {
+        "min": 20.55,
+        "max": 21.85,
+        "gesv": "23.6–24.8%"
+      },
+      "minAge": 21,
+      "maxAgeAtMaturity": 68,
+      "minYears": 1,
+      "maxYears": 15,
+      "maxLoan": 100000000,
+      "downPercent": 20,
+      "markets": [
+        "new",
+        "resale"
+      ],
+      "propertyKinds": [
+        "apartment",
+        "house"
+      ],
+      "priceCapUntilDownPercent": 30,
+      "maxPriceByCity": {
+        "astana": 50000000,
+        "almaty": 50000000,
+        "shymkent": 45000000,
+        "karaganda": 45000000,
+        "aktau": 45000000,
+        "atyrau": 45000000,
+        "aktobe": 45000000,
+        "oskemen": 45000000,
+        "default": 30000000
+      },
+      "requirements": [
+        {
+          "field": "citizenship",
+          "value": [
+            "citizen",
+            "kandas",
+            "resident"
+          ],
+          "reason": "residentRequired",
+          "severity": "ineligible"
+        },
+        {
+          "field": "officialIncome6",
+          "value": "yes",
+          "reason": "incomeEvidence",
+          "severity": "conditional"
+        }
+      ],
+      "availability": "published_product",
+      "fees": {
+        "application": 5000,
+        "originationPercent": 2
+      },
+      "notes": [
+        "bccCollateral",
+        "feesExcluded"
+      ],
+      "sources": [
+        {
+          "url": "https://www.bcc.kz/personal/ipoteka/",
+          "title": "БЦК · #Ипотека",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://www.bcc.kz/kz/personal/ipoteka-na-vasix-usloviiax/",
+          "title": "БЦК · тарифтер",
+          "checkedAt": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "halyk-digital",
+      "name": {
+        "kk": "Halyk · комиссиясыз ипотека",
+        "ru": "Halyk · ипотека без комиссии",
+        "en": "Halyk · no-origination-fee mortgage"
+      },
+      "bank": "Halyk",
+      "model": "annuity",
+      "rate": {
+        "min": 22,
+        "max": 24,
+        "gesv": "24.32–25%"
+      },
+      "minAge": 21,
+      "maxAgeAtMaturity": 63,
+      "minYears": 1,
+      "maxYears": 20,
+      "downPercent": 20,
+      "markets": [
+        "new",
+        "resale"
+      ],
+      "propertyKinds": [
+        "apartment",
+        "house"
+      ],
+      "requirements": [
+        {
+          "field": "officialIncome6",
+          "value": "yes",
+          "reason": "income6",
+          "severity": "conditional"
+        }
+      ],
+      "availability": "published_product",
+      "notes": [
+        "halykCollateral",
+        "feesExcluded"
+      ],
+      "sources": [
+        {
+          "url": "https://halykbank.kz/credit/cifrovaya-ipoteka",
+          "title": "Halyk · цифрлық ипотека",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://hlb-bk.halykbank.kz/knowledge_base/719",
+          "title": "Halyk · талаптар",
+          "checkedAt": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "freedom-resale",
+      "name": {
+        "kk": "Freedom · қайталама тұрғын үй",
+        "ru": "Freedom · вторичное жилье",
+        "en": "Freedom · resale apartment"
+      },
+      "bank": "Freedom Bank",
+      "model": "annuity",
+      "rate": {
+        "min": 22,
+        "max": 22,
+        "gesv": "24.36–24.72%"
+      },
+      "minAge": 21,
+      "maxAgeAtMaturity": 63,
+      "minYears": 5,
+      "maxYears": 20,
+      "minLoan": 5000000,
+      "maxLoan": 70000000,
+      "downPercent": 20,
+      "markets": [
+        "resale"
+      ],
+      "propertyKinds": [
+        "apartment"
+      ],
+      "minBuiltYear": 1965,
+      "minArea": 29,
+      "cities": [
+        "almaty",
+        "astana",
+        "shymkent",
+        "kyzylorda",
+        "taraz",
+        "aktobe",
+        "oral",
+        "aktau",
+        "atyrau",
+        "karaganda",
+        "taldykorgan",
+        "kostanay",
+        "kokshetau",
+        "pavlodar",
+        "semey",
+        "oskemen"
+      ],
+      "requirements": [
+        {
+          "field": "citizenship",
+          "value": "citizen",
+          "reason": "citizenOnly",
+          "severity": "ineligible"
+        },
+        {
+          "field": "officialIncome6",
+          "value": "yes",
+          "reason": "income6",
+          "severity": "conditional"
+        }
+      ],
+      "availability": "published_product",
+      "fees": {
+        "application": 27000,
+        "annualInsurancePercent": 0.1
+      },
+      "notes": [
+        "feesExcluded"
+      ],
+      "sources": [
+        {
+          "url": "https://support.bankffin.kz/ru/fiz-litsam/cifrovaya-ipoteka-vtorichnoe-zhile-new/kak-otsrochit-platezh",
+          "title": "Freedom · шарттар мен талаптар",
+          "checkedAt": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "forte-primary",
+      "name": {
+        "kk": "Forte · серіктестік ипотека",
+        "ru": "Forte · партнерская ипотека",
+        "en": "Forte · partner-development mortgage"
+      },
+      "bank": "ForteBank",
+      "model": "annuity",
+      "rate": {
+        "min": 1,
+        "max": 17.2,
+        "gesv": "1.25–20%"
+      },
+      "minAge": 18,
+      "ageRequiresBankCheck": true,
+      "minYears": 1,
+      "maxYears": 15,
+      "minLoan": 5000000,
+      "maxLoan": 100000000,
+      "downPercent": 20,
+      "markets": [
+        "new"
+      ],
+      "propertyKinds": [
+        "apartment"
+      ],
+      "requirements": [
+        {
+          "field": "partnerProperty",
+          "value": "yes",
+          "reason": "fortePartner",
+          "severity": "ineligible"
+        }
+      ],
+      "availability": "bank_quote",
+      "notes": [
+        "forteRate",
+        "feesExcluded"
+      ],
+      "sources": [
+        {
+          "url": "https://bank.forte.kz/ru/ipoteka_forte",
+          "title": "Forte · серіктестік ипотека",
+          "checkedAt": "2026-12-09"
+        }
+      ]
+    }
+  ]
+}

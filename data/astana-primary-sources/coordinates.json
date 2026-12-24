@@ -1,0 +1,35 @@
+[
+  {
+    "name": "Ai SAULE",
+    "coordinates": [
+      51.128037,
+      71.364119
+    ],
+    "sourceUrl": "https://developers.kz/market/zhk-ai-saule",
+    "checkedAt": "2026-12-13",
+    "matchingAddress": "ул. Е-15, 7",
+    "evidence": "Project-specific JSON-LD GeoCoordinates and same main map marker; address matches exact currentproject."
+  },
+  {
+    "name": "Tamga Hills",
+    "coordinates": [
+      51.085895,
+      71.49117
+    ],
+    "sourceUrl": "https://developers.kz/market/zhk-tamga-hills",
+    "checkedAt": "2026-12-13",
+    "matchingAddress": "ул. Е117, участок54",
+    "evidence": "Project-specific JSON-LD GeoCoordinates and same main map marker; address matches exact currentproject."
+  },
+  {
+    "name": "Aston Park",
+    "coordinates": [
+      51.098112,
+      71.508068
+    ],
+    "sourceUrl": "https://developers.kz/market/zhk-mzhk-aston-park",
+    "checkedAt": "2026-12-13",
+    "matchingAddress": "ул. Е669, участок34",
+    "evidence": "Project-specific JSON-LD GeoCoordinates; same exact project/address/legaldeveloperBSKstroy. Official BAZIS CMS independently lists projectpoint51.097698,71.507871."
+  }
+]

@@ -1,0 +1,491 @@
+{
+  "checkedAt": "2026-12-13",
+  "catalogScope": "developer-primary",
+  "records": 153,
+  "mapped": 153,
+  "companies": 49,
+  "statuses": {
+    "building": 103,
+    "completed": 49,
+    "mixed": 1,
+    "planned": 0
+  },
+  "qualifyingOffers": 839,
+  "excluded": [
+    {
+      "id": "korter-4102",
+      "name": "Salman City",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-2942",
+      "name": "Tasty",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-3715",
+      "name": "GreenLine. Headliner Exclusive",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-4008",
+      "name": "Nexpo Classic Style",
+      "reason": "no active developer flat offer widget / wrong city"
+    },
+    {
+      "id": "korter-3825",
+      "name": "MOD Comfort",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-3137",
+      "name": "Atamura",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-2594",
+      "name": "Europe City",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-2368",
+      "name": "ЖК Akbulak Riviera",
+      "reason": "no active developer flat offer widget / wrong city"
+    },
+    {
+      "id": "korter-933",
+      "name": "КГ Уркер",
+      "reason": "no active developer flat offer widget / wrong city"
+    },
+    {
+      "id": "korter-1554",
+      "name": "КГ Tumar Grand Village",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-342",
+      "name": "5 Element",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-785",
+      "name": "Техникум 2",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-783",
+      "name": "Кристалл 2",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-1030",
+      "name": "Asylym",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-2087",
+      "name": "Oner",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-2513",
+      "name": "Inju Promenade",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-2643",
+      "name": "Таунхаусы Nura Elite",
+      "reason": "no active developer flat offer widget / wrong city"
+    },
+    {
+      "id": "korter-828",
+      "name": "Столичный 2",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-52",
+      "name": "VIP городок Saranda",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-1597",
+      "name": "Апарт-отель YE`S Астана",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-2673",
+      "name": "Inju Ansar",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-2444",
+      "name": "Miami",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-1780",
+      "name": "ArmanTau Comfort 2",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-2490",
+      "name": "Inju City",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-3181",
+      "name": "ЖК Shugyla",
+      "reason": "no active developer flat offer widget / wrong city"
+    },
+    {
+      "id": "korter-3110",
+      "name": "Zurich",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-3267",
+      "name": "Q-Way",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-2498",
+      "name": "Aruna City",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-3330",
+      "name": "Амирель",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-3370",
+      "name": "Eco Park",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-1602",
+      "name": "Парус",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-2517",
+      "name": "Burabay 2",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-3661",
+      "name": "Yrys",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-3695",
+      "name": "Феникс",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-2777",
+      "name": "Жана",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-3803",
+      "name": "ЖК Wien de Luxe",
+      "reason": "no active developer flat offer widget / wrong city"
+    },
+    {
+      "id": "korter-3876",
+      "name": "Eva",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-3499",
+      "name": "Snegiri",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-3940",
+      "name": "Коттеджный городок Saranda Park",
+      "reason": "no active developer flat offer widget / wrong city"
+    },
+    {
+      "id": "korter-3800",
+      "name": "Delta",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-3975",
+      "name": "Alatau Eco Park",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-4019",
+      "name": "ЖК Тан",
+      "reason": "no active developer flat offer widget / wrong city"
+    },
+    {
+      "id": "korter-2842",
+      "name": "Washington",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-2476",
+      "name": "Ferrum City",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-2416",
+      "name": "Gold Land",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-2421",
+      "name": "Sapsan",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-4088",
+      "name": "Sardar Family",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-4038",
+      "name": "AruPark",
+      "reason": "no active developer flat offer widget / wrong city"
+    },
+    {
+      "id": "korter-4040",
+      "name": "Nexpo Vision",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-4131",
+      "name": "Arena Style",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-3020",
+      "name": "Jetisu Aqsu",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-3804",
+      "name": "Arena Towers",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-4148",
+      "name": "Jetisu Kerbez Comfort",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-4150",
+      "name": "DOS",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-4175",
+      "name": "GreenLine. Verda",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-4194",
+      "name": "Izbasar",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-4205",
+      "name": "Casa Mia",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-4126",
+      "name": "Sardar Exclusive",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-4223",
+      "name": "Abyroi",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-4234",
+      "name": "ŪIA. SŪNQAR",
+      "reason": "no active developer flat offer widget / wrong city"
+    },
+    {
+      "id": "korter-4239",
+      "name": "Jetisu Nauryz",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-4241",
+      "name": "GreenLine. Sakura",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-4248",
+      "name": "Alaköl",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-4251",
+      "name": "Samal Park",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-4255",
+      "name": "Qaiyndy 3",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-4270",
+      "name": "Eleven",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-3991",
+      "name": "Abai Joly",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-4311",
+      "name": "ЖК ABAT",
+      "reason": "no active developer flat offer widget / wrong city"
+    },
+    {
+      "id": "korter-4159",
+      "name": "Клубный дом Mone",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-3507",
+      "name": "ЖК Akan city",
+      "reason": "no active developer flat offer widget / wrong city"
+    },
+    {
+      "id": "korter-3867",
+      "name": "Jetisu Kerbez",
+      "reason": "no active developer flat offer widget / wrong city"
+    },
+    {
+      "id": "korter-4344",
+      "name": "ЖК Ümit",
+      "reason": "no active developer flat offer widget / wrong city"
+    },
+    {
+      "id": "korter-3234",
+      "name": "Клубный дом Triumph Exclusive",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-3820",
+      "name": "Arai Towers",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-1771",
+      "name": "Cosmic City",
+      "reason": "no qualifying developer apartment offers"
+    },
+    {
+      "id": "korter-4349",
+      "name": "ЖК SHALQAR",
+      "reason": "no active developer flat offer widget / wrong city"
+    },
+    {
+      "id": "korter-4154",
+      "name": "ЖК Äuez Park",
+      "reason": "no active developer flat offer widget / wrong city"
+    },
+    {
+      "id": "korter-4324",
+      "name": "Jetisu Aspan",
+      "reason": "no active developer flat offer widget / wrong city"
+    },
+    {
+      "id": "korter-4348",
+      "name": "ЖК Arna Urpaq",
+      "reason": "no active developer flat offer widget / wrong city"
+    },
+    {
+      "id": "korter-4364",
+      "name": "ЖК ŪIA.TARIH",
+      "reason": "no active developer flat offer widget / wrong city"
+    },
+    {
+      "id": "korter-4379",
+      "name": "ЖК Baiqadam",
+      "reason": "no active developer flat offer widget / wrong city"
+    },
+    {
+      "id": "korter-4401",
+      "name": "ЖК Asyl Meken",
+      "reason": "no active developer flat offer widget / wrong city"
+    },
+    {
+      "id": "korter-4403",
+      "name": "ЖК Next Seven",
+      "reason": "no active developer flat offer widget / wrong city"
+    },
+    {
+      "id": "korter-4404",
+      "name": "ЖК ABAI CITY. Mahabbat",
+      "reason": "no active developer flat offer widget / wrong city"
+    },
+    {
+      "id": "korter-4405",
+      "name": "ЖК Dala Jusan",
+      "reason": "no active developer flat offer widget / wrong city"
+    },
+    {
+      "id": "korter-4411",
+      "name": "ЖК GALAXY MOON",
+      "reason": "no active developer flat offer widget / wrong city"
+    },
+    {
+      "id": "korter-4419",
+      "name": "ЖК ULAGAT",
+      "reason": "no active developer flat offer widget / wrong city"
+    },
+    {
+      "id": "korter-4422",
+      "name": "ЖК Qalamger",
+      "reason": "no active developer flat offer widget / wrong city"
+    },
+    {
+      "id": "korter-4425",
+      "name": "ЖК GALAXY MARS",
+      "reason": "no active developer flat offer widget / wrong city"
+    },
+    {
+      "id": "korter-4433",
+      "name": "ЖК Riviera de Luxe",
+      "reason": "no active developer flat offer widget / wrong city"
+    },
+    {
+      "id": "korter-4441",
+      "name": "ЖК WILMOTTE",
+      "reason": "no active developer flat offer widget / wrong city"
+    },
+    {
+      "id": "korter-4444",
+      "name": "ЖК Amandyq",
+      "reason": "no active developer flat offer widget / wrong city"
+    },
+    {
+      "id": "korter-4453",
+      "name": "ЖК Beles Prime",
+      "reason": "no active developer flat offer widget / wrong city"
+    },
+    {
+      "id": "kn-primary-eco-park",
+      "name": "Eco Park",
+      "reason": "completed rough claim conflicts with current apartment finishing specification"
+    },
+    {
+      "id": "kn-primary-jetisuaspan",
+      "name": "Jetisu.Aspan",
+      "reason": "completed rough claim conflicts with current apartment finishing specification"
+    }
+  ]
+}
