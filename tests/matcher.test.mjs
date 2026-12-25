@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {MATCHER_DEFAULTS,annuityEstimate,matchMortgages,validateMatcherProfile} from '../public/matcher-engine.js';
-import {matcherReason,renderMatcherResults} from '../public/matcher.js';
-const rules=JSON.parse(readFileSync(new URL('../public/mortgage-rules.json',import.meta.url)));
+import {MATCHER_DEFAULTS,annuityEstimate,matchMortgages,validateMatcherProfile} from '../web/src/core/matcher-engine.js';
+import {matcherReason} from '../web/src/core/matcher-text.js';
+const rules=JSON.parse(readFileSync(new URL('../web/public/mortgage-rules.json',import.meta.url)));
 const today=new Date('2026-12-09T12:00:00Z');
 const profile=(extra={})=>({...MATCHER_DEFAULTS,income:1500000,debtPayments:0,age:30,downPayment:6000000,price:30000000,years:15,builtYear:2018,area:60,citizenship:'citizen',officialIncome6:'yes',...extra});
 const run=p=>matchMortgages(p,rules,{today});
@@ -90,6 +90,5 @@ test('all visible explanations exist in all 3 languages, sources and structured 
  for(const programme of rules.programs){assert.equal(programme.sources.length>0,true);for(const s of programme.sources)assert.equal(new URL(s.url).protocol,'https:');}
  const variations=[profile(),profile({market:'resale',area:null,builtYear:null}),profile({price:90000000,downPayment:2000000,age:60,income:300000}),profile({hasDeposit:true,depositBalance:1000000,depositMonths:12,assessment:10,gender:'female',marital:'married'}),profile({citizenship:'other',noHome18:'no',noHome60:'no',officialIncome6:'no',activeMortgage:'yes',previous72025:'yes'}),profile({market:'resale',city:'other',settlement:'rural',gender:'male',housingPayments:'no'}),profile({age:18,years:1,price:20000000,downPayment:19000000,hasDeposit:true,depositBalance:15000000,depositMonths:36,assessment:74})];
  for(const p of variations)for(const r of run(p).results)for(const check of r.checks){seen.add(check.code);for(const lang of ['kk','ru','en']){const text=matcherReason(check,lang);assert.ok(!text.includes('{')&&!text.includes('NaN'));if(check.kind!=='pass')assert.ok(text!==({kk:'Банктің жеке кестесі қажет',ru:'Нужен индивидуальный график банка',en:'Bank-specific schedule required'})[lang],check.code);}}
- for(const lang of ['kk','ru','en']){const html=renderMatcherResults({profile:profile({market:'resale'}),lang,rules,evaluated:true});assert.ok(html.includes('data-match-program="bcc-standard"'));assert.ok(!html.includes('undefined'));}
  assert.ok(seen.size>35);
 });

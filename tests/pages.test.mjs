@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {PAGES,withMeta,sitemap,robots} from '../worker/pages.js';
 
-const html=readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
+const html=readFileSync(new URL('../web/index.html',import.meta.url),'utf8');
 const origin='https://example.test';
 
 test('every page gets its own title, description, canonical and preview tags',()=>{

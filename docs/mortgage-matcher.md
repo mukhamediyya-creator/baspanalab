@@ -1,21 +1,20 @@
 # Smart Mortgage Matcher
 
-БаспанаLab ішіндегі `/matcher` беті. Қазіргі vanilla JavaScript + CSS + Cloudflare Worker стегіне қосылған. Жеке деректер банкке жіберілмейді; анкета осы браузерде есептеледі. Пайдаланушы «Сценарийге сақтау» басқанда ғана анкета жергілікті сценарийге жазылады. Қолданыстағы сценарийлерді JSON арқылы шығару/енгізу сақталған. Анкетаға арналған share URL әдейі жасалмайды.
+БаспанаLab ішіндегі `/matcher` беті. Интерфейсі React + shadcn/ui, сервері Cloudflare Worker. Жеке деректер банкке жіберілмейді; анкета осы браузерде есептеледі. Пайдаланушы «Сценарийге сақтау» басқанда ғана анкета жергілікті сценарийге жазылады. Қолданыстағы сценарийлерді JSON арқылы шығару/енгізу сақталған. Анкетаға арналған share URL әдейі жасалмайды.
 
 ## Файлдар
 
-- `public/mortgage-rules.json`: бастапқы ережелер базасы, бағдарлама талаптары, нұсқасы, тексеру күні және әр бағдарламаның ресми сілтемелері.
-- `public/matcher-engine.js`: `validateMatcherProfile`, `annuityEstimate`, `matchMortgages` таза функциялары. DOM, fetch, localStorage қолданбайды.
-- `public/matcher-i18n.js`: қазақ, орыс және ағылшын тілдеріндегі барлық анкета, түсіндірме және нәтиже мәтіндері.
-- `public/matcher.js`: анкета мен үш нәтиже тобын HTML ретінде құрады.
-- `public/matcher.css`: сайттың Golos Text қарпін және жасыл/лайм палитрасын қолданатын responsive стиль.
-- `public/app.js`: навигация, анкета күйі, JSON жүктеу және сценарийге сақтау интеграциясы.
-- `worker/index.js`, `build.mjs`: жаңа бет пен статикалық файлдарды жариялау.
+- `web/public/mortgage-rules.json`: бастапқы ережелер базасы, бағдарлама талаптары, нұсқасы, тексеру күні және әр бағдарламаның ресми сілтемелері.
+- `web/src/core/matcher-engine.js`: `validateMatcherProfile`, `annuityEstimate`, `matchMortgages` таза функциялары. DOM, fetch, localStorage қолданбайды.
+- `web/src/core/matcher-i18n.js`, `web/src/core/matcher-text.js`: қазақ, орыс және ағылшын тілдеріндегі барлық анкета, түсіндірме және нәтиже мәтіндері.
+- `web/src/pages/matcher.tsx`, `web/src/components/matcher/`: анкета мен үш нәтиже тобы.
+- `web/src/lib/calc.ts`: анкета күйі; `web/src/lib/plans.ts`: сценарийге сақтау.
+- `worker/index.js`: бетті және статикалық файлдарды беру.
 - `tests/matcher.test.mjs`: шекаралық және қаржылық тексерулер.
 
 ## Іске қосу
 
-Тәуелділік орнату қажет емес. `npm test` немесе `node --test tests/matcher.test.mjs`; жинақтау: `npm run build` немесе `node build.mjs`. Cloudflare Worker үшін дайын код `dist/server/index.js` ішінде құрылады. Үшінші тарапқа Vercel арқылы жарияласаңыз, `/matcher` мекенжайын `/index.html` файлына rewrite ретінде қосыңыз және public ішіндегі барлық жаңа файлды бірге жүктеңіз. Sites пен Vercel өздігінен синхрондалмайды.
+Алдымен `npm install` пен `npm --prefix web install`. Тексеру: `npm test` немесе `node --test tests/matcher.test.mjs`; жинақтау: `npm run build`. Дайын Worker `dist/server/index.js`, дайын сайт `dist/client` ішінде құрылады.
 
 ## Ережелерді кеңейту
 

@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {ASTANA_FILTER_DEFAULTS,filterAstanaProjects,validateAstanaCatalog,hasMapPoint,safeSourceUrl,catalogCounts,primaryOfferEligible,isPrimarySaleProject,primaryProjectStatus} from '../public/astana-map-model.js';
-import {astanaText,classText} from '../public/astana-map-i18n.js';
-const data=JSON.parse(readFileSync(new URL('../public/astana-projects.json',import.meta.url)));
+import {ASTANA_FILTER_DEFAULTS,filterAstanaProjects,validateAstanaCatalog,hasMapPoint,safeSourceUrl,catalogCounts,primaryOfferEligible,isPrimarySaleProject,primaryProjectStatus} from '../web/src/core/astana-map-model.js';
+import {astanaText,classText} from '../web/src/core/astana-map-i18n.js';
+const data=JSON.parse(readFileSync(new URL('../web/public/astana-projects.json',import.meta.url)));
 const filter=extra=>({...ASTANA_FILTER_DEFAULTS,...extra});
 const offer=extra=>({id:'test-offer',status:'completed',market:'primary',sellerType:'developer',propertyType:'apartment',availability:'available',hasResidentialInventory:true,availableUnits:null,saleEvidence:{kind:'developer-offer',url:'https://developer.example/project',checkedAt:'2026-12-13'},finishOptions:['rough'],finishEvidence:{kind:'single-specification',url:'https://developer.example/finish'},...extra});
 

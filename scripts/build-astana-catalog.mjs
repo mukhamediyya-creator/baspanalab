@@ -3,7 +3,7 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {join,dirname} from 'node:path';
-import {primaryOfferEligible,primaryProjectStatus,validateAstanaCatalog,hasMapPoint} from '../public/astana-map-model.js';
+import {primaryOfferEligible,primaryProjectStatus,validateAstanaCatalog,hasMapPoint} from '../web/src/core/astana-map-model.js';
 
 const root=join(dirname(fileURLToPath(import.meta.url)),'..');
 const read=name=>JSON.parse(readFileSync(join(root,name),'utf8'));
@@ -147,6 +147,6 @@ const data={schemaVersion:2,catalogScope:'developer-primary',version:'2026-12-13
 validateAstanaCatalog(data);
 const audit={checkedAt,catalogScope:data.catalogScope,records:projects.length,mapped:projects.filter(hasMapPoint).length,companies:new Set(projects.map(p=>p.developer)).size,
  statuses:Object.fromEntries(['building','completed','mixed','planned'].map(s=>[s,projects.filter(p=>p.status===s).length])),qualifyingOffers:projects.reduce((sum,p)=>sum+p.offers.length,0),excluded};
-writeFileSync(join(root,'public/astana-projects.json'),JSON.stringify(data,null,2)+'\n');
+writeFileSync(join(root,'web/public/astana-projects.json'),JSON.stringify(data,null,2)+'\n');
 writeFileSync(join(root,'docs/astana-data-audit.json'),JSON.stringify(audit,null,2)+'\n');
 console.log(JSON.stringify({...audit,excluded:audit.excluded.length},null,2));

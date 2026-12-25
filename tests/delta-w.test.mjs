@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {deltaW,deltaWValid,breakEvenGrowth,breakEvenRate,DELTA_DEFAULTS} from '../public/delta-w.js';
+import {deltaW,deltaWValid,breakEvenGrowth,breakEvenRate,DELTA_DEFAULTS} from '../web/src/core/delta-w.js';
 
 const m=v=>Math.round(v/1e3)/1e3; // million, 3 decimals
 test('base scenario reproduces the research paper numbers',()=>{

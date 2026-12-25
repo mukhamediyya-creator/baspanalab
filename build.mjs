@@ -1,10 +1,8 @@
-import {readdirSync,readFileSync,writeFileSync,mkdirSync,rmSync} from 'node:fs';
-const publicFiles={};for(const name of ['index.html','styles.css','app.js','i18n.js','finance.js','admin.html','admin.js','gbg.js','legal.js','account.js','money.js','logos.js','deposits.js','home3d.js','budget-extras.js','delta-w.js','gbg-data.js','banks.js','dashboard.js','theme.css','matcher-engine.js','matcher-i18n.js','matcher.js','matcher.css','mortgage-rules.json','astana-map.js','astana-map-model.js','astana-map-i18n.js','astana-map.css','astana-projects.json','vendor/leaflet.js','vendor/leaflet.css','vendor/leaflet.markercluster.js','vendor/MarkerCluster.css','vendor/leaflet-LICENSE.txt','vendor/markercluster-LICENSE.txt'])publicFiles[name]=readFileSync('public/'+name,'utf8');
-publicFiles['dashboard-home.webp']=readFileSync('public/dashboard-home.webp').toString('base64');
-publicFiles['fonts/GolosText.ttf']=readFileSync('public/fonts/GolosText.ttf').toString('base64');
-publicFiles['fonts/GolosText-OFL.txt']=readFileSync('public/fonts/GolosText-OFL.txt','utf8');
-for(const name of readdirSync('public/logos').filter(n=>/\.(svg|png|jpg)$/.test(n)))publicFiles['logos/'+name]=name.endsWith('.svg')?readFileSync('public/logos/'+name,'utf8'):readFileSync('public/logos/'+name).toString('base64');
+// Builds the Worker: seed data, visitor accounts, page metadata and the API in one file.
+// The React app is built first by Vite into dist/client and served through the ASSETS binding.
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+const part=name=>readFileSync('worker/'+name,'utf8').replace(/^export (?!default)/gm,'');
 const seed=JSON.parse(readFileSync('worker/seed.json','utf8'));
-const code='const ASSETS='+JSON.stringify(publicFiles)+';\nconst SEED='+JSON.stringify(seed)+';\n'+readFileSync('worker/auth.js','utf8').replace(/^export /gm,'')+'\n'+readFileSync('worker/pages.js','utf8').replace(/^export /gm,'')+'\n'+readFileSync('worker/index.js','utf8');
-rmSync('dist',{recursive:true,force:true});mkdirSync('dist/server',{recursive:true});mkdirSync('dist/.openai',{recursive:true});writeFileSync('dist/server/index.js',code);writeFileSync('dist/.openai/hosting.json',readFileSync('.openai/hosting.json'));
+const code='const SEED='+JSON.stringify(seed)+';\n'+part('auth.js')+'\n'+part('pages.js')+'\n'+part('index.js');
+mkdirSync('dist/server',{recursive:true});writeFileSync('dist/server/index.js',code);
 console.log('Worker build ready');

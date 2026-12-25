@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {deposits,STATE_PREMIUM} from '../public/deposits.js';
-import {savings} from '../public/finance.js';
-import {logo} from '../public/logos.js';
+import {deposits,STATE_PREMIUM} from '../web/src/core/deposits.js';
+import {savings} from '../web/src/core/finance.js';
+import {companyMark} from '../web/src/core/companies.js';
 
 test('nominal and effective rates agree, every bank has a logo and an https source',()=>{
   for(const d of deposits){
     if(d.effective)assert.ok(Math.abs(((1+d.rate/1200)**12-1)*100-d.effective)<.1,d.id);
-    assert.ok(logo(d.bank).includes('<img'),d.id);assert.ok(d.url.startsWith('https://'));
+    assert.ok(companyMark(d.bank),d.id);assert.ok(d.url.startsWith('https://'));
   }
 });
 test('state premium: 20% of the year, capped, and absent for ordinary deposits',()=>{

@@ -1,0 +1,63 @@
+import { MATCHER_DEFAULTS } from "@/core/matcher-engine.js"
+import { matcherStore, type MatcherProfile } from "@/lib/calc"
+import { createStore } from "@/lib/store"
+
+export type Profile = { income?: number; savings?: number; age?: number; city?: string; marital?: string }
+export type User = { username: string; firstName: string; lastName: string; createdAt: number; profile: Profile }
+
+const store = createStore<{ user: User | null; loaded: boolean }>({ user: null, loaded: false })
+export const useAccount = store.use
+
+/** Error codes the server returns: username, password, name, consent, taken, credentials, limit, session, profile:*. */
+export class AccountError extends Error {}
+
+async function request(path: string, method = "GET", body?: object): Promise<User | null> {
+  let response: Response
+  try {
+    response = await fetch(path, {
+      method,
+      credentials: "same-origin",
+      ...(method === "GET" ? {} : { headers: { "Content-Type": "application/json" }, body: JSON.stringify(body ?? {}) }),
+    })
+  } catch {
+    throw new AccountError("network")
+  }
+  const data = (await response.json().catch(() => ({}))) as { user?: User | null; error?: string }
+  if (!response.ok) {
+    if (data.error === "session") setUser(null)
+    throw new AccountError(data.error ?? "network")
+  }
+  return data.user ?? null
+}
+
+// One person's numbers must not stay on screen for the next person on a shared computer.
+let applied = "null"
+const FIELDS = { income: "income", savings: "downPayment", age: "age", city: "city", marital: "marital" } as const
+function applyProfile(user: User | null) {
+  const signature = JSON.stringify(user ? [user.username, user.profile] : null)
+  if (signature === applied) return
+  const defaults = MATCHER_DEFAULTS as unknown as MatcherProfile
+  const next = { ...matcherStore.get().profile } as Record<string, unknown>
+  const initial = defaults as Record<string, unknown>
+  if (applied !== "null") for (const field of Object.values(FIELDS)) next[field] = initial[field]
+  applied = signature
+  for (const [from, to] of Object.entries(FIELDS)) {
+    const value = user?.profile[from as keyof Profile]
+    if (value != null && next[to] === initial[to]) next[to] = value
+  }
+  matcherStore.set({ profile: next as MatcherProfile, evaluated: false })
+}
+function setUser(user: User | null) {
+  store.set({ user, loaded: true })
+  applyProfile(user)
+  return user
+}
+
+export const loadAccount = () => request("/api/account").then(setUser, () => store.set({ loaded: true }))
+export const signIn = (username: string, password: string) => request("/api/auth/login", "POST", { username, password }).then(setUser)
+export const signUp = (values: { username: string; password: string; firstName: string; lastName: string; consent: boolean }) =>
+  request("/api/auth/register", "POST", values).then(setUser)
+export const signOut = () => request("/api/auth/logout", "POST").then(setUser)
+export const saveProfile = (values: { firstName: string; lastName: string; profile: Profile }) =>
+  request("/api/account/profile", "PUT", values).then(setUser)
+export const deleteAccount = (password: string) => request("/api/account", "DELETE", { password }).then(() => setUser(null))

@@ -3,7 +3,7 @@
 Нужно: аккаунт Cloudflare (бесплатного плана достаточно) и Node.js 20+.
 
 ```bash
-npm install
+npm install && npm --prefix web install
 npx wrangler login                          # откроется браузер, войдите сами
 npx wrangler d1 create baspana-lab          # скопируйте database_id в wrangler.toml
 npm run migrate                             # создаёт таблицы в базе
@@ -17,7 +17,7 @@ npm run deploy                              # сайт появится на htt
 Откройте `/admin` и введите ключ `ADMIN_TOKEN`. Без этого секрета вход в панель закрыт для всех.
 
 ## Обновление сайта
-Измените файлы в `public/` и снова выполните `npm run deploy`.
+Измените файлы в `web/src/` и снова выполните `npm run deploy`.
 
 ## Проверка
 `npm test` запускает тесты перед публикацией.

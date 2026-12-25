@@ -1,0 +1,92 @@
+import { gbgData } from "@/core/gbg-data.js"
+import type { I18n } from "@/lib/i18n"
+import { createStore } from "@/lib/store"
+
+export type GbgProject = {
+  name: string
+  source: string
+  image: string
+  kind: string
+  area: string
+  floors: string
+  completion: string
+  city: string
+  address: string
+  programs: string[]
+  built: boolean
+  programIds: string[]
+}
+export type GbgProgram = { id: string; name: string; image: string; source: string; facts: string[][] }
+export const projects = gbgData.projects as GbgProject[]
+export const programs = gbgData.programs as GbgProgram[]
+
+/** Filters and the open offer stay while the visitor moves between pages. */
+export const gbgStore = createStore({ view: "projects", city: "", status: "", program: "", open: "" })
+
+type Tr = I18n["tr"]
+export const cityName = (city: string, tr: Tr) =>
+  city === "astana" ? tr("Астана", "Астана", "Astana") : tr("Шымкент", "Шымкент", "Shymkent")
+
+const ADDRESSES: Record<string, [string, string]> = {
+  BAQYT: [
+    "А. Байтұрсынұлы, А426 және А427 көшелерінің қиылысы, Binom мектебінің қарсысында",
+    "Пересечение А. Байтурсынулы, А426 и А427, напротив школы Binom",
+  ],
+  BIRLIK: ["А. Байтұрсынұлы көшесі, Мыңжылдық аллеясы маңы", "Улица А. Байтурсынова, рядом с аллеей Мынжылдык"],
+  BAILYQ: ["А. Байтұрсынұлы көшесі, Нұрлы Жол вокзалы маңы", "Улица А. Байтурсынова, рядом с вокзалом Нурлы Жол"],
+  "View Park": ["Ж. Нәжімеденов көшесі, 13", "Улица Ж. Нажимеденова, 13"],
+  "SHATTYQ CITY": ["Бозарық", "Бозарык"],
+}
+const PROGRAM_LABELS: Record<string, string> = {
+  Наурыз: "nauryz",
+  "Наурыз Әскери": "nauryz-askeri",
+  "Свой дом 50/50": "svoi-dom-5050",
+  "Раннее бронирование": "qonys",
+  "Программа 30/70": "svoi-dom-3070",
+}
+/** The offer a label on a project refers to, or null when GBG has no page for it. */
+export const programIdOf = (label: string) => PROGRAM_LABELS[label] ?? (label.startsWith("Рассрочка") ? "ipotekasyz-bolip-toleu" : null)
+
+/** GBG writes these fields in mixed languages and formats: read them into one form. */
+export function describeProject(project: GbgProject, tr: Tr) {
+  const year = project.completion.match(/20\d{2}/)?.[0]
+  const roman = project.completion.match(/(?:^|\s)(IV|III|II|I)(?=\s|$)/)?.[1]
+  const date =
+    year && roman
+      ? tr(`${year} ж. ${roman} тоқсан`, `${roman} квартал ${year}`, `Q${["I", "II", "III", "IV"].indexOf(roman) + 1} ${year}`)
+      : (year ?? "")
+  const commissioned = tr("Пайдалануға берілген", "Введён в эксплуатацию", "Commissioned")
+  const address = ADDRESSES[project.name]
+  return {
+    kind: /Business/.test(project.kind)
+      ? tr("Бизнес класс", "Бизнес класс", "Business class")
+      : /Comfort/.test(project.kind)
+        ? tr("Комфорт класс", "Комфорт класс", "Comfort class")
+        : tr("Стандарт класс", "Стандарт класс", "Standard class"),
+    status: project.built
+      ? tr("Тапсырылған", "Сдан", "Commissioned")
+      : tr("КЖК кепілдігі (GBG дерегі)", "Гарантия КЖК (по данным GBG)", "KHC guarantee (GBG information)"),
+    area: `${(project.area.match(/\d+(?:[.,]\d+)?/g) ?? [])
+      .slice(0, 2)
+      .map((value) => value.replace(",", "."))
+      .join(" – ")} m²`,
+    // "12 and 15" are two heights, "9 - 12" is a range.
+    floors: (project.floors.match(/\d+/g) ?? []).join(project.floors.includes("and") ? ", " : " – "),
+    completion: project.built ? [commissioned, date].filter(Boolean).join(", ") : date,
+    address: address ? tr(address[0], address[1], project.address) : project.address,
+    caveat:
+      project.name === "SHATTYQ CITY"
+        ? tr(
+            "Сайтта тапсырылған деп белгіленген; 2026 жылғы нақты тоқсан көрсетілмеген.",
+            "На сайте отмечен как сданный; конкретный квартал 2026 года не указан.",
+            "Marked as commissioned; the specific quarter of 2026 is not given."
+          )
+        : project.name === "BAQYT"
+          ? tr(
+              "Көрсетілген мерзім өтті. Нақты тапсыру күйін GBG-ден сұраңыз.",
+              "Указанный срок прошёл. Фактический статус уточняйте у GBG.",
+              "The listed completion date has passed. Confirm the actual status with GBG."
+            )
+          : null,
+  }
+}

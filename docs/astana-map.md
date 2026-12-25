@@ -13,7 +13,7 @@
 - Екінші нарық, басқа иелердің/агенттердің хабарландырулары, коммерция, паркинг, бронь, сатылған және нақты нөлдік қалдық кірмейді.
 - Компания каталогындағы `active` сөзі жалғыз өзі жеткіліксіз. Баға/жоспар виджеті немесе нақты бос тұрғын пәтер қоры керек. 41 ₸, 1 ₸/м² сияқты inventory placeholder нақты ұсыныс деп саналмайды.
 
-Pure rules: `primaryOfferEligible`, `eligiblePrimaryOffers`, `isPrimarySaleProject`, `primaryProjectStatus` — `public/astana-map-model.js`. JSON тексеруде де, карта/тізім сүзуінде де осы шек қолданылады. Сүзгіні тазарту архивті қайта қоспайды. Әртүрлі дереккөздің қайшылығы автоматты түрде «mixed» мәртебесін тудырмайды.
+Pure rules: `primaryOfferEligible`, `eligiblePrimaryOffers`, `isPrimarySaleProject`, `primaryProjectStatus` — `web/src/core/astana-map-model.js`. JSON тексеруде де, карта/тізім сүзуінде де осы шек қолданылады. Сүзгіні тазарту архивті қайта қоспайды. Әртүрлі дереккөздің қайшылығы автоматты түрде «mixed» мәртебесін тудырмайды.
 
 ## Дереккөздер
 
@@ -26,10 +26,10 @@ Pure rules: `primaryOfferEligible`, `eligiblePrimaryOffers`, `isPrimarySaleProje
 
 ## Код және жаңарту
 
-`public/astana-projects.json`: `schemaVersion=2`, `catalogScope=developer-primary`, `offers[]`, компания сілтемесі, сатылым және әрлеу дәлелдері. Карта тек осы шектеулі файлды оқиды. Бастапқы фактілік кесінділер — `data/astana-primary-sources/*.json`. Аудит — `docs/astana-data-audit.json`.
+`web/public/astana-projects.json`: `schemaVersion=2`, `catalogScope=developer-primary`, `offers[]`, компания сілтемесі, сатылым және әрлеу дәлелдері. Карта тек осы шектеулі файлды оқиды. Бастапқы фактілік кесінділер — `data/astana-primary-sources/*.json`. Аудит — `docs/astana-data-audit.json`.
 
 Жаңарту: тексерілген кесінділерді ауыстырып, `scripts/build-astana-catalog.mjs` ішіндегі күнді/нұсқаны жаңарту; `npm run data:astana`, `npm test`, `npm run build`. Бұрынғы кең архив скрипті `build-astana-archive.py` болып сақталған және **public файлға жазбайды**. Ол жарияланатын бастапқы сатылым тізімінің көзі емес.
 
 Үш тіл, компания/мәртебе/класс/аудан сүзгілері, карта кластерлері және телефон көрінісі сақталған. Компания сайты болмаса, батырма «Ұсынысты қарау» деп аталып, құрылысшы ұсынысының дереккөзін ашады; каталог сілтемесі компанияның ресми сайты деп көрсетілмейді.
 
-Leaflet 1.9.4 және MarkerCluster 1.5.3 жергілікті vendor файлдарынан жүктеледі. OpenStreetMap атрибуциясы көрінеді; тек пайдаланушы қарап отырған tiles сұралады. API кілті қажет емес. Карта қолжетімсіз болса да, тізім мен компания сілтемелері жұмыс істейді. Sites жарияланымы Vercel-ді автоматты жаңартпайды.
+Leaflet пен MarkerCluster npm пакеттерінен сайтпен бірге жинақталады, сыртқы CDN қолданылмайды. OpenStreetMap атрибуциясы көрінеді; тек пайдаланушы қарап отырған tiles сұралады. API кілті қажет емес. Карта қолжетімсіз болса да, тізім мен компания сілтемелері жұмыс істейді. Sites жарияланымы Vercel-ді автоматты жаңартпайды.

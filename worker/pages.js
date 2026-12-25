@@ -30,10 +30,10 @@ export function withMeta(html,path,origin){
   `<meta property="og:url" content="${attr(url)}">`,`<meta property="og:image" content="${attr(origin)}/dashboard-home.webp">`
  ].join('');
  return html.replace(/<title>[^<]*<\/title>/,()=>`<title>${attr(title)}</title>`)
-  .replace(/<meta name="description" content="[^"]*">/,()=>`<meta name="description" content="${attr(description)}">`)
+  .replace(/<meta name="description" content="[^"]*"\s*\/?>/,()=>`<meta name="description" content="${attr(description)}">`)
   .replace('</head>',()=>tags+'</head>');
 }
+export const isPage=path=>path in PAGES||path in ALIAS||path==='/admin';
 export const sitemap=origin=>'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Object.keys(PAGES).filter(p=>!PRIVATE.includes(p)).map(p=>`<url><loc>${origin}${p}</loc></url>`).join('')+'</urlset>';
 export const robots=origin=>`User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nSitemap: ${origin}/sitemap.xml\n`;
-export const FAVICON='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0f3731"/><path d="M6 16 16 7l10 9v10h-7v-6h-6v6H6z" fill="#d8f27e"/></svg>';
 export const NOT_FOUND='<!doctype html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Бет табылмады · БаспанаLab</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f8f5;color:#153d35;font:16px/1.6 system-ui,sans-serif;text-align:center;padding:24px}a{display:inline-block;margin-top:12px;padding:12px 22px;border-radius:12px;background:#0f3731;color:#fff;text-decoration:none;font-weight:700}</style></head><body><main><h1>Бет табылмады</h1><p>Сілтеме қате немесе бет жылжытылған.<br>Страница не найдена.</p><a href="/">Басты бетке</a></main></body></html>';

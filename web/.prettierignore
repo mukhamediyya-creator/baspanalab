@@ -1,0 +1,11 @@
+node_modules/
+coverage/
+.pnpm-store/
+pnpm-lock.yaml
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# Calculations and texts moved from the first version, kept as they were
+src/core/
+public/

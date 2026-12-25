@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {formatMoney,plain} from '../public/money.js';
+import {formatMoney,plain} from '../web/src/core/money.js';
 
 test('money fields get thousands separators and read back as numbers',()=>{
   assert.equal(formatMoney('1000000'),'1,000,000');

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {homeSize,furniture} from '../public/home3d.js';
+import {homeSize,furniture} from '../web/src/core/home3d.js';
 
 test('the drawn floor has exactly the requested area',()=>{
   for(const a of [12,33.5,50,71.5,140,400]){const {w,d}=homeSize(a);assert.ok(Math.abs(w*d-a)<1e-9);assert.ok(w>d)}

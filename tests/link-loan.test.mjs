@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {linkLoan,mortgage} from '../public/finance.js';
+import {linkLoan,mortgage} from '../web/src/core/finance.js';
 const base={deposit:6000000,rate:15,years:20};
 const near=(a,b,e=1)=>assert.ok(Math.abs(a-b)<e,`${a} vs ${b}`);
 
