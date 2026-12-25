@@ -1,0 +1,14 @@
+// Tenge deposits that can be topped up, 12-month terms. Rates are nominal, capitalised monthly.
+// Checked 26.12.2026 on the banks' own pages; Halyk's page does not print its rates, see `via`.
+export const DEPOSITS_CHECKED='26.12.2026';
+// Otbasy Bank: the state adds 20% of the year's savings, up to 200 MCI (173 000 KZT for 2026).
+export const STATE_PREMIUM={share:.2,cap:173000};
+export const deposits=[
+ {id:'bcc',bank:'Банк ЦентрКредит',name:'BCC · Моя цель',rate:15,effective:16.08,url:'https://www.bcc.kz/personal/deposits/my-target/',note:['Толықтыруға болады, бір бөлігін алуға болмайды.','Можно пополнять, частично снимать нельзя.','Top-ups allowed, no partial withdrawals.']},
+ {id:'forte',bank:'ForteBank',name:'Forte · Сберегательный вклад',rate:14.85,effective:15.9,url:'https://forte.kz/ru/inform/c-7-avgusta-2026-goda-vstupayut-v-silu-novye-stavki',note:['Жинақ салымы: мерзімінен бұрын алу шектеулі.','Сберегательный вклад: досрочное снятие ограничено.','Savings deposit: early withdrawal is restricted.']},
+ {id:'halyk',bank:'Halyk',name:'Halyk · QORJIN',rate:14.5,effective:15.5,url:'https://halykbank.kz/deposits',via:'https://bankinfo.kz/rus/kalkulyatory/sravnenie-depozitov/',note:['50 000 ₸-ден. Мөлшерлеме BankInfo салыстыруынан алынды, банктен нақтылаңыз.','От 50 000 ₸. Ставка взята из сравнения BankInfo, уточните в банке.','From KZT 50,000. Rate taken from the BankInfo comparison; confirm with the bank.']},
+ {id:'kaspi',bank:'Kaspi Bank',name:'Kaspi · Депозит',rate:14.1,effective:15,url:'https://guide.kaspi.kz/client/ru/cumulative_deposit/conditions/q17431',note:['Кез келген уақытта толықтырып, ақша алуға болады.','Пополнение и снятие в любое время.','Top up and withdraw at any time.']},
+ {id:'freedom',bank:'Freedom Bank',name:'Freedom · Стратегия',rate:13.6,effective:14.48,url:'https://bankffin.kz/ru/deposits/physical/strategy',note:['15 000 ₸-ден. Толықтыруға болады, алуға болмайды.','От 15 000 ₸. Пополнять можно, снимать нельзя.','From KZT 15,000. Top-ups allowed, no withdrawals.']},
+ {id:'otbasy',bank:'Отбасы банк',name:'Отбасы банк · 2% + мемлекет сыйлығы',rate:2,premium:true,url:'https://hcsbk.kz/ru/most-important/helpful-information/tariffs/',note:['Мемлекет жылдық жинаққа 20% қосады, 2026 жылы ең көбі 173 000 ₸. Есепте осы шек барлық жылға бірдей алынды. Сыйлық тұрғын үй мақсатына беріледі, жинақ кемінде 3 жыл.','Государство добавляет 20% к накоплениям за год, в 2026 году максимум 173 000 ₸. В расчёте этот предел одинаков для всех лет. Премия предназначена для жилищных целей, копить нужно от 3 лет.','The state adds 20% of the year’s savings, up to KZT 173,000 in 2026; the estimate keeps that cap for every year. The premium is meant for housing, with at least 3 years of saving.']}
+];
+export const depositById=id=>deposits.find(d=>d.id===id);

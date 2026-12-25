@@ -1,4 +1,5 @@
 import {MATCHER_CITIES,matchMortgages,validateMatcherProfile} from './matcher-engine.js';
+import {named} from './logos.js';
 import {matcherText,conditionText,reasonText,programmeNotes} from './matcher-i18n.js';
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const languageIndex=lang=>Math.max(0,['kk','ru','en'].indexOf(lang));
@@ -26,13 +27,13 @@ export function renderMatcher({profile:p,lang,rules,evaluated,loadFailed}){
  const {n,t}=context(lang);
  const numeric=(key,unit='',required=false,hint='')=>{
   const [min,max,step]=limits[key];
-  return `<div class="field matcher-field"><label for="match-${key}">${t(key)}${required?' <span aria-hidden="true">*</span>':''}</label><div class="input-wrap"><input id="match-${key}" data-matcher-field="${key}" type="number" inputmode="decimal" min="${min}" max="${max}" step="${step??'any'}" ${required?'required':''} value="${p[key]??''}" aria-describedby="match-error-${key}${hint?' match-hint-'+key:''}" autocomplete="off">${unit?`<span class="unit">${unit}</span>`:''}</div>${hint?`<p id="match-hint-${key}" class="form-note">${esc(hint)}</p>`:''}<span class="matcher-error" id="match-error-${key}"></span></div>`;
+  return `<div class="field matcher-field"><label for="match-${key}">${t(key)}${required?' <span aria-hidden="true">*</span>':''}</label><div class="input-wrap"><input id="match-${key}" data-matcher-field="${key}" ${unit==='₸'?'type="text" data-money inputmode="numeric"':'type="number" inputmode="decimal"'} min="${min}" max="${max}" step="${step??'any'}" ${required?'required':''} value="${p[key]??''}" aria-describedby="match-error-${key}${hint?' match-hint-'+key:''}" autocomplete="off">${unit?`<span class="unit">${unit}</span>`:''}</div>${hint?`<p id="match-hint-${key}" class="form-note">${esc(hint)}</p>`:''}<span class="matcher-error" id="match-error-${key}"></span></div>`;
  };
  const select=(key,items)=>`<div class="field matcher-field"><label for="match-${key}">${t(key)}</label><select id="match-${key}" data-matcher-field="${key}" aria-describedby="match-error-${key}">${items.map(item=>{const [value,label]=Array.isArray(item)?item:[item,t(item)];return `<option value="${value}" ${p[key]===value?'selected':''}>${esc(label)}</option>`;}).join('')}</select><span class="matcher-error" id="match-error-${key}"></span></div>`;
  const tri=key=>select(key,['unknown','yes','no']);
  const checkbox=key=>`<label class="matcher-check" for="match-${key}"><input id="match-${key}" data-matcher-field="${key}" type="checkbox" ${p[key]?'checked':''}><span>${t(key)}</span><span class="matcher-error" id="match-error-${key}"></span></label>`;
  const yearUnit=t('yearUnit'),optional=t('optional');
- return `<div class="matcher-intro"><span class="matcher-kicker">Smart Mortgage Matcher</span><p>${t('privacy')}</p></div>
+ return `<div class="matcher-intro"><p>${t('privacy')}</p></div>
  <form id="matcherForm" class="matcher-form" novalidate>
  <div class="matcher-form-grid"><section class="panel"><h2>${t('finances')}</h2><div class="fields">${numeric('income','₸',true)}${numeric('debtPayments','₸',true)}${numeric('downPayment','₸',true,t('fundsHint'))}${numeric('years',yearUnit,true)}</div><p class="form-note">${t('dtiHint')}</p></section>
  <section class="panel"><h2>${t('home')}</h2><div class="fields">${numeric('price','₸',true)}${select('city',MATCHER_CITIES.map(c=>[c[0],c[n+1]]))}${select('market',['new','resale'])}${select('propertyKind',['apartment','house'])}${numeric('builtYear','',false,optional)}${numeric('area','m²',false,optional)}${tri('finished')}${select('settlement',[['city',t('cityType')],'mono','rural','district'])}</div></section>
@@ -56,7 +57,7 @@ export function renderMatcherResults({profile,lang,rules,evaluated,loadFailed}){
  const card=result=>{
   const {program,estimate}=result;
   const reasons=result.checks.filter(c=>c.kind!=='pass'),passes=result.checks.filter(c=>c.kind==='pass');
-  return `<article class="matcher-card matcher-${result.status}" data-match-program="${program.id}" data-match-status="${result.status}"><header><span>${esc(program.bank)}</span><h3>${esc(program.name[lang]??program.name.kk)}</h3><span class="matcher-status">${t(result.status)}</span></header>
+  return `<article class="matcher-card matcher-${result.status}" data-match-program="${program.id}" data-match-status="${result.status}"><header><span>${named(program.bank)}</span><h3>${esc(program.name[lang]??program.name.kk)}</h3><span class="matcher-status">${t(result.status)}</span></header>
    <dl class="matcher-metrics">${metric('payment',estimate?range(estimate.low.payment,estimate.high.payment):t('bankCalculation'))}${metric('minDown',money(result.minDown)+' · '+number(result.downPercent)+'%')}${metric('interest',estimate?range(estimate.low.interest,estimate.high.interest):t('bankCalculation'))}${metric('term',number(result.years)+' '+t('yearUnit'))}</dl>
    <p class="matcher-rate">${t('rate')}: ${number(estimate?.minRate??program.rate.min)}${(estimate?.minRate??program.rate.min)!==(estimate?.maxRate??program.rate.max)?'–'+number(estimate?.maxRate??program.rate.max):''}% · ${t('gesv')}: ${esc(program.rate.gesv)}</p>
    ${estimate?`<p class="form-note">${t('dti')}: <strong>${number(estimate.debtRatio*100)}%</strong> · ${t('yourDown')}: ${money(profile.downPayment)}</p>`:''}

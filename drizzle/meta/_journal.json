@@ -1,1 +1,34 @@
-{"version":"7","dialect":"sqlite","entries":[{"idx":0,"version":"6","when":1794330000000,"tag":"0000_baspana","breakpoints":true},{"idx":1,"version":"6","when":1795219200000,"tag":"0001_listings","breakpoints":true}]}
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1794330000000,
+      "tag": "0000_baspana",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1795219200000,
+      "tag": "0001_listings",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1795219200001,
+      "tag": "0002_users",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1795219200002,
+      "tag": "0003_user_names",
+      "breakpoints": true
+    }
+  ]
+}

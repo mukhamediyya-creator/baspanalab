@@ -5,34 +5,52 @@ import {renderDashboard} from '/dashboard.js?v=gbg-company';
 import {banks,bankById,bankPreset} from '/banks.js';
 import {renderGBG} from '/gbg.js';
 import {renderLegal} from '/legal.js';
-import {renderBudgetExtras} from '/budget-extras.js';
+import {renderBudgetExtras,cityAreas,homeCaption} from '/budget-extras.js';
+import {mountHome3d} from '/home3d.js';
 import {DELTA_DEFAULTS,renderDeltaW,renderDeltaWResult} from '/delta-w.js';
-import {journeyState,renderJourney,renderJourneyResult,computeJourney} from '/journey.js';
+import {account,loadAccount,applyProfile,renderAccount,initAccount} from '/account.js';
+import {initMoney,raw} from '/money.js';
+import {logo,bankLogo} from '/logos.js';
+import {deposits,depositById,DEPOSITS_CHECKED,STATE_PREMIUM} from '/deposits.js';
 import {messages, legacy} from '/i18n.js';
-import {mortgage, rentComparison, savings, purchasingPower} from '/finance.js';
+import {mortgage, rentComparison, savings, linkLoan} from '/finance.js';
 
 const routes = {
   dashboard: "/",
   matcher:'/matcher', mortgage: '/calculator', rent: '/rent', savings: '/savings', budget: '/budget',
-  astana:'/astana-map', gbg: '/gbg', listings: '/listings', prices: '/prices', catalog: '/developers', scenarios: '/scenarios', privacyPolicy:'/privacy', terms:'/terms', journey:'/plan'
+  astana:'/astana-map', gbg: '/gbg', listings: '/listings', prices: '/prices', catalog: '/developers', scenarios: '/scenarios', privacyPolicy:'/privacy', terms:'/terms', account:'/account'
 };
-const icons = {journey:'compass',astana:'map-alt',matcher:'filter-alt',dashboard:"grid-alt",gbg:'buildings',mortgage:'home-alt-2',rent:'transfer-alt',savings:'wallet-alt',budget:'slider-alt',listings:'search-alt',prices:'bar-chart-alt-2',catalog:'buildings',scenarios:'bookmark'};
+const icons = {account:'user-circle',astana:'map-alt',matcher:'filter-alt',dashboard:"grid-alt",gbg:'buildings',mortgage:'home-alt-2',rent:'transfer-alt',savings:'wallet-alt',budget:'slider-alt',listings:'search-alt',prices:'bar-chart-alt-2',catalog:'buildings',scenarios:'bookmark'};
 const defaults = {
   matcher: structuredClone(MATCHER_DEFAULTS),
-  mortgage: {price:30000000,down:20,rate:15,years:20,builtYear:null,bankId:'manual'},
+  mortgage: {price:60000000,down:20,rate:15,years:20,builtYear:null,bankId:'manual'},
   rent: {monthly:180000,years:10,growth:0},
-  savings: {monthly:100000,initial:0,years:10,rate:14},
+  savings: {monthly:100000,initial:0,years:10,rate:14,bankId:'manual'},
   budget: {deposit:6000000,monthly:250000,years:20,rate:15}
 };
 const bounds = {
   mortgage: {price:[1,100000000000],down:[0,100],rate:[0,100],years:[1,50,true]},
   rent: {monthly:[1,10000000],years:[1,50,true],growth:[0,30]},
   savings: {monthly:[0,1000000000],initial:[0,100000000000],years:[1,50,true],rate:[0,100]},
-  budget: {deposit:[0,100000000000],monthly:[1,1000000000],years:[1,50,true],rate:[0,100]}
+  budget: {deposit:[0,100000000000],monthly:[0,1000000000],years:[1,50,true],rate:[0,100]}
 };
 bounds.rentMortgage = bounds.mortgage;
 const state = structuredClone(defaults);
-state.rentMortgage = structuredClone(defaults.mortgage);
+const rentMortgageDefault = () => ({...structuredClone(defaults.mortgage),price:30000000});
+state.rentMortgage = rentMortgageDefault();
+// The page asks for a home price and a programme; `state.budget` is derived from it for the
+// city comparison and for saved plans.
+function syncLoan() {
+  const m=state.mortgage;
+  Object.assign(state.budget,{deposit:m.price*m.down/100,monthly:mortgage(m).payment,rate:m.rate,years:m.years});
+}
+function usePrice(price) { state.mortgage.price=price;go('budget'); }
+function adoptMortgage(values) { state.mortgage={...defaults.mortgage,...values}; }
+// Plans saved earlier hold a deposit and a payment: turn them back into a price.
+function adoptBudget(values) {
+  const {price,down}=linkLoan(values,'monthly');
+  state.mortgage={...defaults.mortgage,price:Math.round(price),down:Number(down.toFixed(2)),rate:values.rate,years:values.years};
+}
 const mortgageGroup = () => activePage === 'rent' ? 'rentMortgage' : 'mortgage';
 const scenarioKey = 'baspanaPlansV1';
 const $ = selector => document.querySelector(selector);
@@ -66,7 +84,7 @@ let disposeAstanaMap=null;
 async function loadMatcherRules(){
  matcherLoadFailed=false;
  try{const response=await fetch('/mortgage-rules.json');if(!response.ok)throw Error('rules');const rules=await response.json();if(rules.schemaVersion!==1||!Array.isArray(rules.programs)||!rules.programs.length)throw Error('rules');matcherRules=rules;}catch{matcherLoadFailed=true;}
- if(activePage==='matcher'||activePage==='journey')render();
+ if(activePage==='matcher')render();
 }
 function updateMatcher(){
  chartModel=null;
@@ -75,14 +93,9 @@ function updateMatcher(){
 }
 function setMatcherField(el){
  const key=el.dataset.matcherField;if(!Object.hasOwn(MATCHER_DEFAULTS,key))return;
- state.matcher[key]=el.type==='checkbox'?el.checked:el.type==='number'?(el.value===''?null:Number(el.value)):el.value;
+ state.matcher[key]=el.type==='checkbox'?el.checked:el.type==='number'||el.dataset.money!==undefined?(el.value===''?null:Number(raw(el))):el.value;
  if(key==='hasDeposit'&&!el.checked){for(const field of ['depositMonths','depositBalance','assessment']){state.matcher[field]=null;const input=$('#match-'+field);if(input)input.value='';}}
  updateMatcher();
-}
-function setJourneyField(el){
- const key=el.dataset.journeyField;if(!Object.hasOwn(journeyState,key))return;
- journeyState[key]=el.type==='number'?(el.value===''?null:Number(el.value)):el.value;
- const target=$('#journeyResult');if(target)target.innerHTML=renderJourneyResult({lang,rules:matcherRules,rulesFailed:matcherLoadFailed,prices:data?.prices});
 }
 function matcherPage(){return heading('matcherTitle','matcherIntro')+renderMatcher({profile:state.matcher,lang,rules:matcherRules,evaluated:matcherEvaluated,loadFailed:matcherLoadFailed});}
 
@@ -121,7 +134,7 @@ function periodLabel() {
   return new Intl.DateTimeFormat(locale(),{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(year,month-1,1)));
 }
 function icon(name) { return `<i class="bx bx-${name}" aria-hidden="true"></i>`; }
-function pageFromPath() { return Object.keys(routes).find(key => routes[key] === location.pathname) || 'dashboard'; }
+function pageFromPath() { return location.pathname==='/calculator'?'budget':Object.keys(routes).find(key => routes[key] === location.pathname) || (location.pathname==='/plan'?'matcher':'dashboard'); }
 function validInputs(group, values) {
   if(group==='matcher')return validateMatcherProfile(values).length===0;
   if(group==='rentMortgage')group='mortgage';
@@ -174,11 +187,12 @@ function megaTile(page,index) {
 function megaMenu() {
   let index=0;
   const group=(label,pages)=>`<div class="mega-group">${label?`<h3>${t(label)}</h3>`:''}${pages.map(page=>megaTile(page,index++)).join('')}</div>`;
-  return `<div class="mega-cols"><div class="mega-col">${group('navPlanning',['journey','budget','matcher','mortgage','savings','rent'])}</div><div class="mega-col">${group('navMarket',['astana','prices','listings','gbg'])}</div><div class="mega-col">${group('',['dashboard'])}${group('navPersonal',['scenarios'])}<div class="mega-note" style="--i:${index++}">${icon('shield-quarter')}<span>${t('privacy')}</span></div><a class="mega-admin" style="--i:${index++}" href="/admin">${icon('cog')}<span>${t('admin')}</span></a></div></div>`;
+  return `<div class="mega-cols"><div class="mega-col">${group('navPlanning',['matcher','budget','savings','rent'])}</div><div class="mega-col">${group('navMarket',['astana','prices','listings'])}${group('navCompanies',['gbg'])}</div><div class="mega-col">${group('',['dashboard'])}${group('navPersonal',['account','scenarios'])}<div class="mega-note" style="--i:${index++}">${icon('shield-quarter')}<span>${t('privacy')}</span></div><a class="mega-admin" style="--i:${index++}" href="/admin">${icon('cog')}<span>${t('admin')}</span></a></div></div>`;
 }
 function go(page, push=true) {
   if (!routes[page]) return;
   if(page==='catalog'){page='listings';housingKind='new';}
+  if(page==='mortgage')page='budget';
   activePage=page;
   if (push) history.pushState({},'',page==='listings'?'/listings?type='+housingKind:routes[page]);
   setMenu(false);
@@ -195,7 +209,7 @@ function heading(titleKey,introKey) {
 }
 function field(group,key,label,unit='₸',full=false) {
   const [min,max,integer] = bounds[group][key];
-  return `<div class="field ${full?'full':''}"><label for="${group}-${key}">${t(label)}</label><div class="input-wrap"><input id="${group}-${key}" name="${key}" type="number" inputmode="decimal" min="${min}" max="${max}" step="${integer?'1':'any'}" value="${state[group][key]}" data-group="${group}" data-key="${key}" required><span class="unit">${unit}</span></div></div>`;
+  return `<div class="field ${full?'full':''}"><label for="${group}-${key}">${t(label)}</label><div class="input-wrap"><input id="${group}-${key}" name="${key}" ${unit==='₸'?'type="text" data-money inputmode="numeric"':'type="number" inputmode="decimal"'} min="${min}" max="${max}" step="${integer?'1':'any'}" value="${state[group][key]}" data-group="${group}" data-key="${key}" required><span class="unit">${unit}</span></div></div>`;
 }
 function panelHeading(label,iconName) { return `<div class="panel-heading"><h2>${t(label)}</h2><span class="icon-box">${icon(iconName)}</span></div>`; }
 function summary(label,id,foot,featured=false,iconName='wallet') { return `<article class="stat-card ${featured?'featured':''}"><div class="stat-label">${icon(iconName)}<span>${t(label)}</span></div><div class="stat-value" data-out="${id}">—</div>${foot?`<div class="stat-foot">${t(foot)}</div>`:''}</article>`; }
@@ -204,14 +218,15 @@ function assumptions(key) { return `<details class="details"><summary>${t('assum
 function formFooter() { return `<div class="form-footer"><span class="mini-label">${icon('check-shield')}БаспанаLab</span><button class="button ghost small" type="button" data-action="reset">${t('reset')}</button></div>`; }
 function chartPanel(title,series) { return `<section class="panel"><div class="chart-header"><h2>${t(title)}</h2><span class="icon-box">${icon('line-chart')}</span></div><div class="chart-legend">${series.map(([key,color])=>`<span class="legend-key" style="--key-color:${color}">${t(key)}</span>`).join('')}</div><div class="chart-container"><canvas id="planChart" role="img" aria-label="${t(title)}"></canvas></div><div class="chart-footer"><span>₸</span><span>${t('year')}</span></div><details class="details"><summary>${t('schedule')}</summary><div class="table-wrap" id="annualTable"></div></details></section>`; }
 function shortcuts() { return `<div class="shortcut-grid"><a class="shortcut" href="/budget" data-nav="budget"><span class="icon-box">${icon('slider-alt')}</span><div><h3>${t('tryBudget')}</h3><p>${t('tryBudgetText')}</p></div></a><a class="shortcut" href="/prices" data-nav="prices"><span class="icon-box">${icon('bar-chart-alt-2')}</span><div><h3>${t('explorePrices')}</h3><p>${t('explorePricesText')}</p></div></a></div>`; }
+const bankInfoBox='<div id="bankInfo" class="bank-info" aria-live="polite"></div>';
 function bankPanel() {
- return `<div class="field full"><label for="mortgageBank">${t('chooseBank')}</label><select id="mortgageBank"><option value="manual">${t('manualBank')}</option>${banks.map(b=>`<option value="${b.id}" ${state[mortgageGroup()].bankId===b.id?'selected':''}>${escapeHTML(b.name)}</option>`).join('')}</select><p class="form-note">${t('bankAuto')}</p><div id="bankInfo" class="bank-info" aria-live="polite"></div></div>`;
+ return `<div class="field full"><label for="mortgageBank">${t('chooseBank')}</label><select id="mortgageBank"><option value="manual">${t('manualBank')}</option>${banks.map(b=>`<option value="${b.id}" ${state[mortgageGroup()].bankId===b.id?'selected':''}>${escapeHTML(b.name)}</option>`).join('')}</select><p class="form-note">${t('bankAuto')}</p>${activePage==='budget'?'':bankInfoBox}</div>`;
 }
 function updateBankInfo(){
  const el=$('#bankInfo');if(!el)return;const b=bankById(state[mortgageGroup()].bankId);if(!b){el.innerHTML='';return;}
  const v=state[mortgageGroup()],custom=v.rate!==b.rate||v.down!==b.down||v.years!==b.years;
  const outside=v.rate<b.rate||v.rate>b.maxRate||v.down<b.down||v.years>b.years||v.years<b.minYears;
- el.innerHTML=`<strong>${t('nominalRate')}: ${number(b.rate,2)}${b.maxRate!==b.rate?'–'+number(b.maxRate,2):''}%</strong><p>${t('effectiveRate')}: ${b.gesv||t('askBank')}</p><p>${t('downPercent')}: ${b.down}% · ${t('term')}: ${b.minYears?b.minYears+'–':'≤ '}${b.years} ${t('years')}</p><p>${escapeHTML(b.note[['kk','ru','en'].indexOf(lang)])}</p>${custom?`<p class="bank-edited">${t(outside?'bankOutside':'bankEdited')}</p>`:''}<p>${t('bankCostsNote')}</p><p>${t('bankChecked')} <a href="${b.url}" target="_blank" rel="noopener noreferrer">${t('source')}</a></p>`;
+ el.innerHTML=`${bankLogo(b.id)}<strong>${t('nominalRate')}: ${number(b.rate,2)}${b.maxRate!==b.rate?'–'+number(b.maxRate,2):''}%</strong><p>${t('effectiveRate')}: ${b.gesv||t('askBank')}</p><p>${t('downPercent')}: ${b.down}% · ${t('term')}: ${b.minYears?b.minYears+'–':'≤ '}${b.years} ${t('years')}</p><p>${escapeHTML(b.note[['kk','ru','en'].indexOf(lang)])}</p>${custom?`<p class="bank-edited">${t(outside?'bankOutside':'bankEdited')}</p>`:''}<p>${t('bankCostsNote')}</p><p>${t('bankChecked')} <a href="${b.url}" target="_blank" rel="noopener noreferrer">${t('source')}</a></p>`;
 }
 function buildingYearPanel() {
  const year=state[mortgageGroup()].builtYear??'';
@@ -226,23 +241,41 @@ function updateBuildingYear() {
 function mortgageFields(group) {
  return `${bankPanel()}${field(group,'price','price','₸',true)}${field(group,'down','downPercent','%')}${field(group,'rate','annualRate','%')}${field(group,'years','term',t('years'),true)}`;
 }
-function mortgagePage() { return heading('mortgageTitle','mortgageIntro') + `
-  <div class="summary-grid">${summary('monthlyPayment','payment','',true,'calendar')}${summary('interest','interest','',false,'pie-chart-alt-2')}${summary('totalCost','total','includesDown',false,'receipt')}</div>
-  <div class="work-grid"><section class="panel">${panelHeading('plan','home-alt-2')}<form id="activeForm" novalidate><div class="fields">${mortgageFields('mortgage')}</div><p class="error-message" id="formError" role="status"></p>${formFooter()}</form>${assumptions('modelNote')}${buildingYearPanel()}</section>
-  <div>${chartPanel('repaymentChart',[['balance','#087c64'],['interestAccum','#b8892d']])}<section class="panel small-panel">${detail('loanAmount','principal')}${detail('downAmount','deposit')}</section></div></div>${shortcuts()}`; }
 function rentPage() { return heading('rentTitle','rentIntro') + `
   <div class="summary-grid">${summary('rentPaid','rentTotal','',true,'key')}${summary('mortgagePaid','mortgageTotal','includesDown',false,'home-alt-2')}${summary('cashDifference','difference','',false,'transfer-alt')}</div>
   <div class="comparison-inputs"><section class="panel">${panelHeading('rentInputs','transfer-alt')}<form id="activeForm" novalidate><div class="fields">${field('rent','monthly','monthlyRent','₸',true)}${field('rent','years','comparisonTerm',t('years'))}${field('rent','growth','rentGrowth','%')}</div><p class="error-message" id="formError" role="status"></p>${formFooter()}</form>${assumptions('rentNote')}</section>
   <section class="panel">${panelHeading('mortgage','home-alt-2')}<div class="fields">${mortgageFields('rentMortgage')}</div>${detail('monthlyPayment','linkedPayment')}${detail('loanAmount','rentPrincipal')}${detail('interest','rentInterest')}${detail('totalCost','rentLoanTotal')}${assumptions('modelNote')}${buildingYearPanel()}</section></div>
   ${chartPanel('cashChart',[['rentPaid','#b8892d'],['mortgagePaid','#087c64']])}<section class="panel small-panel">${detail('downAmount','deposit')}${detail('loanCost','payments')}</section><div class="outlay-result" aria-live="polite"><span id="rentVerdict"></span><strong data-out="difference">—</strong></div>${renderDeltaW({lang,params:deltaParams})}`; }
+function depositPanel() {
+  return `<div class="field full"><label for="depositBank">${inLang('Банк және депозит','Банк и депозит','Bank and deposit')}</label><select id="depositBank"><option value="manual">${inLang('Өз мөлшерлемем','Своя ставка','My own rate')}</option>${deposits.map(d=>`<option value="${d.id}"${state.savings.bankId===d.id?' selected':''}>${escapeHTML(d.name)}${d.premium?'':' · '+number(d.rate,2)+'%'}</option>`).join('')}</select></div>`;
+}
+function updateDepositInfo(result) {
+  const box=$('#depositInfo'),d=depositById(state.savings.bankId);if(!box)return;if(!d){box.innerHTML='';return;}
+  const n=['kk','ru','en'].indexOf(lang);
+  box.innerHTML=`${logo(d.bank)}<strong>${t('nominalRate')}: ${number(d.rate,2)}%</strong>${d.effective?`<p>${t('effectiveRate')}: ${number(d.effective,2)}%</p>`:''}${d.premium?`<p><b>${inLang('Мемлекет сыйлығы','Премия государства','State premium')}: ${money(result.premium)}</b></p>`:''}<p>${escapeHTML(d.note[n])}</p>${state.savings.rate!==d.rate?`<p class="bank-edited">${inLang('Мөлшерлеме өзгертілді, бұл банктің жарияланған мөлшерлемесі емес.','Ставка изменена, это не опубликованная ставка банка.','The rate was edited and is not the bank’s published one.')}</p>`:''}${d.premium?'':`<p>${inLang('Бұл 12 айлық мөлшерлеме. Депозит ұзартылғанда банк оны өзгертуі мүмкін.','Ставка для срока 12 месяцев. При продлении банк может её изменить.','This is a 12-month rate. The bank may change it on renewal.')}</p>`}<p>${inLang('Тексерілді','Проверено','Checked')}: ${DEPOSITS_CHECKED}. <a href="${d.url}" target="_blank" rel="noopener noreferrer">${t('source')}</a>${d.via?` · <a href="${d.via}" target="_blank" rel="noopener noreferrer">BankInfo</a>`:''}</p>`;
+}
 function savingsPage() { return heading('savingsTitle','savingsIntro') + `
   <div class="summary-grid">${summary('finalSavings','balance','',true,'wallet-alt')}${summary('contributions','contributed','',false,'coin-stack')}${summary('savingsInterest','earned','',false,'trending-up')}</div>
-  <div class="work-grid"><section class="panel">${panelHeading('savingsInputs','wallet-alt')}<form id="activeForm" novalidate><div class="fields">${field('savings','initial','initial','₸',true)}${field('savings','monthly','monthlyContribution','₸',true)}${field('savings','rate','annualRate','%')}${field('savings','years','savingTerm',t('years'))}</div><p class="error-message" id="formError" role="status"></p>${formFooter()}</form>${assumptions('savingsNote')}</section><div>${chartPanel('growthChart',[['finalSavings','#087c64'],['contributions','#b8892d']])}${shortcuts()}</div></div>`; }
+  <div class="work-grid"><section class="panel">${panelHeading('savingsInputs','wallet-alt')}<form id="activeForm" novalidate><div class="fields">${field('savings','initial','initial','₸',true)}${field('savings','monthly','monthlyContribution','₸',true)}${depositPanel()}${field('savings','rate','annualRate','%')}${field('savings','years','savingTerm',t('years'))}</div><div id="depositInfo" class="bank-info" aria-live="polite"></div><p class="error-message" id="formError" role="status"></p>${formFooter()}</form>${assumptions('savingsNote')}</section><div>${chartPanel('growthChart',[['finalSavings','#087c64'],['contributions','#b8892d']])}${shortcuts()}</div></div>`; }
 function cityOptions(selected) { return data?.prices.map(row=>`<option value="${escapeHTML(row.city)}" ${row.city===selected?'selected':''}>${escapeHTML(translate(row.city))}</option>`).join('') || `<option>${t('loading')}</option>`; }
+const inLang=(...copy)=>copy[['kk','ru','en'].indexOf(lang)];
 function budgetPage() { return heading('budgetTitle','budgetIntro') + `
-  <div class="work-grid"><section class="panel">${panelHeading('budgetInputs','slider-alt')}<form id="activeForm" novalidate><div class="fields">${field('budget','deposit','deposit','₸',true)}${field('budget','monthly','affordablePayment','₸',true)}${field('budget','rate','annualRate','%')}${field('budget','years','term',t('years'))}</div><p class="error-message" id="formError" role="status"></p>${formFooter()}</form>${assumptions('budgetNote')}</section>
-  <section class="panel"><div class="budget-value"><p>${t('estimatedBudget')}</p><strong data-out="budgetPrice">—</strong></div>${detail('loanAmount','budgetPrincipal')}<div class="fields" style="margin-top:25px"><div class="field"><label for="budgetCity">${t('city')}</label><select id="budgetCity">${cityOptions(budgetCity)}</select></div><div class="field"><label for="budgetMarket">${t('market')}</label><select id="budgetMarket"><option value="new" ${budgetMarket==='new'?'selected':''}>${t('newMarket')}</option><option value="resale" ${budgetMarket==='resale'?'selected':''}>${t('resaleMarket')}</option></select></div></div><div class="area-value"><span>${t('areaEstimate')}</span><strong data-out="budgetArea">—</strong></div><button class="button primary" data-action="useBudget">${t('usePlan')}</button>${dataStatus()}<p class="form-note">${t('pricesNote')}</p></section></div><div id="budgetExtras">${budgetExtras()}</div>`; }
-function budgetExtras(){return renderBudgetExtras({budget:state.budget,prices:data?.prices,lang,market:budgetMarket,city:budgetCity,translate});}
+  <div class="work-grid loan-page"><section class="panel">${panelHeading('budgetInputs','slider-alt')}<form id="activeForm" novalidate><div class="fields">${field('mortgage','price','price','₸',true)}${bankPanel()}${field('mortgage','rate','annualRate','%')}${field('mortgage','years','term',t('years'))}${field('mortgage','down','downPercent','%',true)}<p class="down-sum" aria-live="polite"><span>${inLang('Барлық мерзімде төлейсіз','Заплатите за всё время','You pay over the whole term')}</span><strong data-out="total">—</strong></p></div>${bankInfoBox}<p class="error-message" id="formError" role="status"></p>${formFooter()}</form><details class="details"><summary>${t('assumptions')}</summary><p>${t('modelNote')}</p></details><details class="details"><summary>${t('buildingTitle')}</summary>${buildingYearPanel()}</details></section>
+  <div><section class="loan-result" aria-live="polite"><div class="is-main"><span>${t('monthlyPayment')}</span><strong data-out="payment">—</strong></div><div><span>${inLang('Барлығы төлейсіз','Всего вы заплатите','You will pay in total')}</span><strong data-out="total">—</strong><small>${t('includesDown')}</small></div><dl>${[['price','budgetPrice'],['downAmount','deposit'],['loanAmount','principal'],['interest','interest']].map(([label,id])=>`<div><dt>${t(label)}</dt><dd data-out="${id}">—</dd></div>`).join('')}</dl></section>${chartPanel('repaymentChart',[['balance','#087c64'],['interestAccum','#b8892d']])}</div></div>
+  <div id="budgetExtras">${budgetExtras()}</div>${data?'':dataStatus()}`; }
+let home3d=null;
+function budgetHome(){const list=cityAreas({budget:state.budget,prices:data?.prices,market:budgetMarket}),row=list.find(r=>r.city===budgetCity)||list[0];return row&&{...row,fit:list[0].area};}
+function mountBudgetHome(){
+  const stage=$('#home3d'),home=stage&&budgetHome(),n=['kk','ru','en'].indexOf(lang);
+  home3d=home?mountHome3d(stage,{...home,meter:v=>new Intl.NumberFormat(['kk-KZ','ru-RU','en-GB'][n],{maximumFractionDigits:1}).format(v)+(n===2?' m':' м')}):null;
+}
+// Changing the city only moves the highlight and the 3D flat; the page is not rebuilt.
+function selectBudgetCity(city){
+  budgetCity=city;const home=budgetHome();if(!home||!home3d){update();return;}
+  document.querySelectorAll('[data-budget-city]').forEach(b=>{const on=b.dataset.budgetCity===city;b.setAttribute('aria-pressed',on);b.parentElement.classList.toggle('is-city',on);});
+  $('#home3dCaption').innerHTML=homeCaption({area:home.area,city,lang,translate});home3d.show(home);
+}
+function budgetExtras(){return renderBudgetExtras({period:data?periodLabel():'',budget:state.budget,prices:data?.prices,lang,market:budgetMarket,city:budgetCity,translate});}
 function dataStatus() { return loadFailed ? `<div class="notice error">${t('loadError')} <button class="button small" data-action="retry">${t('retry')}</button></div>` : loading ? `<p class="muted" style="margin-top:15px">${t('loading')}</p>` : `<div class="data-meta" style="margin-top:20px">${icon('calendar')}<span>${escapeHTML(periodLabel())}</span></div>`; }
 function pricesSourceInfo() {
   if(!data)return '';
@@ -258,17 +291,19 @@ function housingPage(){
  return heading('housingTitle','housingIntro')+housingControls()+(housingKind==='new'?`${dataStatus()}<div id="projectGrid" class="catalog-grid"></div><div class="notice" style="margin-top:25px">${t('catalogNote')}</div>`:listingsPage());
 }
 function listingsPage() {
-  return `<section class="listing-banner"><div><span class="listing-kicker">${t('listingSnapshot')}</span><h2>${t('listingFindHome')}</h2><p>${t('listingSnapshotNote')}</p></div><div class="listing-total"><strong>${data?.listings?.length||0}</strong><span>${t('listingRecords')}</span></div></section><section class="panel listing-controls"><div class="controls"><div class="field"><label for="listingRooms">${t('listingRooms')}</label><select id="listingRooms"><option value="">${t('listingAny')}</option>${[1,2,3,4,5].map(n=>`<option value="${n}" ${listingFilters.rooms===String(n)?'selected':''}>${n===5?'5+':n}</option>`).join('')}</select></div><div class="field"><label for="listingMax">${t('listingMaxPrice')}</label><div class="input-wrap"><input id="listingMax" type="number" min="1" max="100000000000" step="100000" value="${escapeHTML(listingFilters.maxPrice)}" placeholder="${t('listingAny')}" inputmode="numeric"><span class="unit">₸</span></div></div><div class="field"><label for="listingSort">${t('sort')}</label><select id="listingSort"><option value="priceAsc" ${listingFilters.sort==='priceAsc'?'selected':''}>${t('lowFirst')}</option><option value="priceDesc" ${listingFilters.sort==='priceDesc'?'selected':''}>${t('highFirst')}</option><option value="areaDesc" ${listingFilters.sort==='areaDesc'?'selected':''}>${t('listingLargest')}</option><option value="recent" ${listingFilters.sort==='recent'?'selected':''}>${t('listingRecent')}</option></select></div></div><div class="listing-results"><span id="listingResultCount" role="status"></span><button class="button ghost small" data-action="resetListings">${t('reset')}</button></div><p id="listingFilterError" class="error-message" role="status"></p></section>${loadFailed?`<div class="notice error">${t('loadError')} <button class="button small" data-action="retry">${t('retry')}</button></div>`:loading?`<p class="muted">${t('loading')}</p>`:''}<div id="listingGrid" class="listing-grid"></div>`;
+  return `<section class="listing-banner"><div><span class="listing-kicker">${t('listingSnapshot')}</span><h2>${t('listingFindHome')}</h2><p>${t('listingSnapshotNote')}</p></div><div class="listing-total"><strong>${data?.listings?.length||0}</strong><span>${t('listingRecords')}</span></div></section><section class="panel listing-controls"><div class="controls"><div class="field"><label for="listingRooms">${t('listingRooms')}</label><select id="listingRooms"><option value="">${t('listingAny')}</option>${[1,2,3,4,5].map(n=>`<option value="${n}" ${listingFilters.rooms===String(n)?'selected':''}>${n===5?'5+':n}</option>`).join('')}</select></div><div class="field"><label for="listingMax">${t('listingMaxPrice')}</label><div class="input-wrap"><input id="listingMax" type="text" data-money min="1" max="100000000000" step="100000" value="${escapeHTML(listingFilters.maxPrice)}" placeholder="${t('listingAny')}" inputmode="numeric"><span class="unit">₸</span></div></div><div class="field"><label for="listingSort">${t('sort')}</label><select id="listingSort"><option value="priceAsc" ${listingFilters.sort==='priceAsc'?'selected':''}>${t('lowFirst')}</option><option value="priceDesc" ${listingFilters.sort==='priceDesc'?'selected':''}>${t('highFirst')}</option><option value="areaDesc" ${listingFilters.sort==='areaDesc'?'selected':''}>${t('listingLargest')}</option><option value="recent" ${listingFilters.sort==='recent'?'selected':''}>${t('listingRecent')}</option></select></div></div><div class="listing-results"><span id="listingResultCount" role="status"></span><button class="button ghost small" data-action="resetListings">${t('reset')}</button></div><p id="listingFilterError" class="error-message" role="status"></p></section>${loadFailed?`<div class="notice error">${t('loadError')} <button class="button small" data-action="retry">${t('retry')}</button></div>`:loading?`<p class="muted">${t('loading')}</p>`:''}<div id="listingGrid" class="listing-grid"></div>`;
 }
-function scenariosPage() { return heading('scenariosTitle','scenariosIntro') + `<div class="notice saved-notice">${t('localOnly')}</div><div class="page-actions" style="margin-bottom:25px"><button class="button" data-action="export" ${plans.length?'':'disabled'}>${icon('download')}${t('export')}</button><button class="button" data-action="import">${icon('import')}${t('import')}</button><input type="file" id="importFile" accept="application/json,.json" hidden></div>${plans.length?`<div class="scenario-grid">${plans.map(plan=>`<article class="scenario-card"><div class="type">${icon(icons[plan.page])} ${t(plan.page)}</div><h3>${escapeHTML(plan.name)}</h3><time>${dateLabel(plan.date)}</time><div class="actions"><button class="button primary small" data-open="${escapeHTML(plan.id)}">${t('open')}</button><button class="button ghost small" data-remove="${escapeHTML(plan.id)}">${t('remove')}</button></div></article>`).join('')}</div>`:`<div class="empty-state">${icon('bookmark')}<h2>${t('emptyTitle')}</h2><p>${t('emptyText')}</p><a href="/calculator" data-nav="mortgage" class="button primary">${t('mortgage')}</a></div>`}`; }
-const renderers = {journey:()=>renderJourney({lang,rules:matcherRules,rulesFailed:matcherLoadFailed,prices:data?.prices}),privacyPolicy:()=>renderLegal('privacy',lang),terms:()=>renderLegal('terms',lang),astana:()=>renderAstanaMap(lang),matcher:matcherPage,dashboard:()=>renderDashboard({lang,data,loading,failed:loadFailed,plans,loan:validInputs('mortgage',state.mortgage)?mortgage(state.mortgage):null,savings:validInputs('savings',state.savings)?savings(state.savings):null,savingsInputs:state.savings,city:dashCity,area:dashArea,period:data?periodLabel():'',translate}),gbg:()=>renderGBG(lang,gbgFilters),mortgage:mortgagePage,rent:rentPage,savings:savingsPage,budget:budgetPage,listings:housingPage,prices:pricesPage,catalog:housingPage,scenarios:scenariosPage};
+function scenariosPage() { return heading('scenariosTitle','scenariosIntro') + `<div class="notice saved-notice">${t('localOnly')}</div><div class="page-actions" style="margin-bottom:25px"><button class="button" data-action="export" ${plans.length?'':'disabled'}>${icon('download')}${t('export')}</button><button class="button" data-action="import">${icon('import')}${t('import')}</button><input type="file" id="importFile" accept="application/json,.json" hidden></div>${plans.length?`<div class="scenario-grid">${plans.map(plan=>`<article class="scenario-card"><div class="type">${icon(icons[plan.page])} ${t(plan.page)}</div><h3>${escapeHTML(plan.name)}</h3><time>${dateLabel(plan.date)}</time><div class="actions"><button class="button primary small" data-open="${escapeHTML(plan.id)}">${t('open')}</button><button class="button ghost small" data-remove="${escapeHTML(plan.id)}">${t('remove')}</button></div></article>`).join('')}</div>`:`<div class="empty-state">${icon('bookmark')}<h2>${t('emptyTitle')}</h2><p>${t('emptyText')}</p><a href="/budget" data-nav="budget" class="button primary">${t('budget')}</a></div>`}`; }
+const renderers = {account:()=>renderAccount(lang),privacyPolicy:()=>renderLegal('privacy',lang),terms:()=>renderLegal('terms',lang),astana:()=>renderAstanaMap(lang),matcher:matcherPage,dashboard:()=>renderDashboard({lang,data,loading,failed:loadFailed,plans,loan:validInputs('mortgage',state.mortgage)?mortgage(state.mortgage):null,savings:validInputs('savings',state.savings)?savings(state.savings):null,savingsInputs:state.savings,city:dashCity,area:dashArea,period:data?periodLabel():'',translate}),gbg:()=>renderGBG(lang,gbgFilters),rent:rentPage,savings:savingsPage,budget:budgetPage,listings:housingPage,prices:pricesPage,catalog:housingPage,scenarios:scenariosPage};
+function accountLabel(){const el=$('#accountName');if(el)el.textContent=account.user?account.user.firstName||account.user.username:['Кіру','Войти','Sign in'][['kk','ru','en'].indexOf(lang)];}
 function render() {
+  accountLabel();if(activePage==='matcher')applyProfile(state.matcher);
   if(disposeAstanaMap){disposeAstanaMap();disposeAstanaMap=null;}
   document.documentElement.lang=lang;
   document.title=`БаспанаLab · ${t(activePage)}`;
   document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));
   document.querySelectorAll('[data-lang]').forEach(button=>{button.classList.toggle('active',button.dataset.lang===lang);button.setAttribute('aria-pressed',button.dataset.lang===lang?'true':'false');});
-  $('#navigation').innerHTML=navLink('dashboard')+[['navPlanning',['journey','budget','matcher','mortgage','savings','rent']],['navMarket',['astana','prices','listings','gbg']],['navPersonal',['scenarios']]].map(([label,pages])=>`<span class="nav-section">${t(label)}</span>${pages.map(navLink).join('')}`).join('');
+  $('#navigation').innerHTML=navLink('dashboard')+[['navPlanning',['matcher','budget','savings','rent']],['navMarket',['astana','prices','listings']],['navCompanies',['gbg']],['navPersonal',['account','scenarios']]].map(([label,pages])=>`<span class="nav-section">${t(label)}</span>${pages.map(navLink).join('')}`).join('');
   $('#pageCrumb').textContent=t(activePage);
   $('#menuLabel').textContent=t('menu');
   $('#megaPanel').innerHTML=megaMenu();
@@ -277,7 +312,6 @@ function render() {
   syncSidebar();
   update();
   if(activePage==='astana')disposeAstanaMap=mountAstanaMap($('#astanaExplorer'),lang);
-  if(activePage==='journey'&&!matcherRules&&!matcherLoadFailed)loadMatcherRules();
 }
 function output(key,value) { document.querySelectorAll(`[data-out="${key}"]`).forEach(el=>el.textContent=value); }
 function fillSchedule(rows,columns) {
@@ -289,7 +323,8 @@ function update() {
   if (activePage==='prices') { updatePrices(); return; }
   if (activePage==='listings'||activePage==='catalog') { housingKind==='new'?updateProjects():updateListings(); return; }
   if (!defaults[activePage]) return;
-  const valid=validInputs(activePage,state[activePage]) && (activePage!=='rent'||validInputs('mortgage',state.rentMortgage));
+  if (activePage==='budget') syncLoan();
+  const valid=validInputs(activePage,state[activePage]) && (activePage!=='rent'||validInputs('mortgage',state.rentMortgage)) && (activePage!=='budget'||validInputs('mortgage',state.mortgage));
   $('#formError').textContent=valid?'':t('invalidInputs');
   $('#content').classList.toggle('invalid',!valid);
   if (!valid) {
@@ -298,13 +333,14 @@ function update() {
     if ($('#annualTable')) $('#annualTable').replaceChildren();
     chartModel=null; scheduleDraw(); return;
   }
-  if (activePage==='mortgage') {
+  if (activePage==='budget') {
     updateBuildingYear();updateBankInfo();
     const result=mortgage(state.mortgage);
-    for (const [key,value] of Object.entries({payment:result.payment,interest:result.interest,total:result.total,principal:result.principal,deposit:result.deposit})) output(key,money(value));
+    for (const [key,value] of Object.entries({budgetPrice:state.mortgage.price,payment:result.payment,interest:result.interest,total:result.total,principal:result.principal,deposit:result.deposit})) output(key,money(value));
     const rows=result.schedule.map(row=>({...row,year:row.month/12}));
     chartModel={rows,series:[{key:'balance',color:'#087c64'},{key:'interestPaid',color:'#b8892d'}]};
     fillSchedule(rows,[['balance','balance'],['interestAccum','interestPaid']]);
+    const extras=$('#budgetExtras'),picking=document.activeElement?.id==='budgetMarket';if(extras){extras.innerHTML=budgetExtras();mountBudgetHome();if(picking)$('#budgetMarket')?.focus();}
   } else if (activePage==='rent') {
     updateBankInfo();updateBuildingYear();
     const loan=mortgage(state.rentMortgage),result=rentComparison(state.rentMortgage,state.rent);
@@ -315,17 +351,10 @@ function update() {
     chartModel={rows:result.rows,series:[{key:'rent',color:'#b8892d'},{key:'mortgage',color:'#087c64'}]};
     fillSchedule(result.rows,[['rentPaid','rent'],['mortgagePaid','mortgage']]);
   } else if (activePage==='savings') {
-    const result=savings(state.savings);
+    const result=savings(state.savings,depositById(state.savings.bankId)?.premium?STATE_PREMIUM:null);updateDepositInfo(result);
     output('balance',money(result.balance));output('contributed',money(result.contributed));output('earned',money(result.interest));
     chartModel={rows:result.rows,series:[{key:'balance',color:'#087c64'},{key:'contributed',color:'#b8892d'}]};
     fillSchedule(result.rows,[['finalSavings','balance'],['contributions','contributed']]);
-  } else if (activePage==='budget') {
-    const result=purchasingPower(state.budget);
-    output('budgetPrice',money(result.price));output('budgetPrincipal',money(result.principal));
-    const row=data?.prices.find(row=>row.city===budgetCity);
-    output('budgetArea',row?number(result.price/(budgetMarket==='new'?row.new_price:row.resale_price),1)+' m²':'—');
-    const extras=$('#budgetExtras');if(extras)extras.innerHTML=budgetExtras();
-    chartModel=null;
   }
   scheduleDraw();
 }
@@ -361,7 +390,7 @@ function updateProjects() {
   const projects=data.projects.filter(project=>!listingFilters.city||(projectCities[project.city]||project.city)===listingFilters.city);
   $('#projectGrid').innerHTML=projects.length?projects.map(p=>{
     const url=safeURL(p.source);
-    return `<article class="project-card"><div class="project-top"><b class="project-initial">${escapeHTML(p.name.slice(0,2))}</b><span>${escapeHTML(p.developer)}</span></div><div class="project-body"><h3>${escapeHTML(p.name)}</h3><p class="muted">${escapeHTML(p.developer)}</p><div class="project-fact">${icon('map')}<span>${escapeHTML(translate(p.address))}</span></div><div class="project-fact">${icon('calendar')}<span>${t('completion')} · ${escapeHTML(translate(p.completion))}</span></div><div class="project-price">${escapeHTML(translate(p.price))}</div><div class="project-fact">${icon('info-circle')}<span>${escapeHTML(translate(p.details))}</span></div>${url?`<a class="button" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">${t('projectSource')}</a>`:''}</div></article>`;
+    return `<article class="project-card"><div class="project-top">${/^(Компанияны|Altyn)/.test(p.developer)?`<b class="project-initial">${escapeHTML(p.name.slice(0,2))}</b>`:logo(p.developer)}<span>${escapeHTML(p.developer)}</span></div><div class="project-body"><h3>${escapeHTML(p.name)}</h3><p class="muted">${escapeHTML(p.developer)}</p><div class="project-fact">${icon('map')}<span>${escapeHTML(translate(p.address))}</span></div><div class="project-fact">${icon('calendar')}<span>${t('completion')} · ${escapeHTML(translate(p.completion))}</span></div><div class="project-price">${escapeHTML(translate(p.price))}</div><div class="project-fact">${icon('info-circle')}<span>${escapeHTML(translate(p.details))}</span></div>${url?`<a class="button" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">${t('projectSource')}</a>`:''}</div></article>`;
   }).join(''):`<div class="notice">${t('noResults')}</div>`;
 }
 function scheduleDraw() { cancelAnimationFrame(drawTimer);drawTimer=requestAnimationFrame(drawChart); }
@@ -411,7 +440,7 @@ async function loadContent() {
 function buildPlan(name) {
   return {id:crypto.randomUUID(),name,page:activePage,date:new Date().toISOString(),values:structuredClone(state[activePage]),...(activePage==='rent'?{mortgage:structuredClone(state.rentMortgage)}:{}),...(activePage==='matcher'?{rulesVersion:matcherRules.version}:{})};
 }
-function currentValid() { if(activePage==='matcher')return !!(matcherRules&&matcherEvaluated&&validInputs('matcher',state.matcher));return defaults[activePage]&&validInputs(activePage,state[activePage])&&(activePage!=='rent'||validInputs('mortgage',state.rentMortgage)); }
+function currentValid() { if(activePage==='matcher')return !!(matcherRules&&matcherEvaluated&&validInputs('matcher',state.matcher));return defaults[activePage]&&validInputs(activePage,state[activePage])&&(activePage!=='rent'||validInputs('mortgage',state.rentMortgage))&&(activePage!=='budget'||validInputs('mortgage',state.mortgage)); }
 async function sharePlan() {
   if(activePage==='matcher')return;
   if(!currentValid()){toast(t('invalidInputs'));return;}
@@ -426,10 +455,12 @@ function restoreSharedPlan() {
     const params=new URLSearchParams(location.hash.slice(1)),raw=params.get('plan');if(!raw)return;
     if(raw.length>4000)throw Error('size');const plan=JSON.parse(raw);
     if(plan.page==='matcher'||!Object.keys(defaults).includes(plan.page)||!validInputs(plan.page,plan.values)||(plan.page==='rent'&&!validInputs('mortgage',plan.mortgage)))throw Error('values');
-    for(const key of Object.keys(defaults[plan.page]))state[plan.page][key]=plan.values[key];
+    for(const key of Object.keys(defaults[plan.page]))state[plan.page][key]=plan.values[key]??defaults[plan.page][key];
     if(plan.page==='rent')state.rentMortgage={...plan.mortgage};
     if(['kk','ru','en'].includes(params.get('lang')))lang=params.get('lang');
-    activePage=plan.page;sharedStatus='sharedLoaded';
+    if(plan.page==='budget')adoptBudget(plan.values);
+    if(plan.page==='mortgage')adoptMortgage({...plan.values});
+    activePage=plan.page==='mortgage'?'budget':plan.page;sharedStatus='sharedLoaded';
   }catch{sharedStatus='sharedInvalid';}
 }
 function downloadPlans() {
@@ -449,25 +480,23 @@ async function importPlans(file) {
 
 $('#content').addEventListener('input',event=>{
   const el=event.target;
-  if(el.dataset.journeyField){setJourneyField(el);return;}
-  if(el.dataset.delta){const k=el.dataset.delta;deltaParams[k]=el.value===''?NaN:Number(el.value);const out=$('#deltaWResult');if(out)out.innerHTML=renderDeltaWResult({lang,params:deltaParams});return;}
-  if(el.dataset.matcherField){if(el.type==='number')setMatcherField(el);return;}
+  if(el.dataset.delta){const k=el.dataset.delta;deltaParams[k]=el.value===''?NaN:Number(raw(el));const out=$('#deltaWResult');if(out)out.innerHTML=renderDeltaWResult({lang,params:deltaParams});return;}
+  if(el.dataset.matcherField){if(el.type==='number'||el.dataset.money!==undefined)setMatcherField(el);return;}
   if(el.id==='dashArea'){dashArea=el.value===''?NaN:Number(el.value);const template=document.createElement('template');template.innerHTML=renderers.dashboard();$('.dash-market-prices').innerHTML=template.content.querySelector('.dash-market-prices').innerHTML;return;}
   if(el.id==='builtYear'){state[mortgageGroup()].builtYear=el.value===''?null:Number(el.value);updateBuildingYear();return;}
-  if(el.dataset.group){state[el.dataset.group][el.dataset.key]=el.value===''?NaN:Number(el.value);update();}
+  if(el.dataset.group){state[el.dataset.group][el.dataset.key]=el.value===''?NaN:Number(raw(el));update();}
   else if(el.id==='citySearch'){priceSearch=el.value;updatePrices();}
   else if(el.id==='priceArea'){priceArea=el.value===''?NaN:Number(el.value);updatePrices();}
-  else if(el.id==='listingMax'){listingFilters.maxPrice=el.value;updateListings();}
+  else if(el.id==='listingMax'){listingFilters.maxPrice=raw(el);updateListings();}
 });
 $('#content').addEventListener('change',event=>{
   const el=event.target;
-  if(el.dataset.journeyField){setJourneyField(el);return;}
-  if(el.dataset.matcherField){if(el.type!=='number')setMatcherField(el);return;}
+  if(el.dataset.matcherField){if(el.type!=='number'&&el.dataset.money===undefined)setMatcherField(el);return;}
   if(['gbgCity','gbgStatus','gbgProgram'].includes(el.id)){gbgFilters[({gbgCity:'city',gbgStatus:'status',gbgProgram:'program'})[el.id]]=el.value;render();return;}
   if(el.id==='dashCity'){dashCity=el.value;render();return;}
   if(el.id==='dashArea'){dashArea=el.value===''?NaN:Number(el.value);render();return;}
+  if(el.id==='depositBank'){const d=depositById(el.value);state.savings.bankId=d?d.id:'manual';if(d)state.savings.rate=d.rate;render();$('#depositBank').focus();return;}
   if(el.id==='mortgageBank'){state[mortgageGroup()]=bankPreset(el.value,state[mortgageGroup()]);render();return;}
-  if(el.id==='budgetCity'){budgetCity=el.value;update();}
   if(el.id==='budgetMarket'){budgetMarket=el.value;update();}
   if(el.id==='priceSort'){priceSort=el.value;updatePrices();}
   if(el.id==='housingCity'){listingFilters.city=el.value;render();return;}
@@ -479,6 +508,7 @@ $('#content').addEventListener('change',event=>{
 $('#content').addEventListener('submit',event=>{event.preventDefault();if(event.target.id==='matcherForm'){matcherEvaluated=true;updateMatcher();const first=$('#matcherForm [aria-invalid="true"]');if(first){const details=first.closest('details');if(details)details.open=true;first.focus();}else $('#matcherResults')?.scrollIntoView({behavior:'smooth',block:'start'});return;}update();});
 document.addEventListener('click',event=>{
   const target=event.target.closest('button,a');if(!target)return;
+  if(target.dataset.budgetCity){selectBudgetCity(target.dataset.budgetCity);return;}
   if(target.dataset.matcherJump){event.preventDefault();$('#matcher-'+target.dataset.matcherJump)?.scrollIntoView({behavior:'smooth',block:'start'});return;}
   if(target.dataset.gbgView){gbgFilters.view=target.dataset.gbgView;render();window.scrollTo({top:0});return;}
   if(target.dataset.gbgOpen){gbgFilters.view='programs';gbgFilters.open=target.dataset.gbgOpen;render();$('#gbg-program-'+gbgFilters.open)?.scrollIntoView({block:'center',behavior:'smooth'});return;}
@@ -486,24 +516,14 @@ document.addEventListener('click',event=>{
   if(target.dataset.lang){lang=target.dataset.lang;try{localStorage.setItem('baspanaLanguage',lang)}catch{}render();return;}
   if(target.dataset.market){priceMarket=target.dataset.market;render();return;}
 
-  if(target.dataset.applyCity){const row=data?.prices.find(row=>row.city===target.dataset.applyCity);if(row&&Number.isInteger(priceArea)&&priceArea>=1&&priceArea<=10000){state.mortgage.price=priceArea*(priceMarket==='new'?row.new_price:row.resale_price);go('mortgage');}return;}
-  if(target.dataset.applyListing){const row=data?.listings?.find(row=>String(row.id)===target.dataset.applyListing);if(row&&Number.isFinite(row.price)&&row.price>=1&&row.price<=1e11){state.mortgage.price=row.price;go('mortgage');}return;}
-  if(target.dataset.open){const plan=plans.find(p=>p.id===target.dataset.open);if(plan){state[plan.page]={...plan.values};if(plan.page==='matcher')matcherEvaluated=true;if(plan.page==='rent'&&plan.mortgage)state.rentMortgage={...plan.mortgage};go(plan.page);}return;}
+  if(target.dataset.applyCity){const row=data?.prices.find(row=>row.city===target.dataset.applyCity);if(row&&Number.isInteger(priceArea)&&priceArea>=1&&priceArea<=10000)usePrice(priceArea*(priceMarket==='new'?row.new_price:row.resale_price));return;}
+  if(target.dataset.applyListing){const row=data?.listings?.find(row=>String(row.id)===target.dataset.applyListing);if(row&&Number.isFinite(row.price)&&row.price>=1&&row.price<=1e11)usePrice(row.price);return;}
+  if(target.dataset.open){const plan=plans.find(p=>p.id===target.dataset.open);if(plan){if(plan.page==='mortgage')adoptMortgage(plan.values);else state[plan.page]={...plan.values};if(plan.page==='budget')adoptBudget(plan.values);if(plan.page==='matcher')matcherEvaluated=true;if(plan.page==='rent'&&plan.mortgage)state.rentMortgage={...plan.mortgage};go(plan.page);}return;}
   if(target.dataset.remove){if(storePlans(plans.filter(p=>p.id!==target.dataset.remove)))render();return;}
   const action=target.dataset.action;
   if(action==='matcherReset'){state.matcher=structuredClone(MATCHER_DEFAULTS);matcherEvaluated=false;render();return;}
   if(action==='matcherRetry'){loadMatcherRules();return;}
-  if(action==='journeyMatcher'||action==='journeyHomes'){
-    const r=computeJourney(journeyState,matcherRules);if(!r.best)return;
-    if(action==='journeyMatcher'){
-      state.matcher={...structuredClone(MATCHER_DEFAULTS),income:journeyState.income,age:journeyState.age,marital:journeyState.marital,downPayment:journeyState.savings,price:r.best.price,city:journeyState.city,years:r.best.years};
-      matcherEvaluated=true;go('matcher');return;
-    }
-    if(journeyState.city==='astana'){setAstanaBudget(r.best.price);go('astana');return;}
-    const label=MATCHER_CITIES.find(c=>c[0]===journeyState.city)?.[1];
-    housingKind='new';listingFilters={city:label||'',rooms:'',maxPrice:String(r.best.price),sort:'priceAsc'};go('listings');return;
-  }
-  if(action==='reset'){state[activePage]=structuredClone(defaults[activePage]);if(activePage==='rent')state.rentMortgage=structuredClone(defaults.mortgage);render();}
+  if(action==='reset'){state[activePage]=structuredClone(defaults[activePage]);if(activePage==='rent')state.rentMortgage=rentMortgageDefault();if(activePage==='budget')state.mortgage=structuredClone(defaults.mortgage);render();}
   if(action==='share')sharePlan();
   if(action==='print'){if(currentValid())window.print();else toast(t('invalidInputs'));}
   if(action==='save'){
@@ -515,13 +535,6 @@ document.addEventListener('click',event=>{
   if(action==='import')$('#importFile').click();
   if(action==='retry')loadContent();
   if(action==='resetListings'){listingFilters={city:'',rooms:'',maxPrice:'',sort:'priceAsc'};render();}
-  if(action==='useBudget'){
-    if(!validInputs('budget',state.budget)){toast(t('invalidInputs'));return;}
-    const result=purchasingPower(state.budget);
-    const price=Math.round(result.price);
-    state.mortgage={price,down:Number((state.budget.deposit/price*100).toFixed(2)),rate:state.budget.rate,years:state.budget.years};
-    if(!validInputs('mortgage',state.mortgage)){toast(t('invalidInputs'));return;}go('mortgage');
-  }
 });
 $('#saveForm').addEventListener('submit',event=>{
   event.preventDefault();const name=$('#scenarioName').value.trim();if(!name||!currentValid())return;
@@ -544,5 +557,6 @@ document.addEventListener('click',event=>{
 });
 window.addEventListener('beforeprint',drawChart);
 window.addEventListener('afterprint',scheduleDraw);
-restoreSharedPlan();render();enterPage();loadContent();loadMatcherRules();
+initAccount($('#content'),render);loadAccount().then(()=>{accountLabel();if(activePage==='account'||activePage==='matcher')render();});
+initMoney();restoreSharedPlan();render();enterPage();loadContent();loadMatcherRules();
 if(sharedStatus)toast(t(sharedStatus));

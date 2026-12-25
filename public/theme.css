@@ -235,3 +235,155 @@ footer{flex-wrap:wrap;gap:12px 24px;color:#5d6762;border-top:1px solid #dedbd3}
 .dw-note{font-size:12.5px;color:#6b8579;line-height:1.65;margin:16px 0 0}
 .dw-warn{margin:0 0 14px;padding:12px 16px;border-radius:12px;background:#fff0f0;color:#9a2d2d;font-size:14px}
 @media(max-width:1100px){.dw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dw-out{grid-template-columns:1fr}}
+/* ===== Accounts ===== */
+.acc{max-width:460px}.acc.acc-wide{max-width:860px}
+.acc form{display:flex;flex-direction:column;gap:16px}
+.acc .field{display:flex;flex-direction:column;gap:8px}
+.acc input:not([type=checkbox]),.acc select{height:48px;padding:0 14px;border:1px solid #cddfd1;border-radius:13px;background:#fbfdfb;font:inherit;font-size:16px;color:#123e33;width:100%}
+.acc input:focus,.acc select:focus{outline:0;border-color:#0f3731;box-shadow:0 0 0 4px #0f373120}
+.acc-tabs{display:flex;gap:4px;background:#eef4f0;padding:4px;border-radius:12px;margin-bottom:20px}
+.acc-tabs button{flex:1;padding:10px;border:0;border-radius:9px;background:transparent;font:inherit;font-weight:700;color:#5b796c;cursor:pointer}
+.acc-tabs button.on{background:#fff;color:#0f3731;box-shadow:0 2px 8px #0f373118}
+.acc-check{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.6;color:#33564a}
+.acc-check a{text-decoration:underline}
+.acc-hint{margin:0;font-size:12.5px;line-height:1.65;color:#6b8579}
+.acc-msg{margin:0;padding:11px 14px;border-radius:11px;background:#fff0f0;color:#9a2d2d;font-size:14px}
+.acc-msg.ok{background:#e2f4ea;color:#0a6b4f}
+.acc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.acc-actions{display:flex;flex-wrap:wrap;gap:10px}
+.acc-danger{margin-top:28px;padding-top:18px;border-top:1px solid #e4efe8;font-size:14px;color:#9a2d2d}
+.acc-danger summary{cursor:pointer;font-weight:600}
+.acc-danger form{margin-top:14px;max-width:380px;color:#123e33}
+.account-link{display:flex;align-items:center;gap:7px;font-size:.8125rem;font-weight:700;color:#0f3731;max-width:170px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.account-link i{font-size:22px;flex-shrink:0}
+@media(max-width:700px){.acc-grid{grid-template-columns:1fr}.account-link span{display:none}}
+.acc-cabinet{display:grid;grid-template-columns:minmax(260px,320px) minmax(0,1fr);gap:20px;align-items:start}
+.acc-cabinet .acc.acc-wide{max-width:none}
+.acc-cabinet h2{margin:0 0 16px;font-size:20px;overflow-wrap:anywhere}
+.acc-card{display:flex;flex-direction:column;align-items:stretch;gap:10px;text-align:center}
+.acc-card h2{margin:0}
+.acc-avatar{width:88px;height:88px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#17806a,#0f3731);color:#fff;font-size:30px;font-weight:700}
+.acc-nick{margin:0;color:#5b796c}
+.acc-facts{margin:10px 0;text-align:left}
+.acc-facts div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #e4efe8;font-size:14px}
+.acc-facts dt{color:#6b8579}.acc-facts dd{margin:0;font-weight:700;text-align:right}
+@media(max-width:900px){.acc-cabinet{grid-template-columns:1fr}}
+/* ===== Polish: readable text, touch targets, focus, browser surfaces ===== */
+:root{--muted:#4c665e;--faint:#56706a}
+.page-heading p,.field label,.form-note,.muted,.unit,.input-wrap .unit,.stat-foot,.stat-card:not(.featured) .stat-label,.stat-card:not(.featured) .stat-foot,.mini-label,.acc-hint,.acc-facts dt,.acc-nick{color:var(--faint)}
+.topbar [data-lang][aria-pressed="false"]{color:var(--faint)}
+.button.ghost{color:var(--faint)}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+.stat-value,.detail-row strong,.acc-facts dd,input[data-money],input[type=number],td{font-variant-numeric:tabular-nums}
+::selection{background:#cfe8a0;color:#0f3731}
+input,textarea{caret-color:#087c64}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #087c64;outline-offset:2px}
+.dash-hero :focus-visible{outline-color:#d8f27e}
+.button,.topbar [data-lang],.menu-pill,.acc-tabs button{min-height:44px}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.button.small{min-height:40px}
+.account-link,.dash-secondary,.legal-links a,footer a{min-height:44px;display:inline-flex;align-items:center}
+.account-link{justify-content:center;min-width:44px}
+.dash-hero h2{margin-top:0}
+/* Secondary text: one readable tone everywhere (4.5:1 or better on light surfaces) */
+#content .details summary,#content .details p,#content .year-bank span,#content .year-bank p,#content .detail-row>span,#content .chart-legend .legend-key,#content .chart-footer span,#content th,#content td,#content .data-meta span,#content .area-value span,#content .bu-stat small,#content .project-fact span,#content .project-price,#content .notice,#content .prices-source p,#content .matcher-disclaimer span,#content .dw-note,#content .dw-card small,#content .outlay-result>span,#content .shortcuts p,#content .acc-tabs button{color:var(--faint)}
+#content .year-bank a{color:#06614d;text-decoration:underline}
+#content .shortcuts h3{color:#153d35}
+#content .market-tabs button{color:var(--faint)}
+#content .market-tabs button.active{color:#0f3731}
+#content .acc-tabs button.on{color:#0f3731}
+#content .dw-card.delta.neg>span{color:#8f2d2d}
+#content .shortcut h3{color:#153d35}
+#content .shortcut p{color:var(--faint)}
+#content .data-table td strong{color:#06614d}
+#content tr.is-base td.is-now{color:#fff}
+/* ===== Home: one headline, one main path, compact tool list ===== */
+.dash-hero h1{margin:0 0 18px;color:#f5ffe9;font-size:clamp(36px,3.8vw,55px);line-height:1.12;letter-spacing:-.03em!important}
+.hf{margin-top:48px}
+.hf h2{margin:0 0 18px;font-size:clamp(26px,3vw,34px);color:#123e33}
+.hf h3{margin:0 0 6px;font-size:17px;color:#123e33}
+.hf-main,.hf-row{display:flex;align-items:center;gap:16px;color:#123e33;text-decoration:none}
+.hf-main{padding:24px 26px;border-radius:20px;background:#e6f4c4;border:1px solid #cfe39b;margin-bottom:32px}
+.hf-main:hover{background:#ddeeb2}
+.hf-main>i{font-size:30px;margin-left:auto}
+.hf-icon{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:#edf5dc;color:#185e46;font-size:23px}
+.hf-main .hf-icon{width:56px;height:56px;background:#0f3731;color:#e6f4c4;font-size:28px}
+.hf-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hf-text strong{font-size:16px;line-height:1.35}
+.hf-main strong{font-size:23px}
+.hf-text span{font-size:14px;line-height:1.5;color:var(--faint)}
+.hf-main .hf-text span{font-size:16px;color:#274f41}
+.hf-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:start}
+.hf-list{list-style:none;margin:0;padding:0}
+.hf-list li+li{border-top:1px solid #d7e7df}
+.hf-row{padding:14px 8px;border-radius:12px;min-height:72px}
+.hf-row>i{margin-left:auto;flex:none;font-size:22px;color:var(--faint)}
+.hf-row:hover{background:#fff}
+@media(max-width:900px){.hf-cols{grid-template-columns:1fr;gap:24px}}
+@media(max-width:600px){.hf{margin-top:32px}.hf-main{padding:18px;gap:12px}.hf-main .hf-icon,.hf-main>i{display:none}.hf-main strong{font-size:20px}}
+@media(min-width:901px){.hf-cols>div:nth-child(2){grid-row:span 2}}
+/* ===== Budget: city list drives a 3D flat drawn to scale ===== */
+.bu-home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+.home3d{order:2;margin:0;position:sticky;top:96px;border-radius:18px;background:linear-gradient(#eef5f0,#dcebe2);overflow:hidden}
+.home3d canvas{display:block;width:100%;height:clamp(300px,36vw,480px);cursor:grab;touch-action:pan-y}
+.home3d.is-drag canvas{cursor:grabbing}
+.home3d figcaption{position:absolute;left:20px;top:16px;display:grid;line-height:1.2;pointer-events:none;color:#0f3731}
+.home3d figcaption span{font-size:15px;font-weight:600}
+.home3d figcaption strong{font-size:clamp(28px,3vw,40px);font-variant-numeric:tabular-nums}
+.home3d figcaption small{font-size:13px;color:#3d5b50}
+.home3d-turn{position:absolute;right:12px;top:12px;display:flex;gap:6px}
+.home3d-turn button{width:44px;height:44px;border:0;border-radius:12px;background:#fff;color:#0f3731;font-size:21px;cursor:pointer;display:grid;place-items:center}
+.home3d-turn button:hover{background:#e6f4c4}
+#content .home3d p{margin:0;padding:12px 20px 16px;font-size:13px;line-height:1.5;color:#3d5b50}
+.bu-pick{margin:0 0 8px;font-weight:700;color:#123e33}
+.bu-cities{gap:2px}
+.bu-cities li{display:block}
+.bu-cities button{display:grid;grid-template-columns:110px minmax(0,1fr) 76px;gap:14px;align-items:center;width:100%;min-height:40px;padding:0 10px;border:0;border-radius:10px;background:none;font:inherit;font-size:14px;color:#33564a;text-align:left;cursor:pointer}
+.bu-cities button:hover{background:#f0f7f2}
+.bu-cities li.is-city button{background:#e6f4c4}
+@media(max-width:900px){
+ .bu-home{grid-template-columns:minmax(0,1fr);gap:18px}
+ .home3d{order:0;top:72px;z-index:2;box-shadow:0 10px 24px #0f373120}
+ .home3d canvas{height:min(300px,38vh)}
+ .home3d figcaption{left:14px;top:10px}
+ #content .home3d p{padding:8px 14px 10px;font-size:12px}
+ .bu-cities button{grid-template-columns:92px minmax(0,1fr) 70px;gap:8px;min-height:44px;font-size:13px}
+}
+/* ===== Bank and company marks ===== */
+.co{display:inline-flex;align-items:center;gap:10px;min-width:0}
+.co-logo{display:inline-grid;place-items:center;flex:none;width:40px;height:40px;padding:4px;border:1px solid #dce7df;border-radius:10px;background:#fff;overflow:hidden}
+.co-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.co-logo.is-wide{width:104px;padding:6px 10px}
+.co-logo.is-dark{background:#0a5c3a;border-color:#0a5c3a}
+.co-logo.is-text{background:#eef4f0;color:#0f3731;font-size:14px;font-weight:800;letter-spacing:0}
+.bank-info>.co-logo{display:grid;margin-bottom:10px}
+#content .project-top .co-logo{width:56px;height:56px;padding:6px;border-radius:12px;background:#fff;font-size:18px;color:#0f3731}
+#content .project-top .co-logo.is-wide{width:132px}
+.astana-popup .co-logo{width:32px;height:32px}.astana-popup .co-logo.is-wide{width:84px}
+.hf-row>.co-logo.is-wide{width:64px;padding:4px}
+/* ===== Budget and mortgage on one page ===== */
+@media(min-width:1100px){.summary-grid.summary-four{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:601px) and (max-width:1099px){.summary-grid.summary-four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bu-market{max-width:280px;margin-bottom:18px}
+#budgetExtras{margin-top:22px}
+/* The payment table must scroll inside its card instead of widening the page on phones */
+.bu{grid-template-columns:minmax(0,1fr)}
+.bu>*,.bu-grid>*{min-width:0}
+.bu .table-wrap{overflow-x:auto;max-width:100%}
+/* ===== Loan result: the two numbers people came for ===== */
+.loan-result{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.loan-result>div{display:flex;flex-direction:column;gap:6px;padding:22px 24px;border:1px solid #d7e7df;border-radius:20px;background:#fff}
+.loan-result>.is-main{background:#0f3731;border-color:#0f3731;color:#fff}
+.loan-result span{font-size:15px;font-weight:600}
+.loan-result strong{font-size:clamp(24px,2.6vw,36px);line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.loan-result small{font-size:13px;color:var(--faint)}
+.loan-result dl{grid-column:1/-1;margin:0;padding:6px 24px;border:1px solid #d7e7df;border-radius:20px;background:#fff}
+.loan-result dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;font-size:15px}
+.loan-result dl div+div{border-top:1px solid #e4efe8}
+.loan-result dt{color:var(--faint)}.loan-result dd{margin:0;font-weight:700;color:#123e33;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.loan-result{grid-template-columns:minmax(0,1fr)}}
+.loan-result dd{white-space:nowrap}
+.down-sum{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:-6px 0 0;padding:12px 16px;border-radius:12px;background:#f0f7dc;color:#274f41;font-size:15px}
+.down-sum strong{font-size:20px;color:#0f3731;font-variant-numeric:tabular-nums;white-space:nowrap}
+.down-sum{flex-wrap:wrap;gap:4px 12px}

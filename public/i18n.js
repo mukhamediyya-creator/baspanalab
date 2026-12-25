@@ -15,14 +15,15 @@ export const messages = {
   "dashboard":["Басты бет","Главная","Dashboard"],
   "navPlanning":["ЖОСПАРЛАУ","ПЛАНИРОВАНИЕ","PLAN"],
   "navMarket":["БАСПАНА НАРЫҒЫ","РЫНОК ЖИЛЬЯ","EXPLORE HOMES"],
+  "navCompanies":["КОМПАНИЯЛАР","КОМПАНИИ","COMPANIES"],
   "navPersonal":["ЖЕКЕ ЖОСПАРЛАР","ЛИЧНЫЕ ПЛАНЫ","YOUR PLANS"],
   "menu":["Menu","Меню","Menu"],
-  "journey":["Үй алу жолы","Путь к дому","Path to a home"],
-  "menuDesc_journey":["5 сұрақ: шамаңыз, ипотека және қадамдар","5 вопросов: возможности, ипотека и шаги","5 questions: budget, mortgage and steps"],
+  "account":["Жеке кабинет","Личный кабинет","My account"],
+  "menuDesc_account":["Тіркелу, кіру және деректеріңіз","Регистрация, вход и ваши данные","Sign up, sign in and your data"],
   "privacyPolicy":["Құпиялылық саясаты","Политика конфиденциальности","Privacy policy"],
   "terms":["Пайдалану шарттары","Условия использования","Terms of use"],
   "menuDesc_dashboard":["Басты бет және жалпы шолу", "Главная и общий обзор", "Home and overview"],
-  "menuDesc_budget":["Табысыңызға сай үй бюджеті", "Бюджет жилья по вашему доходу", "Home budget for your income"],
+  "menuDesc_budget":["Айлық төлем мен жалпы сома","Платёж в месяц и общая сумма","Monthly payment and total"],
   "menuDesc_matcher":["Өзіңізге лайық ипотека бағдарламасы", "Подходящая ипотечная программа", "A mortgage that fits you"],
   "menuDesc_mortgage":["Төлем мен өтеу кестесін есептеу", "Платёж и график погашения", "Payment and repayment schedule"],
   "menuDesc_savings":["Бастапқы жарнаға жинау жоспары", "План накопления на взнос", "Plan to save for a down payment"],
@@ -94,11 +95,7 @@ export const messages = {
     "Накопления",
     "Savings"
   ],
-  "budget": [
-    "Менің бюджетім",
-    "Мой бюджет",
-    "My budget"
-  ],
+  "budget": ["Бюджет және ипотека","Бюджет и ипотека","Budget and mortgage"],
   "prices": [
     "Қалалардағы бағалар",
     "Цены по городам",
@@ -115,9 +112,9 @@ export const messages = {
     "My scenarios"
   ],
   "privacy": [
-    "Есептеріңіз өз браузеріңізде сақталады",
-    "Ваши расчёты хранятся в браузере",
-    "Your plans stay in your browser"
+    "Тіркелмесеңіз, есептеріңіз тек браузеріңізде қалады",
+    "Без регистрации расчёты остаются в браузере",
+    "Without an account, your plans stay in your browser"
   ],
   "admin": [
     "Сайтты басқару",
@@ -439,21 +436,9 @@ export const messages = {
     "Ежемесячная капитализация: номинальная годовая ставка делится на 12. Взносы в конце месяца. Налоги и комиссии не учтены. Реальная доходность может измениться.",
     "Interest compounds monthly using the nominal annual rate divided by 12. Contributions arrive at month-end. Taxes and fees are excluded. Actual returns may change."
   ],
-  "budgetTitle": [
-    "Сіздің бюджетіңіз. Сіздің үйіңіз.",
-    "Ваш бюджет. Ваш дом.",
-    "Your budget. Your home."
-  ],
-  "budgetIntro": [
-    "Қолдағы жарна мен айлық төлемге сүйеніп, үйдің болжамды бағасын есептеңіз.",
-    "Оцените стоимость жилья по вашему взносу и удобному месячному платежу.",
-    "Estimate a property budget from your deposit and preferred monthly payment."
-  ],
-  "budgetInputs": [
-    "Бюджет жоспары",
-    "План бюджета",
-    "Budget inputs"
-  ],
+  "budgetTitle": ["Ай сайын қанша төлейсіз?","Сколько платить в месяц?","What would you pay each month?"],
+  "budgetIntro": ["Алғыңыз келетін пәтердің бағасын жазып, бағдарлама мен мерзімді таңдаңыз. Айлық төлем мен жалпы соманы бірден көресіз.","Укажите цену квартиры, выберите программу и срок. Ежемесячный платёж и общая сумма появятся сразу.","Enter the home price, pick a programme and a term. The monthly payment and the total appear at once."],
+  "budgetInputs": ["Қандай пәтер алғыңыз келеді?","Какую квартиру хотите купить?","Which home do you want to buy?"],
   "deposit": [
     "Қолдағы алғашқы жарна",
     "Накопленный первый взнос",

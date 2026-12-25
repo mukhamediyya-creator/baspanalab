@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {existsSync,readFileSync} from 'node:fs';
+import {logoFiles,logo,initials,bankLogo} from '../public/logos.js';
+import {banks} from '../public/banks.js';
+
+test('every listed logo exists and carries no script',()=>{
+  for(const f of logoFiles()){const u=new URL('../public/logos/'+f,import.meta.url);assert.ok(existsSync(u),f);if(f.endsWith('.svg'))assert.ok(!/<script|\son\w+=|javascript:|<foreignObject/i.test(readFileSync(u,'utf8')),f)}
+});
+test('every bank in the rules and in the calculator has its logo',()=>{
+  const rules=JSON.parse(readFileSync(new URL('../public/mortgage-rules.json',import.meta.url),'utf8'));
+  for(const p of rules.programs)assert.ok(logo(p.bank).includes('<img'),p.bank);
+  for(const b of banks)assert.ok(bankLogo(b.id).includes('<img'),b.id);
+});
+test('companies without a file get safe initials',()=>{
+  assert.equal(initials('BI Group'),'BI');assert.equal(initials('ТОО Дилан-Куш'),'ДК');
+  assert.ok(!logo('<b>x').includes('<b>'));
+});

@@ -165,3 +165,5 @@
 .gis .astana-selection h2{font-size:22px}
 .gis-budget{display:inline-flex;margin:0 0 10px;padding:7px 14px;border:0;border-radius:999px;background:#0f3731;color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .gis-budget:hover{background:#17503f}
+/* Cluster counts were white on a pale disc and left tilted by the pin animation */
+#content .astana-cluster span{color:#0f3731;font-weight:800;animation:none}

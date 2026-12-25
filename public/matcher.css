@@ -4,3 +4,20 @@
 @media print{.matcher-form,.matcher-intro,.matcher-bottom-actions,.matcher-group-counts,.matcher-results-head .button{display:none!important}.matcher-card-grid{display:block}.matcher-card{break-inside:avoid;margin-bottom:18px}.matcher-results-head{background:white;color:#153f35;border:1px solid #ddd}.matcher-disclaimer{break-inside:avoid}}
 
 .matcher-home-link{display:flex;align-items:center;gap:18px;padding:24px;margin:24px 0 32px;border:1px solid #d8e6cb;border-radius:18px;background:#edf5df}.matcher-home-link h3{font-size:21px;line-height:1.45;margin:0 0 6px}.matcher-home-link p{font-size:15px;line-height:1.6;color:#4b6b54}.matcher-home-link:hover{background:#e3efcc}
+/* ===== Compact programme cards ===== */
+.matcher-card-grid{gap:12px}
+@media(min-width:1200px){.matcher-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.matcher-card{padding:16px;border-radius:14px}
+.matcher-card>header>span:first-child{font-size:12px}
+.matcher-card h3{font-size:16px;margin:4px 0 8px;line-height:1.35}
+.matcher-status{font-size:12px;padding:3px 8px}
+.matcher-metrics{gap:10px 10px;margin:12px 0}
+.matcher-metrics dt{font-size:12px;line-height:1.4}
+.matcher-metrics dd{font-size:14px;line-height:1.35;margin-top:2px}
+.matcher-rate{font-size:12px;line-height:1.5;margin:0 0 8px}
+.matcher-card .form-note{font-size:12px;line-height:1.5;margin-top:8px}
+.matcher-reasons{margin-top:10px;gap:6px}
+.matcher-reasons li{font-size:13px;line-height:1.5;padding-left:10px;border-left-width:2px}
+.matcher-card summary,.matcher-card .matcher-sources{font-size:12px}
+@media(max-width:600px){.matcher-card{padding:14px}.matcher-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.matcher-card h3{font-size:16px}}
+@media print{.matcher-card-grid{display:block}}
