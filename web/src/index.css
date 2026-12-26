@@ -194,6 +194,14 @@
     transform: translate(var(--drift), 44rem);
   }
 }
+@keyframes float {
+  50% {
+    transform: translateY(-0.6rem);
+  }
+}
+.house {
+  animation: float 6s ease-in-out infinite;
+}
 .winter-light {
   animation: winter-light 1.8s ease-in-out infinite;
   animation-delay: calc(var(--k) * -0.23s);

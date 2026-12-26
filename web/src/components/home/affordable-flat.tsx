@@ -41,14 +41,14 @@ export function AffordableFlat() {
   return (
     <div className="grid gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:grid-rows-[1fr_auto] lg:gap-y-8">
       <div className="flex flex-col gap-4 lg:self-end">
-        <h1 className="text-4xl leading-[1.05] font-semibold tracking-tight sm:text-5xl xl:text-6xl">
-          {tr("Әрбір қазақ үй алуға лайықты", "Каждый казах достоин своего дома", "Every Kazakh deserves a home")}
-        </h1>
+        <h2 className="text-3xl leading-[1.1] font-semibold tracking-tight sm:text-4xl">
+          {tr("Айлық төлеміңізге қандай пәтер келеді?", "Какую квартиру даёт ваш платёж?", "What flat does your monthly payment buy?")}
+        </h2>
         <p className="max-w-lg text-lg text-muted-foreground">
           {tr(
-            "Айына қанша төлей алатыныңызды көрсетіңіз. Сол ақшаға қандай пәтер келетінін бірден көресіз.",
-            "Покажите, сколько можете платить в месяц, и сразу увидите, какая квартира за эти деньги получится.",
-            "Set what you can pay each month and see at once what flat that money buys."
+            "Айына қанша төлей алатыныңызды көрсетіңіз. Пәтердің ауданы мен бағасы бірден шығады.",
+            "Покажите, сколько можете платить в месяц, и сразу увидите площадь и цену квартиры.",
+            "Set what you can pay each month and see the size and price of the flat at once."
           )}
         </p>
       </div>

@@ -8,7 +8,7 @@ People in Kazakhstan come here with one worry: can I afford a home, and what wil
 
 ## Idea
 
-The site's own object is the open flat drawn to scale (`Flat3D`): money turned into square metres. It is the memorable element. Everything around it stays quiet.
+The home page opens with the house (`Hero`, `House`), dressed with snow and lights in December and January. Right below is the site's own object, the open flat drawn to scale (`Flat3D`): money turned into square metres. Everything around them stays quiet.
 
 ## Colour
 
@@ -44,7 +44,7 @@ shadcn rules that matter here: `FieldGroup` and `Field` for forms, `ToggleGroup`
 
 ## Motion
 
-Numbers count to their new value and the flat glides to its new size, because those show what an edit changed. No entrance animations, no hover lifts. Reduced motion is respected globally.
+Numbers count to their new value and the flat glides to its new size, because those show what an edit changed. The house on the home page floats slowly. No entrance animations, no hover lifts. Reduced motion is respected globally.
 
 ## Words
 

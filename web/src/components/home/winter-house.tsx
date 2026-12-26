@@ -7,13 +7,12 @@ const decor = winter ? houseDecor() : ""
 export function House() {
   const { tr } = useI18n()
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-md">
+    <div className="house relative mx-auto aspect-square w-full max-w-md lg:max-w-lg">
       <img
         src="/dashboard-home.webp"
         width="1050"
         height="1050"
-        loading="lazy"
-        decoding="async"
+        fetchPriority="high"
         className="size-full"
         alt={tr(
           "Жасыл шатырлы заманауи үйдің 3D суреті",

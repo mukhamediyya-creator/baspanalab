@@ -3,8 +3,7 @@ import { useEffect } from "react"
 import { Link } from "react-router"
 import { AffordableFlat } from "@/components/home/affordable-flat"
 import { astanaCatalogue, CityDots } from "@/components/home/city-map"
-import { House, Snow } from "@/components/home/winter-house"
-import { BrandCard } from "@/components/shared/brand-card"
+import { Hero } from "@/components/home/hero"
 import { CompanyLogo } from "@/components/shared/company"
 import { Page } from "@/components/shared/page"
 import { MARKET, TOOLS } from "@/components/shell/nav"
@@ -15,48 +14,58 @@ import { deposits, DEPOSITS_CHECKED } from "@/core/deposits.js"
 import { useContent, useRules } from "@/lib/content"
 import { useI18n } from "@/lib/i18n"
 
+/** Russian needs three forms: 1 программа, 2 программы, 6 программ. */
+const programmes = (count: number) =>
+  count % 10 === 1 && count % 100 !== 11
+    ? "программа"
+    : count % 10 > 1 && count % 10 < 5 && (count % 100 < 10 || count % 100 > 20)
+      ? "программы"
+      : "программ"
+
 function MatcherCard() {
-  const { tr, number } = useI18n()
+  const { tr, translate } = useI18n()
   const { data } = useRules()
-  const banks = [...new Set(data?.programs.map((program) => program.bank) ?? [])]
+  const banks = new Map<string, number>()
+  for (const program of data?.programs ?? []) banks.set(program.bank, (banks.get(program.bank) ?? 0) + 1)
   return (
-    <BrandCard className="lg:col-span-7">
-      <Snow />
-      <div className="relative grid flex-1 items-center gap-6 sm:grid-cols-2">
-        <div className="flex flex-col items-start gap-5">
-          <h2 className="text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">
-            {tr("Қай ипотека сізге сәйкес келеді?", "Какая ипотека подходит вам?", "Which mortgage fits you?")}
-          </h2>
-          <p className="text-brand-muted">
-            {data
-              ? tr(
-                  `${number(data.programs.length)} бағдарламаны табысыңыз бен отбасы жағдайыңызға тексеріп, әрқайсысының себебін көрсетеміз.`,
-                  `Проверим ${number(data.programs.length)} программ на ваш доход и семью и объясним каждый ответ.`,
-                  `We check ${number(data.programs.length)} programmes against your income and family and explain every answer.`
-                )
-              : tr(
-                  "Табысыңыз бен отбасы жағдайыңызды жазыңыз.",
-                  "Укажите доход и семейное положение.",
-                  "Enter your income and family status."
-                )}
-          </p>
-          <Button asChild size="lg" className="h-12 bg-lime px-6 text-base text-lime-foreground hover:bg-lime/85">
-            <Link to="/matcher">{tr("Ипотеканы іріктеу", "Подобрать ипотеку", "Match a mortgage")}</Link>
-          </Button>
-        </div>
-        <House />
-      </div>
-      {banks.length ? (
-        <ul className="relative flex flex-wrap gap-2" aria-label={tr("Тексерілетін банктер", "Банки в проверке", "Banks we check")}>
-          {banks.map((bank) => (
-            <li key={bank}>
-              <CompanyLogo name={bank} />
-              <span className="sr-only">{bank}</span>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-    </BrandCard>
+    <Card className="lg:col-span-7">
+      <CardHeader>
+        <CardTitle className="text-xl">
+          {tr("Қай ипотека сізге сәйкес келеді?", "Какая ипотека подходит вам?", "Which mortgage fits you?")}
+        </CardTitle>
+        <CardDescription>
+          {tr(
+            "Мына бағдарламаларды табысыңыз бен отбасы жағдайыңызға тексеріп, әрқайсысының себебін көрсетеміз.",
+            "Проверим эти программы на ваш доход и семью и объясним каждый ответ.",
+            "We check these programmes against your income and family and explain every answer."
+          )}
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="flex-1">
+        {banks.size ? (
+          <ul className="grid gap-x-8 sm:grid-cols-2">
+            {[...banks].map(([bank, count]) => (
+              <li key={bank} className="flex items-center gap-3 border-b py-3.5">
+                <CompanyLogo name={bank} />
+                <span className="flex min-w-0 flex-col">
+                  <span className="font-medium">{translate(bank)}</span>
+                  <span className="text-sm text-muted-foreground">
+                    {tr(`${count} бағдарлама`, `${count} ${programmes(count)}`, `${count} ${count === 1 ? "programme" : "programmes"}`)}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <Skeleton className="h-56" />
+        )}
+      </CardContent>
+      <CardFooter>
+        <Button asChild className="w-full">
+          <Link to="/matcher">{tr("Ипотеканы іріктеу", "Подобрать ипотеку", "Match a mortgage")}</Link>
+        </Button>
+      </CardFooter>
+    </Card>
   )
 }
 
@@ -191,6 +200,7 @@ export default function Home() {
   const rest = [TOOLS[3], MARKET[1], MARKET[3]]
   return (
     <Page className="flex flex-col gap-16 lg:gap-24">
+      <Hero />
       <AffordableFlat />
       <section
         className="grid gap-6 lg:grid-cols-12"
