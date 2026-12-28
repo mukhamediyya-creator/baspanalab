@@ -1,4 +1,5 @@
 import { CompanyPage, ContactLink, type Company } from "@/components/company/company-page"
+import { CONTACTS } from "@/components/company/contacts"
 import { nakPrograms, nakProjects, nakStore } from "@/components/nak/data"
 import { useI18n } from "@/lib/i18n"
 
@@ -17,8 +18,7 @@ export default function Nak() {
     logoAlt: "NAK",
     site: "https://nak.kz/projects",
     siteLabel: "NAK.kz",
-    whatsapp: "77066999500",
-    phone: "tel:+77066999500",
+    ...CONTACTS.NAK,
     contacts: [
       [
         tr("Телефон", "Телефон", "Phone"),

@@ -21,12 +21,12 @@ export function nakProjects({ tr, lang, money }: Pick<I18n, "tr" | "lang" | "mon
     const { quarter, year } = project.completion
     const date = tr(`${year} ж. ${quarter} тоқсан`, `${quarter} квартал ${year}`, `Q${quarter} ${year}`)
     const price = money(project.price)
-    const rows: [string, string][] = [
-      [tr("Бағасы, 1 m²", "Цена за 1 m²", "Price per m²"), tr(`${price}-ден`, `от ${price}`, `from ${price}`)],
-      [tr("Бөлме саны", "Комнат", "Rooms"), project.rooms.join(", ")],
+    const rows: CompanyProject["rows"] = [
+      { id: "price", label: tr("Бағасы, 1 m²", "Цена за 1 m²", "Price per m²"), value: tr(`${price}-ден`, `от ${price}`, `from ${price}`) },
+      { id: "rooms", label: tr("Бөлме саны", "Комнат", "Rooms"), value: project.rooms.join(", ") },
     ]
-    if (project.floors) rows.push([tr("Қабат саны", "Этажность", "Floors"), String(project.floors)])
-    rows.push([tr("Тапсыру мерзімі", "Срок сдачи", "Completion"), date])
+    if (project.floors) rows.push({ id: "floors", label: tr("Қабат саны", "Этажность", "Floors"), value: String(project.floors) })
+    rows.push({ id: "completion", label: tr("Тапсыру мерзімі", "Срок сдачи", "Completion"), value: date })
     // The quarter is over but NAK still lists the building as under construction.
     const late = !project.built && new Date(year, quarter * 3, 1) <= new Date(nakData.checkedAt)
     return {

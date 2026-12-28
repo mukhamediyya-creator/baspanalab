@@ -106,9 +106,9 @@ export function gbgProjects(tr: Tr): CompanyProject[] {
       status: facts.status,
       kind: facts.kind,
       rows: [
-        [tr("Пәтер ауданы", "Площадь квартир", "Flat area"), facts.area],
-        [tr("Қабат саны", "Этажность", "Floors"), facts.floors],
-        [tr("Тапсыру мерзімі", "Срок сдачи", "Completion"), facts.completion],
+        { id: "area", label: tr("Пәтер ауданы", "Площадь квартир", "Flat area"), value: facts.area },
+        { id: "floors", label: tr("Қабат саны", "Этажность", "Floors"), value: facts.floors },
+        { id: "completion", label: tr("Тапсыру мерзімі", "Срок сдачи", "Completion"), value: facts.completion },
       ],
       caveat: facts.caveat,
       offers: project.programs.map((label) => ({ label, id: programIdOf(label) })),

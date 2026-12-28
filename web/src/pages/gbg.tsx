@@ -1,4 +1,5 @@
 import { CompanyPage, ContactLink, type Company } from "@/components/company/company-page"
+import { CONTACTS } from "@/components/company/contacts"
 import { cityName, gbgPrograms, gbgProjects, gbgStore } from "@/components/gbg/data"
 import { useI18n } from "@/lib/i18n"
 
@@ -16,8 +17,7 @@ export default function Gbg() {
     logoAlt: "GBG, Grand Building Group",
     site: "https://gbg.kz/en",
     siteLabel: "GBG.kz",
-    whatsapp: "77007250725",
-    phone: "tel:725",
+    ...CONTACTS.GBG,
     contacts: [
       [
         tr("Сату бөлімі", "Отдел продаж", "Sales"),

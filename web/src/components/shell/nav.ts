@@ -6,6 +6,7 @@ import {
   KeyRoundIcon,
   MapIcon,
   PiggyBankIcon,
+  ScaleIcon,
   SearchIcon,
   SlidersHorizontalIcon,
   type LucideIcon,
@@ -70,6 +71,12 @@ export const COMPANIES: NavItem[] = [
     icon: Building2Icon,
     label: ["NAK компаниясы", "Компания NAK", "NAK company"],
     hint: ["Салынып жатқан және дайын үйлер", "Строящиеся и готовые дома", "Homes under construction and ready"],
+  },
+  {
+    to: "/compare",
+    icon: ScaleIcon,
+    label: ["Кешендерді салыстыру", "Сравнение комплексов", "Compare developments"],
+    hint: ["GBG мен NAK кешендері қатар", "Комплексы GBG и NAK рядом", "GBG and NAK side by side"],
   },
 ]
 export const HOME: NavItem = { to: "/", icon: HouseIcon, label: ["Басты бет", "Главная", "Home"], hint: ["", "", ""] }
