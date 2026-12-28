@@ -47,6 +47,10 @@ async function checked(response: Response) {
 
 export const adminRequest = async <T = unknown>(path: string, method: "POST" | "PUT" | "DELETE", data: unknown = {}) =>
   (await checked(await send(path, method, data))).json() as Promise<T>
+export type UserStats = { total: number; today: number; week: number }
+export const adminStats = async () => (await checked(await send("/api/admin/stats"))).json() as Promise<UserStats>
+export type SiteUser = { firstName: string; lastName: string; login: string; createdAt: number }
+export const adminUsers = async () => ((await (await checked(await send("/api/admin/users"))).json()) as { users: SiteUser[] }).users
 /** A plain link cannot carry the owner key, so the file is requested here and handed over as a Blob. */
 export const adminExport = async () => (await checked(await send("/api/admin/export"))).blob()
 

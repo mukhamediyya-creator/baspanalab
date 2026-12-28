@@ -57,7 +57,16 @@ export default {async fetch(req,env){try{
   const account=await accountRoute(req,db,path,method,body);if(account)return json(account.data,account.status,account.cookie?{'Set-Cookie':account.cookie}:{});
   if(path==='/api/me'&&method==='GET'){if(tokenOk(req,env))return json({username:'Владелец БаспанаLab'});if(!req.headers.get('oai-authenticated-user-id'))return json({error:'Войдите как владелец.'},401);if(!owner(req,env))return json({error:'Управление доступно только владельцу сайта.'},403);return json({username:'Владелец БаспанаLab'})}
   if(path!=='/api/content'&&!owner(req,env))return json({error:'Требуется вход владельца.'},401);
-  if(!db)return json({error:'База данных временно недоступна.'},503);await ensureData(db);
+  if(!db)return json({error:'База данных временно недоступна.'},503);
+  // Who has an account, for the owner key alone. Password hashes, profiles and plans are never read out.
+  if(path==='/api/admin/users'&&method==='GET'){
+   if(!tokenOk(req,env))return json({error:'Список виден только по ключу владельца.'},401);
+   const {results}=await db.prepare('SELECT first_name AS firstName,last_name AS lastName,username AS login,created_at AS createdAt FROM users ORDER BY created_at DESC LIMIT 500').all();
+   return json({users:results});
+  }
+  // Days are counted in Astana time (UTC+5).
+  if(path==='/api/admin/stats'&&method==='GET')return json(await db.prepare("SELECT COUNT(*) AS total,COALESCE(SUM(date(created_at/1000,'unixepoch','+5 hours')=date('now','+5 hours')),0) AS today,COALESCE(SUM(created_at>?),0) AS week FROM users").bind(Date.now()-7*864e5).first());
+  await ensureData(db);
   if(path==='/api/content'&&method==='GET')return json(await content(db));
   if(!owner(req,env))return json({error:'Требуется вход владельца.'},401);
   if(path==='/api/admin/export'&&method==='GET')return json(await content(db),200,{'Content-Disposition':'attachment; filename="baspana-data.json"'});
