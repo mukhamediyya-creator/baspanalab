@@ -17,6 +17,8 @@ export default function Nak() {
     logoAlt: "NAK",
     site: "https://nak.kz/projects",
     siteLabel: "NAK.kz",
+    whatsapp: "77066999500",
+    phone: "tel:+77066999500",
     contacts: [
       [
         tr("Телефон", "Телефон", "Phone"),
