@@ -1,6 +1,6 @@
 import { Link } from "react-router"
 import { Logo } from "@/components/shell/header"
-import { MARKET, TOOLS } from "@/components/shell/nav"
+import { COMPANIES, MARKET, TOOLS } from "@/components/shell/nav"
 import { useI18n } from "@/lib/i18n"
 
 export function Footer() {
@@ -8,7 +8,7 @@ export function Footer() {
   const link = "text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
   return (
     <footer className="border-t bg-card" data-print="hide">
-      <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
         <div className="flex max-w-xs flex-col gap-3">
           <Logo />
           <p className="text-sm text-muted-foreground">
@@ -23,6 +23,7 @@ export function Footer() {
           [
             [tr("Құралдар", "Инструменты", "Tools"), TOOLS],
             [tr("Нарық", "Рынок", "Market"), MARKET],
+            [tr("Компаниялар", "Компании", "Companies"), COMPANIES],
           ] as const
         ).map(([title, items]) => (
           <nav key={title} aria-label={title} className="flex flex-col gap-3 text-sm">

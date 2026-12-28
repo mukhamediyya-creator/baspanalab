@@ -1,7 +1,7 @@
 import { BookmarkIcon, MapPinIcon, UserRoundIcon } from "lucide-react"
 import { useNavigate } from "react-router"
 import { CompanyLogo } from "@/components/shared/company"
-import { HOME, MARKET, TOOLS } from "@/components/shell/nav"
+import { COMPANIES, HOME, MARKET, TOOLS } from "@/components/shell/nav"
 import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
 import { bankPreset, banks } from "@/core/banks.js"
 import { bankNameById } from "@/core/companies.js"
@@ -38,7 +38,7 @@ export default function CommandMenu({ open, onOpenChange }: { open: boolean; onO
             )}
           </CommandEmpty>
           <CommandGroup heading={tr("Беттер", "Страницы", "Pages")}>
-            {[HOME, ...TOOLS, ...MARKET].map((item) => (
+            {[HOME, ...TOOLS, ...MARKET, ...COMPANIES].map((item) => (
               <CommandItem key={item.to} value={item.label.join(" ")} onSelect={run(() => navigate(item.to))}>
                 <item.icon />
                 {pick(item.label)}

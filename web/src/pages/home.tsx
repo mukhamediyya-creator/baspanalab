@@ -6,7 +6,7 @@ import { astanaCatalogue, CityDots } from "@/components/home/city-map"
 import { Hero } from "@/components/home/hero"
 import { CompanyLogo } from "@/components/shared/company"
 import { Page } from "@/components/shared/page"
-import { MARKET, TOOLS } from "@/components/shell/nav"
+import { COMPANIES, MARKET, TOOLS } from "@/components/shell/nav"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -197,7 +197,7 @@ export default function Home() {
       "БаспанаLab: calculators for buying a home"
     )
   }, [tr])
-  const rest = [TOOLS[3], MARKET[1], MARKET[3]]
+  const rest = [TOOLS[3], MARKET[1], ...COMPANIES]
   return (
     <Page className="flex flex-col gap-16 lg:gap-24">
       <Hero />

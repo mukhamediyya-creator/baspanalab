@@ -57,6 +57,8 @@ export const MARKET: NavItem[] = [
     label: ["Қала бағалары", "Цены по городам", "City prices"],
     hint: ["20 қаладағы м² бағасы", "Цена м² в 20 городах", "Price per m² in 20 cities"],
   },
+]
+export const COMPANIES: NavItem[] = [
   {
     to: "/gbg",
     icon: Building2Icon,
