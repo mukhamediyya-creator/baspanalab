@@ -1,5 +1,7 @@
 import type { createStore } from "@/lib/store"
 
+export type RowId = "price" | "area" | "rooms" | "floors" | "completion"
+
 /** One development as its card shows it: every text is already in the visitor's language. */
 export type CompanyProject = {
   name: string
@@ -11,7 +13,7 @@ export type CompanyProject = {
   address: string
   status: string
   kind: string
-  rows: [label: string, value: string][]
+  rows: { id: RowId; label: string; value: string }[]
   caveat: string | null
   offers: { label: string; id: string | null }[]
   programIds: string[]

@@ -1,5 +1,6 @@
-import { Building2Icon, ExternalLinkIcon, SearchXIcon } from "lucide-react"
+import { Building2Icon, CheckIcon, ExternalLinkIcon, ScaleIcon, SearchXIcon } from "lucide-react"
 import { useState } from "react"
+import { compareKey, toggleCompared, useCompared } from "@/components/company/compare-store"
 import type { CompanyProgram, CompanyProject, CompanyStore } from "@/components/company/types"
 import { WHATSAPP_COLOURS, WhatsAppIcon } from "@/components/company/whatsapp"
 import { Badge } from "@/components/ui/badge"
@@ -9,6 +10,7 @@ import { Empty, EmptyContent, EmptyHeader, EmptyMedia, EmptyTitle } from "@/comp
 import { Field, FieldLabel, FieldTitle } from "@/components/ui/field"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { COMPARE_LIMIT } from "@/core/compare.js"
 import { useI18n } from "@/lib/i18n"
 
 const ALL = "all"
@@ -33,8 +35,21 @@ function Photo({ src, name }: { src: string; name: string }) {
   )
 }
 
-function ProjectCard({ project, chat, onProgram }: { project: CompanyProject; chat: string; onProgram: (id: string) => void }) {
+function ProjectCard({
+  company,
+  project,
+  chat,
+  onProgram,
+}: {
+  company: string
+  project: CompanyProject
+  chat: string
+  onProgram: (id: string) => void
+}) {
   const { tr } = useI18n()
+  const picked = useCompared()
+  const key = compareKey(company, project.name)
+  const compared = picked.includes(key)
   return (
     <Card className="h-full">
       <Photo src={project.image} name={project.name} />
@@ -56,7 +71,7 @@ function ProjectCard({ project, chat, onProgram }: { project: CompanyProject; ch
       </CardHeader>
       <CardContent className="flex flex-1 flex-col gap-4">
         <dl className="flex flex-col gap-2">
-          {project.rows.map(([label, value]) => (
+          {project.rows.map(({ label, value }) => (
             <div key={label} className="flex items-baseline justify-between gap-4">
               <dt className="shrink-0 text-muted-foreground">{label}</dt>
               <dd className="text-right font-semibold tabular-nums">{value}</dd>
@@ -90,6 +105,19 @@ function ProjectCard({ project, chat, onProgram }: { project: CompanyProject; ch
         )}
       </CardContent>
       <CardFooter className="flex-col gap-2">
+        <Button
+          variant={compared ? "default" : "secondary"}
+          className="h-11 w-full"
+          aria-pressed={compared}
+          disabled={!compared && picked.length >= COMPARE_LIMIT}
+          onClick={() => toggleCompared(key)}
+        >
+          {compared ? <CheckIcon data-icon="inline-start" /> : <ScaleIcon data-icon="inline-start" />}
+          {compared
+            ? tr("Салыстыруда", "В сравнении", "In comparison")
+            : tr("Салыстыруға қосу", "Добавить к сравнению", "Add to comparison")}
+          <span className="sr-only">: {project.name}</span>
+        </Button>
         <Button asChild className={`h-11 w-full ${WHATSAPP_COLOURS}`}>
           <a href={chat} target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon className="size-5" />
@@ -146,6 +174,7 @@ function Options({
 }
 
 export function Projects({
+  company,
   projects,
   programs,
   store,
@@ -153,6 +182,7 @@ export function Projects({
   chatAbout,
   onProgram,
 }: {
+  company: string
   projects: CompanyProject[]
   programs: CompanyProgram[]
   store: CompanyStore
@@ -221,7 +251,7 @@ export function Projects({
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((project) => (
             <li key={project.name}>
-              <ProjectCard project={project} chat={chatAbout(project.name)} onProgram={onProgram} />
+              <ProjectCard company={company} project={project} chat={chatAbout(project.name)} onProgram={onProgram} />
             </li>
           ))}
         </ul>

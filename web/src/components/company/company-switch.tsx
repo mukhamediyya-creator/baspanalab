@@ -10,9 +10,10 @@ const COMPANIES = [
 /** Moves between the company pages, which share one layout. */
 export function CompanySwitch() {
   const { tr } = useI18n()
+  const links = [...COMPANIES, { to: "/compare", name: tr("Салыстыру", "Сравнить", "Compare") }]
   return (
     <nav aria-label={tr("Компаниялар", "Компании", "Companies")} className="flex flex-wrap gap-2 pb-6">
-      {COMPANIES.map((company) => (
+      {links.map((company) => (
         <NavLink
           key={company.to}
           to={company.to}

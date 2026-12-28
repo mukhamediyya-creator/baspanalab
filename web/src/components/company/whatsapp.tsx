@@ -14,6 +14,23 @@ export function WhatsAppIcon({ className }: { className?: string }) {
     </span>
   )
 }
+/** A greeting that says where the visitor came from, with or without a development's name. */
+export function useChat() {
+  const { tr } = useI18n()
+  return (number: string, project?: string) =>
+    whatsappLink(
+      number,
+      `${tr("Сәлеметсіз бе! БаспанаLab сайтынан жазып тұрмын.", "Здравствуйте! Пишу с сайта БаспанаLab.", "Hello! I am writing from the BaspanaLab website.")} ${
+        project
+          ? tr(
+              `«${project}» кешені бойынша кеңес керек.`,
+              `Нужна консультация по ЖК «${project}».`,
+              `I would like advice about ${project}.`
+            )
+          : tr("Пәтер бойынша кеңес керек.", "Нужна консультация по квартире.", "I would like advice about a flat.")
+      }`
+    )
+}
 export const WHATSAPP_COLOURS = "bg-[#0f7a6d] text-white hover:bg-[#0b6157]"
 
 /** Chat and call, always within reach on a company page. */

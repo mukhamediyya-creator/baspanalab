@@ -1,10 +1,11 @@
 import { ExternalLinkIcon } from "lucide-react"
 import { useRef, type ReactNode } from "react"
 import { CompanySwitch } from "@/components/company/company-switch"
+import { CompareBar } from "@/components/company/compare-bar"
 import { Programs } from "@/components/company/programs"
 import { Projects } from "@/components/company/projects"
 import type { CompanyProgram, CompanyProject, CompanyStore } from "@/components/company/types"
-import { ContactDock, WHATSAPP_COLOURS, WhatsAppIcon, whatsappLink } from "@/components/company/whatsapp"
+import { ContactDock, useChat, WHATSAPP_COLOURS, WhatsAppIcon } from "@/components/company/whatsapp"
 import { BrandCard } from "@/components/shared/brand-card"
 import { Page, PageHeader, SectionTitle } from "@/components/shared/page"
 import { Button } from "@/components/ui/button"
@@ -45,20 +46,9 @@ export function CompanyPage({
   const { view } = store.use()
   const targetRef = useRef("")
   const id = `${company.short.toLowerCase()}-offers`
-  const hello = tr(
-    "Сәлеметсіз бе! БаспанаLab сайтынан жазып тұрмын.",
-    "Здравствуйте! Пишу с сайта БаспанаLab.",
-    "Hello! I am writing from the BaspanaLab website."
-  )
-  const chat = whatsappLink(
-    company.whatsapp,
-    `${hello} ${tr("Пәтер бойынша кеңес керек.", "Нужна консультация по квартире.", "I would like advice about a flat.")}`
-  )
-  const chatAbout = (name: string) =>
-    whatsappLink(
-      company.whatsapp,
-      `${hello} ${tr(`«${name}» кешені бойынша кеңес керек.`, `Нужна консультация по ЖК «${name}».`, `I would like advice about ${name}.`)}`
-    )
+  const link = useChat()
+  const chat = link(company.whatsapp)
+  const chatAbout = (name: string) => link(company.whatsapp, name)
   const totals = [
     [projects.length, tr("тұрғын үй кешені", "жилых комплексов", "developments")],
     [new Set(projects.map((project) => project.city)).size, tr("қала", "города", "cities")],
@@ -126,6 +116,7 @@ export function CompanyPage({
         </TabsList>
         <TabsContent value="projects">
           <Projects
+            company={company.short}
             projects={projects}
             programs={programs}
             store={store}
@@ -181,6 +172,7 @@ export function CompanyPage({
           </div>
         </div>
       </section>
+      <CompareBar />
       <ContactDock company={company.short} chat={chat} phone={company.phone} />
     </Page>
   )
