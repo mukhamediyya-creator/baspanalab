@@ -8,7 +8,7 @@ People in Kazakhstan come here with one worry: can I afford a home, and what wil
 
 ## Idea
 
-The home page opens with the house (`Hero`, `House`), dressed with snow and lights in December and January. Right below is the site's own object, the open flat drawn to scale (`Flat3D`): money turned into square metres. Everything around them stays quiet.
+The home page opens with the house (`Hero`, `House`), dressed with snow and lights in December and January. Right below is the site's own object, the flat drawn to scale (`Flat3D`), which gains rooms and furniture as it grows: money turned into square metres. Everything around them stays quiet.
 
 ## Colour
 

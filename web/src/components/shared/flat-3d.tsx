@@ -1,7 +1,7 @@
 import { RotateCcwIcon, RotateCwIcon } from "lucide-react"
 import { useEffect, useRef, type ReactNode } from "react"
 import { Button } from "@/components/ui/button"
-import { drawHome, HOME_YAW } from "@/core/home3d.js"
+import { drawHome, HOME_YAW, roomCount } from "@/core/home3d.js"
 import { useI18n } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
@@ -31,6 +31,15 @@ export function Flat3D({
   const canvas = useRef<HTMLCanvasElement>(null)
   const engine = useRef<{ show: (area: number, fit: number) => void; turn: (step: number) => void } | null>(null)
   const meter = tr("м", "м", "m")
+  const count = roomCount(area)
+  const rooms =
+    area < 30
+      ? tr("Студия", "Студия", "Studio")
+      : tr(
+          `${count} бөлме`,
+          `${count} ${count === 1 ? "комната" : count < 5 ? "комнаты" : "комнат"}`,
+          `${count} ${count === 1 ? "room" : "rooms"}`
+        )
 
   useEffect(() => {
     const node = canvas.current
@@ -137,6 +146,11 @@ export function Flat3D({
         )}
         className={cn("block h-80 w-full cursor-grab touch-pan-y active:cursor-grabbing", canvasClassName)}
       />
+      {Number.isFinite(area) && area > 0 ? (
+        <span className="pointer-events-none absolute bottom-3 left-5 rounded-4xl bg-card px-3 py-1 text-sm font-semibold text-foreground shadow-sm">
+          {rooms}
+        </span>
+      ) : null}
       {controls ? (
         <div className="absolute top-3 right-3 flex gap-1.5" data-print="hide">
           <Button
