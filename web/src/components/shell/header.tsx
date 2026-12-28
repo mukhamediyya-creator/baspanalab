@@ -1,7 +1,7 @@
 import { BookmarkIcon, MenuIcon, MoonIcon, SearchIcon, SunIcon, UserRoundIcon } from "lucide-react"
 import { lazy, Suspense, useEffect, useState } from "react"
 import { Link, NavLink, useLocation } from "react-router"
-import { HOME, MARKET, TOOLS, type NavItem } from "@/components/shell/nav"
+import { COMPANIES, HOME, MARKET, TOOLS, type NavItem } from "@/components/shell/nav"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Kbd } from "@/components/ui/kbd"
@@ -104,6 +104,7 @@ function MobileMenu() {
   const groups: [string, NavItem[]][] = [
     [tr("Құралдар", "Инструменты", "Tools"), TOOLS],
     [tr("Нарық", "Рынок", "Market"), MARKET],
+    [tr("Компаниялар", "Компании", "Companies"), COMPANIES],
   ]
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -184,6 +185,12 @@ export function Header() {
               <NavigationMenuTrigger className="bg-transparent">{tr("Нарық", "Рынок", "Market")}</NavigationMenuTrigger>
               <NavigationMenuContent>
                 <MenuPanel items={MARKET} />
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <NavigationMenuTrigger className="bg-transparent">{tr("Компаниялар", "Компании", "Companies")}</NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <MenuPanel items={COMPANIES} />
               </NavigationMenuContent>
             </NavigationMenuItem>
           </NavigationMenuList>
