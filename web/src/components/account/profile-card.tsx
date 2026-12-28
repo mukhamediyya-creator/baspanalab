@@ -32,7 +32,7 @@ export function ProfileCard({ user }: { user: User }) {
           <h2 className="text-2xl leading-tight font-semibold tracking-tight break-words">
             {named ? `${user.firstName} ${user.lastName}` : user.username}
           </h2>
-          <p className="break-words text-brand-muted">@{user.username}</p>
+          <p className="break-words text-brand-muted">{user.username.includes("@") ? user.username : `@${user.username}`}</p>
         </div>
       </div>
       <dl className="flex flex-col divide-y divide-brand-foreground/15">

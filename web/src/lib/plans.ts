@@ -1,4 +1,5 @@
 import { MATCHER_DEFAULTS, validateMatcherProfile } from "@/core/matcher-engine.js"
+import { changeOwner, emptySync, queueChanges, settle } from "@/core/plan-sync.js"
 import {
   adoptBudget,
   matcherStore,
@@ -33,6 +34,10 @@ export const PLAN_PATHS: Record<PlanPage, string> = {
 }
 export const PLAN_LIMIT = 30
 const KEY = "baspanaPlansV1"
+const SYNC_KEY = "baspanaPlansSyncV1"
+/** A joined list may hold more than PLAN_LIMIT, so nothing is dropped when an account takes in local plans. */
+const HOLD_LIMIT = PLAN_LIMIT * 2
+type Sync = { owner: string | null; add: string[]; remove: string[] }
 
 function validValues(page: PlanPage, values: unknown, loan: unknown) {
   if (page === "matcher") return !!values && validateMatcherProfile(values).length === 0
@@ -57,25 +62,90 @@ export function validPlan(value: unknown): value is Plan {
 function read(): Plan[] {
   try {
     const saved: unknown = JSON.parse(localStorage.getItem(KEY) ?? "[]")
-    return Array.isArray(saved) ? saved.filter(validPlan).slice(0, PLAN_LIMIT) : []
+    return Array.isArray(saved) ? saved.filter(validPlan).slice(0, HOLD_LIMIT) : []
   } catch {
     return []
   }
 }
 
-const plans = createStore<{ list: Plan[] }>({ list: read() })
-export const usePlans = () => plans.use().list
+function readSync(): Sync {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SYNC_KEY) ?? "null") as Sync | null
+    return saved && typeof saved.owner === "string" && Array.isArray(saved.add) && Array.isArray(saved.remove) ? saved : emptySync()
+  } catch {
+    return emptySync()
+  }
+}
 
-/** Returns false when the browser refuses to store data. */
-export function writePlans(list: Plan[]) {
+const plans = createStore<{ list: Plan[]; sync: Sync }>({ list: read(), sync: readSync() })
+export const usePlans = () => plans.use().list
+/** Whose account the list is kept in, and whether the latest changes have reached it. */
+export function usePlanSync() {
+  const { sync } = plans.use()
+  return { owner: sync.owner, waiting: sync.add.length + sync.remove.length > 0 }
+}
+
+function keep(list: Plan[], sync: Sync) {
   try {
     localStorage.setItem(KEY, JSON.stringify(list))
-    plans.set({ list })
+    localStorage.setItem(SYNC_KEY, JSON.stringify(sync))
+    plans.set({ list, sync })
     return true
   } catch {
     return false
   }
 }
+
+/** Returns false when the browser refuses to store data. */
+export function writePlans(list: Plan[]) {
+  const { sync, list: before } = plans.get()
+  if (!keep(list, queueChanges(sync, before, list))) return false
+  void syncPlans()
+  return true
+}
+
+async function exchange() {
+  const { sync, list } = plans.get()
+  if (!sync.owner) return
+  try {
+    const response = await fetch("/api/account/plans", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ owner: sync.owner, add: list.filter((plan) => sync.add.includes(plan.id)), remove: sync.remove }),
+    })
+    if (!response.ok) return
+    const data = (await response.json()) as { plans?: unknown }
+    // Signed out or switched while waiting: the answer belongs to nobody on screen.
+    const now = plans.get()
+    if (!Array.isArray(data.plans) || now.sync.owner !== sync.owner) return
+    const next = settle(now.sync, now.list, sync.remove, data.plans.filter(validPlan))
+    keep(next.list as Plan[], next.sync)
+  } catch {
+    // Offline: the changes stay queued and go with the next exchange.
+  }
+}
+
+// One request at a time, so an older answer never overwrites a newer one.
+let queue = Promise.resolve()
+export function syncPlans() {
+  queue = queue.then(exchange)
+  return queue
+}
+
+/** Called whenever the browser learns who is signed in, or that nobody is. */
+export function setPlanOwner(owner: string | null) {
+  const { sync, list } = plans.get()
+  if (sync.owner === owner) return
+  const next = changeOwner(sync, list, owner)
+  keep(next.list as Plan[], next.sync)
+  void syncPlans()
+}
+
+// Another tab saved, signed in or signed out.
+window.addEventListener("storage", (event) => {
+  if (event.key === KEY || event.key === SYNC_KEY) plans.set({ list: read(), sync: readSync() })
+})
 
 /** What the page currently shows, or null while an input is unfinished. */
 export function currentValues(page: PlanPage): Pick<Plan, "values" | "mortgage"> | null {

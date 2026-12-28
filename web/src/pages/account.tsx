@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react"
 import { Link } from "react-router"
 import { toast } from "sonner"
 import { AuthCard, type AuthMode } from "@/components/account/auth-card"
+import { ChangePassword } from "@/components/account/change-password"
 import { DeleteAccount } from "@/components/account/delete-account"
 import { errorCode, errorText } from "@/components/account/messages"
 import { ProfileCard } from "@/components/account/profile-card"
@@ -19,16 +20,16 @@ function AccountFacts() {
   const { tr } = useI18n()
   const facts = [
     tr(
-      "Табысыңыз, жинағыңыз, жасыңыз, қалаңыз және отбасы жағдайыңыз сақталады.",
-      "Сохраняются доход, накопления, возраст, город и семейное положение.",
-      "Your income, savings, age, city and family status are saved."
+      "Табысыңыз, жинағыңыз, жасыңыз, қалаңыз, отбасы жағдайыңыз және сценарийлеріңіз сақталады.",
+      "Сохраняются доход, накопления, возраст, город, семейное положение и сценарии.",
+      "Your income, savings, age, city, family status and plans are saved."
     ),
     tr(
       "Ипотека іріктеу бетінде бұл деректер өзі толтырылады.",
       "На странице подбора ипотеки эти данные подставляются сами.",
       "The mortgage matcher is filled in with them for you."
     ),
-    tr("ИИН, телефон және пошта сұралмайды.", "ИИН, телефон и почту мы не спрашиваем.", "We never ask for an IIN, phone or e-mail."),
+    tr("ИИН мен телефон сұралмайды.", "ИИН и телефон мы не спрашиваем.", "We never ask for an IIN or phone."),
     tr(
       "Тіркелгіні деректерімен бірге кез келген уақытта жоя аласыз.",
       "Аккаунт вместе с данными можно удалить в любой момент.",
@@ -72,9 +73,9 @@ function Cabinet({ user, onSession, onDeleted }: { user: User; onSession: () => 
             </h2>
             <p className="text-sm text-muted-foreground">
               {tr(
-                "Олар тіркелгіде емес, осы браузерде сақталады.",
-                "Они хранятся в этом браузере, а не в аккаунте.",
-                "They are kept in this browser, not in the account."
+                "Олар аккаунтта сақталады: басқа құрылғыдан кірсеңіз де көрінеді.",
+                "Они хранятся в аккаунте и видны на всех ваших устройствах.",
+                "They are kept in your account and show on all your devices."
               )}
             </p>
           </div>
@@ -82,6 +83,7 @@ function Cabinet({ user, onSession, onDeleted }: { user: User; onSession: () => 
             <Link to="/scenarios">{tr("Сценарийлерді ашу", "Открыть сценарии", "Open plans")}</Link>
           </Button>
         </section>
+        <ChangePassword email={user.username} onSession={onSession} />
         <DeleteAccount onSession={onSession} onDeleted={onDeleted} />
       </div>
     </div>

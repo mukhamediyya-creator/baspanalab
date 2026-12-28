@@ -7,7 +7,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Field, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { useI18n } from "@/lib/i18n"
-import { currentValues, savePlan, shareLink, type PlanPage } from "@/lib/plans"
+import { currentValues, savePlan, shareLink, usePlanSync, type PlanPage } from "@/lib/plans"
 
 /** Save, share and print the numbers on the page. */
 export function PageActions({
@@ -26,6 +26,7 @@ export function PageActions({
   const { tr, lang, date } = useI18n()
   const [open, setOpen] = useState(false)
   const [title, setTitle] = useState("")
+  const { owner } = usePlanSync()
   const invalid = () =>
     toast.error(tr("Алдымен өрістерді дұрыс толтырыңыз.", "Сначала заполните поля правильно.", "Fill in the fields correctly first."))
 
@@ -108,7 +109,9 @@ export function PageActions({
             <DialogHeader>
               <DialogTitle>{tr("Сценарийді сақтау", "Сохранить сценарий", "Save this plan")}</DialogTitle>
               <DialogDescription>
-                {tr("Тек осы браузерде сақталады.", "Хранится только в этом браузере.", "Stored only in this browser.")}
+                {owner
+                  ? tr("Аккаунтыңызға сақталады.", "Сохранится в вашем аккаунте.", "Saved to your account.")
+                  : tr("Тек осы браузерде сақталады.", "Хранится только в этом браузере.", "Stored only in this browser.")}
               </DialogDescription>
             </DialogHeader>
             <Field>

@@ -13,7 +13,7 @@ import { signIn, signUp } from "@/lib/account"
 import { useI18n } from "@/lib/i18n"
 
 export type AuthMode = "login" | "register"
-type Values = { username: string; password: string; firstName: string; lastName: string; consent: boolean }
+type Values = { email: string; password: string; firstName: string; lastName: string; consent: boolean }
 type FormProps = { mode: AuthMode; values: Values; onChange: (patch: Partial<Values>) => void; notice: string | null }
 
 function AuthForm({ mode, values, onChange, notice }: FormProps) {
@@ -28,17 +28,17 @@ function AuthForm({ mode, values, onChange, notice }: FormProps) {
   const form = useFocusInvalid(failures)
   const register = mode === "register"
   const on = (...codes: string[]) => (error && codes.includes(error) ? errorText(error, i18n) : undefined)
-  const inFields = on("username", "password", "name", "consent", "taken")
+  const inFields = on("email", "password", "name", "consent", "taken")
 
   async function submit() {
     if (busy) return
     setBusy(true)
     setTried(true)
     setError(null)
-    const username = values.username.trim()
+    const email = values.email.trim()
     try {
-      if (register) await signUp({ ...values, username })
-      else await signIn(username, values.password)
+      if (register) await signUp({ ...values, email })
+      else await signIn(email, values.password)
     } catch (reason) {
       setError(errorCode(reason))
       setFailures((count) => count + 1)
@@ -81,24 +81,26 @@ function AuthForm({ mode, values, onChange, notice }: FormProps) {
           </div>
         ) : null}
         <TextField
-          label={tr("Ник", "Ник", "Nickname")}
-          value={values.username}
-          onChange={(username) => onChange({ username })}
+          label="Email"
+          value={values.email}
+          onChange={(email) => onChange({ email })}
+          inputMode="email"
           autoComplete="username"
           autoCapitalize="none"
           spellCheck={false}
-          maxLength={24}
+          maxLength={254}
+          placeholder="name@gmail.com"
           required
-          error={on("username", "taken")}
+          error={on("email", "taken")}
           invalid={!!on("credentials")}
           description={
             register
-              ? tr(
-                  "Ник ретінде ИИН немесе телефон жазбаңыз.",
-                  "Не используйте ИИН или телефон как ник.",
-                  "Do not use your IIN or phone as a nickname."
+              ? undefined
+              : tr(
+                  "Бұрын никпен тіркелсеңіз, никіңізді жазыңыз.",
+                  "Если регистрировались по нику, введите ник.",
+                  "If you signed up with a nickname, enter it."
                 )
-              : undefined
           }
         />
         <PasswordField
@@ -112,9 +114,9 @@ function AuthForm({ mode, values, onChange, notice }: FormProps) {
           description={
             register
               ? tr(
-                  "Кемінде 8 таңба. Ұмытылған парольді қалпына келтіру мүмкін емес: пошта мен телефон сұрамаймыз. Оны жазып қойыңыз.",
-                  "Не короче 8 символов. Забытый пароль восстановить нельзя: мы не спрашиваем почту и телефон. Запишите его.",
-                  "At least 8 characters. A forgotten password cannot be recovered: we ask for no e-mail or phone. Write it down."
+                  "Кемінде 8 таңба. Ұмытылған парольді әзірге қалпына келтіру мүмкін емес, сондықтан сақтап қойыңыз.",
+                  "Не короче 8 символов. Забытый пароль пока восстановить нельзя, поэтому сохраните его.",
+                  "At least 8 characters. A forgotten password cannot be recovered yet, so keep it safe."
                 )
               : undefined
           }
@@ -133,9 +135,9 @@ function AuthForm({ mode, values, onChange, notice }: FormProps) {
               <FieldLabel htmlFor="account-consent" className="font-normal">
                 <span>
                   {tr(
-                    "Аты-жөнім, нигім және енгізген деректерімнің сақталуына келісемін.",
-                    "Согласен на хранение моих имени, фамилии, ника и введённых данных.",
-                    "I agree that my name, nickname and the data I enter are stored."
+                    "Аты-жөнім, email және енгізген деректерімнің сақталуына келісемін.",
+                    "Согласен на хранение моих имени, фамилии, почты и введённых данных.",
+                    "I agree that my name, e-mail and the data I enter are stored."
                   )}{" "}
                   {/* Opens in a new tab so that the half-filled form is not lost. */}
                   <a href="/privacy" target="_blank" rel="noopener" className="font-medium text-primary underline underline-offset-4">
@@ -162,10 +164,10 @@ function AuthForm({ mode, values, onChange, notice }: FormProps) {
   )
 }
 
-/** Sign in and sign up share the typed nickname and password, so switching does not lose them. */
+/** Sign in and sign up share the typed e-mail and password, so switching does not lose them. */
 export function AuthCard({ mode, onMode, notice }: { mode: AuthMode; onMode: (mode: AuthMode) => void; notice: string | null }) {
   const { tr } = useI18n()
-  const [values, setValues] = useState<Values>({ username: "", password: "", firstName: "", lastName: "", consent: false })
+  const [values, setValues] = useState<Values>({ email: "", password: "", firstName: "", lastName: "", consent: false })
   const props = { values, notice, onChange: (patch: Partial<Values>) => setValues((current) => ({ ...current, ...patch })) }
   return (
     <Card>
