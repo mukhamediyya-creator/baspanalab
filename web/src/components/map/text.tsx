@@ -29,6 +29,10 @@ function create(i18n: I18n) {
     status,
     /** First words only: for a badge next to other facts. */
     statusShort: (value: Status) => status(value).split(",")[0],
+    unconfirmed: tr("Сатылымы расталмаған", "Продажи не подтверждены", "Sale not confirmed"),
+    /** Construction stage of an unconfirmed development: its finish is not claimed. */
+    stage: (value: Status) =>
+      value === "completed" ? tr("Пайдалануға берілген", "Сдан в эксплуатацию", "Commissioned") : status(value),
     housingClass: (project: Development) =>
       project.housingClass === "unknown" && project.registryClass
         ? `${project.registryClass}, ${m("registryShort")}`
@@ -75,6 +79,16 @@ export function StatusMark({ status, className }: { status: Status; className?: 
         <path className="map-pin-glyph" d={PIN_GLYPHS[status]} />
       </svg>
     </span>
+  )
+}
+
+export function UnconfirmedBadge() {
+  const { unconfirmed } = useMapText()
+  return (
+    <Badge variant="outline" className="h-6 gap-1.5 pl-1">
+      <StatusMark status="unknown" className="size-4" />
+      {unconfirmed}
+    </Badge>
   )
 }
 

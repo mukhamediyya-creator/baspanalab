@@ -32,8 +32,10 @@ import { cn } from "@/lib/utils"
 const NONE: Development[] = []
 
 function Legend({ projects, className }: { projects: Development[]; className?: string }) {
-  const { status, tr } = useMapText()
-  const present = (CONSTRUCTION_STATUSES as Status[]).filter((value) => projects.some((project) => project.status === value))
+  const { status, tr, unconfirmed } = useMapText()
+  const present = (CONSTRUCTION_STATUSES as Status[]).filter((value) =>
+    projects.some((project) => !project.unconfirmed && project.status === value)
+  )
   return (
     <ul className={cn("flex text-sm", className)} aria-label={tr("Карта белгілері", "Обозначения на карте", "Map legend")}>
       {present.map((value) => (
@@ -42,6 +44,12 @@ function Legend({ projects, className }: { projects: Development[]; className?: 
           {status(value)}
         </li>
       ))}
+      {projects.some((project) => project.unconfirmed) ? (
+        <li className="flex items-center gap-2">
+          <StatusMark status="unknown" />
+          {unconfirmed}
+        </li>
+      ) : null}
     </ul>
   )
 }
@@ -54,7 +62,7 @@ function Sources({ data }: { data: Catalog }) {
         <h2 className="text-2xl font-semibold tracking-tight">
           {tr("Картада қандай ЖК көрсетіледі", "Что показано на карте", "What the map shows")}
         </h2>
-        {["scopeHint", "coverage", "statusNote", "classNote", "inventoryNote"].map((key) => (
+        {["scopeHint", "coverage", "portfolioNote", "statusNote", "classNote", "inventoryNote"].map((key) => (
           <p key={key} className="text-muted-foreground">
             {m(key)}
           </p>
@@ -121,7 +129,8 @@ export default function AstanaMap() {
   )
   const area = inView ? bounds : null
   const listed = useMemo(() => (area ? filterProjects(matches, { inView: true }, area) : matches), [matches, area])
-  const counts = useMemo(() => catalogCounts(projects), [projects])
+  // The header counts developments on sale only.
+  const counts = useMemo(() => catalogCounts(projects.filter((project) => !project.unconfirmed)), [projects])
   const chosen = projects.find((project) => project.id === selected) ?? null
   const open = details && chosen !== null
 

@@ -2,7 +2,7 @@ import { ExternalLinkIcon, MapPinIcon, SearchXIcon } from "lucide-react"
 import { memo, useState } from "react"
 import { filterStore, type Development } from "@/components/map/catalog"
 import { CompareButton } from "@/components/map/compare"
-import { StatusBadge, useMapText } from "@/components/map/text"
+import { StatusBadge, UnconfirmedBadge, useMapText } from "@/components/map/text"
 import { Company } from "@/components/shared/company"
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyContent, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
@@ -23,7 +23,7 @@ const Row = memo(function Row({ project, selected, onOpen, onShow }: Actions & {
     <li className={cn("relative flex flex-col gap-3 px-5 py-4 hover:bg-muted/70", selected && "bg-secondary hover:bg-secondary")}>
       <div className="flex items-center justify-between gap-3">
         <Company name={project.developer} className="text-sm text-muted-foreground" />
-        <StatusBadge status={project.status} />
+        {project.unconfirmed ? <UnconfirmedBadge /> : <StatusBadge status={project.status} />}
       </div>
       <div className="flex flex-col gap-1">
         <h3 className="text-base leading-snug font-semibold">
@@ -42,7 +42,7 @@ const Row = memo(function Row({ project, selected, onOpen, onShow }: Actions & {
           {[
             text.housingClass(project),
             project.district ? text.districtLong(project.district) : null,
-            text.finishes(project.finishes).toLowerCase(),
+            (project.unconfirmed ? text.stage(project.status) : text.finishes(project.finishes)).toLowerCase(),
           ]
             .filter(Boolean)
             .join(", ")}
@@ -81,7 +81,7 @@ const Row = memo(function Row({ project, selected, onOpen, onShow }: Actions & {
               </a>
             </Button>
           ) : null}
-          <CompareButton id={project.id} name={project.name} className="max-lg:h-11" />
+          {project.unconfirmed ? null : <CompareButton id={project.id} name={project.name} className="max-lg:h-11" />}
         </div>
       </div>
     </li>

@@ -1,5 +1,5 @@
 import { useEffect, useSyncExternalStore } from "react"
-import { ASTANA_FILTER_DEFAULTS, eligiblePrimaryOffers, filterAstanaProjects, validateAstanaCatalog } from "@/core/astana-map-model.js"
+import { ASTANA_FILTER_DEFAULTS, eligiblePrimaryOffers, filterAstanaProjects, isPortfolioProject, validateAstanaCatalog } from "@/core/astana-map-model.js"
 import { createStore } from "@/lib/store"
 
 export type Status = "building" | "completed" | "mixed" | "planned" | "unknown"
@@ -42,9 +42,15 @@ type RawDevelopment = {
   sources: { name: string; url: string }[]
   sourceFacts?: SourceFact[]
   conflicts?: unknown[]
+  catalogScope: "developer-primary" | "developer-portfolio"
+  /** Set on unconfirmed developments, which were checked on their own date. */
+  checkedAt?: string
+  coordinatesApproximate?: boolean
 }
 /** A development with the figures every view needs, worked out once from its offers. */
 export type Development = RawDevelopment & {
+  /** No evidence of a current apartment sale: shown with its own mark, without price or offers. */
+  unconfirmed: boolean
   price: number | null
   priceMax: number | null
   finishes: string[]
@@ -68,6 +74,7 @@ function withFacts(project: RawDevelopment): Development {
   const labels = unique(offers.map((offer) => offer.completionLabel))
   return {
     ...project,
+    unconfirmed: isPortfolioProject(project),
     offers,
     price: prices.length ? Math.min(...prices) : null,
     priceMax: prices.length ? Math.max(...prices) : null,
@@ -84,8 +91,8 @@ async function loadCatalog() {
   try {
     const response = await fetch("/astana-projects.json")
     if (!response.ok) throw new Error("catalog")
-    const data = validateAstanaCatalog(await response.json()) as Omit<Catalog, "projects"> & { projects: RawDevelopment[] }
-    catalogStore.set({ data: { ...data, projects: data.projects.map(withFacts) }, status: "ready" })
+    const data = validateAstanaCatalog(await response.json()) as Omit<Catalog, "projects"> & { projects: RawDevelopment[]; portfolio?: RawDevelopment[] }
+    catalogStore.set({ data: { ...data, projects: [...data.projects, ...(data.portfolio ?? [])].map(withFacts) }, status: "ready" })
   } catch {
     catalogStore.set({ status: "failed" })
   }

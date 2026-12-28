@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {ASTANA_FILTER_DEFAULTS,filterAstanaProjects,validateAstanaCatalog,hasMapPoint,safeSourceUrl,catalogCounts,primaryOfferEligible,isPrimarySaleProject,primaryProjectStatus} from '../web/src/core/astana-map-model.js';
+import {ASTANA_FILTER_DEFAULTS,filterAstanaProjects,validateAstanaCatalog,hasMapPoint,safeSourceUrl,catalogCounts,primaryOfferEligible,isPrimarySaleProject,isPortfolioProject,primaryProjectStatus} from '../web/src/core/astana-map-model.js';
 import {astanaText,classText} from '../web/src/core/astana-map-i18n.js';
 const data=JSON.parse(readFileSync(new URL('../web/public/astana-projects.json',import.meta.url)));
 const filter=extra=>({...ASTANA_FILTER_DEFAULTS,...extra});
@@ -63,4 +63,15 @@ test('primary sale, finishing, statuses and stock labels exist in all three lang
   for(const value of ['economy','comfort','business','premium','elite','unknown'])assert.ok(classText(value,lang).length);
   assert.ok(!astanaText('results',lang,{count:100,mapped:99}).includes('{'));
  }
+});
+test('unconfirmed company developments are listed apart and never counted as on sale',()=>{
+ assert.ok(data.portfolio.length);
+ for(const p of data.portfolio){assert.equal(isPrimarySaleProject(p),false,p.id);assert.equal(isPortfolioProject(p),true,p.id);assert.equal(p.offers.length,0);}
+ assert.ok(data.projects.every(p=>!isPortfolioProject(p)));
+ const all=[...data.projects,...data.portfolio];
+ const gbg=filterAstanaProjects(all,filter({query:'GBG'}));
+ assert.ok(data.portfolio.every(p=>gbg.includes(p)));
+ assert.ok(filterAstanaProjects(all,filter({query:'GBG',maxPrice:1e9})).every(p=>!isPortfolioProject(p)));
+ assert.throws(()=>validateAstanaCatalog({...data,portfolio:[{...data.portfolio[0],offers:[offer()]}]}));
+ assert.throws(()=>validateAstanaCatalog({...data,portfolio:[{...data.portfolio[0],id:data.projects[0].id}]}));
 });

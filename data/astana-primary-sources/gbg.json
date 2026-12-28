@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2026-12-28",
+  "developer": "GBG",
+  "note": "onSale: the official project page listed apartment layouts with a price per m². portfolio: GBG developments shown on the map without evidence of a current apartment sale.",
+  "onSale": [
+    { "slug": "ozat", "name": "OZAT", "coordinates": [51.149626, 71.342747], "coordinatesUrl": "https://developers.kz/market/zhk-ozat", "address": "ул. Е-127, 1", "district": "Nura", "housingClass": "economy", "completionLabel": "IV кв. 2027" },
+    { "slug": "baqyt", "name": "BAQYT", "coordinates": [51.115929, 71.521103], "coordinatesUrl": "https://developers.kz/market/zhk-mzhk-baqyt", "address": "ул. Ахмет Байтурсынулы, 47стр", "district": "Saraishyk", "housingClass": "business", "completionLabel": "III кв. 2026" }
+  ],
+  "portfolio": [
+    { "id": "birlik", "name": "BIRLIK", "status": "completed", "coordinates": [51.114879, 71.52076], "coordinatesUrl": "https://developers.kz/market/zhk-mzhk-birlik", "address": "ул. Байтурсынулы, 28/1", "district": "Saraishyk", "housingClass": "business", "url": "https://gbg.kz/en/new-residential/birlik" },
+    { "id": "bailyq", "name": "BAILYQ", "status": "completed", "coordinates": [51.115193, 71.524964], "coordinatesUrl": "https://www.kn.kz/zhilye-kompleksy/astana/bailyq", "address": "ул. Байтурсынулы, 32", "district": "Saraishyk", "housingClass": "business", "url": "https://gbg.kz/en/new-residential/bailyq" },
+    { "id": "bilim-i", "name": "BILIM I", "status": "completed", "coordinates": [51.112126, 71.509034], "coordinatesUrl": "https://krisha.kz/complex/show/astana/bilim/", "address": "ул. Байтурсынулы, 30", "district": "Saraishyk", "housingClass": "business", "url": "https://gbg.kz/en/new-residential/bilim-i" },
+    { "id": "bilim-ii", "name": "BILIM II", "status": "completed", "coordinates": [51.11245, 71.50975], "coordinatesApproximate": true, "coordinatesUrl": "https://krisha.kz/complex/show/astana/bilim/", "address": "ул. Байтурсынулы, 30/1", "district": "Saraishyk", "housingClass": "business", "url": "https://gbg.kz/en/new-residential/bilim-ii" },
+    { "id": "saratan", "name": "SARATAN", "status": "completed", "coordinates": [51.119351, 71.53003], "coordinatesUrl": "https://www.kn.kz/zhilye-kompleksy/astana/saratan", "address": "ул. А 91, 17", "district": "Saraishyk", "housingClass": "comfort", "url": "https://gbg.kz/en/new-residential/saratan" },
+    { "id": "zauzar", "name": "ZAUZAR", "status": "completed", "coordinates": [51.109108, 71.512245], "coordinatesUrl": "https://www.kn.kz/zhilye-kompleksy/astana/zauzar", "address": "ул. Ш. Калдаякова, 44", "district": "Saraishyk", "housingClass": "comfort", "url": "https://gbg.kz/en/new-residential/zauzar" },
+    { "id": "bai-tursyn", "name": "BAI-TURSYN", "status": "completed", "coordinates": [51.117729, 71.509955], "coordinatesUrl": "https://www.kn.kz/zhilye-kompleksy/astana/bai-tursyn", "address": "ул. Байтурсынулы, 16", "district": "Saraishyk", "housingClass": "comfort", "url": "https://gbg.kz/en/new-residential/bai-tursyn" },
+    { "id": "view-park", "name": "View Park", "status": "completed", "coordinates": [51.114558, 71.509456], "coordinatesUrl": "https://www.kn.kz/zhilye-kompleksy/astana/view-park", "address": "ул. Ж. Нажимеденова, 13", "district": "Saraishyk", "housingClass": "comfort", "url": "https://gbg.kz/en/new-residential/view-park" },
+    { "id": "view-park-family", "name": "View Park Family", "status": "completed", "coordinates": [51.115526, 71.509521], "coordinatesUrl": "https://www.kn.kz/zhilye-kompleksy/astana/view-park-family", "address": "ул. Ж. Нажимеденова, 13/1", "district": "Saraishyk", "housingClass": "comfort", "url": "https://gbg.kz/en/new-residential/view-park-family" },
+    { "id": "ulagat", "name": "ULAGAT", "status": "building", "coordinates": [51.148879, 71.340446], "coordinatesUrl": "https://www.kn.kz/zhilye-kompleksy/astana/ulagat", "address": "ш. Коргалжын, уч. 40б", "district": "Nura", "housingClass": "economy", "url": "https://korter.kz/жк-ulagat-астана" }
+  ]
+}

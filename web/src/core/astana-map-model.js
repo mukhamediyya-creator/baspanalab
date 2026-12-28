@@ -4,6 +4,8 @@ export const CONSTRUCTION_STATUSES = ['building','completed','mixed','planned','
 export const HOUSING_CLASSES = ['economy','comfort','business','premium','elite','mixed','unknown'];
 export const PRIMARY_CATALOG_SCOPE='developer-primary';
 export const ROUGH_FINISHES=['rough','improvedRough'];
+// A company's development shown on the map with no evidence that apartments are on sale now.
+export const PORTFOLIO_SCOPE='developer-portfolio';
 
 // A building's age, a resale ad, or an unsold registry percentage cannot establish
 // a live developer offer. Completed units additionally need a linked rough finish.
@@ -29,6 +31,10 @@ export function primaryProjectStatus(offers) {
 export function isPrimarySaleProject(project) {
   return !!project?.developer&&project.catalogScope===PRIMARY_CATALOG_SCOPE&&eligiblePrimaryOffers(project).length>0;
 }
+export function isPortfolioProject(project) {
+  return !!project?.developer&&project.catalogScope===PORTFOLIO_SCOPE&&Array.isArray(project.offers)&&project.offers.length===0;
+}
+export const isListedProject=project=>isPrimarySaleProject(project)||isPortfolioProject(project);
 export function normalizeSearch(value) {
   return String(value ?? '').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
     .replace(/[ә]/g,'а').replace(/[ғ]/g,'г').replace(/[қ]/g,'к').replace(/[ң]/g,'н')
@@ -49,7 +55,13 @@ export function validateAstanaCatalog(data) {
     if(p.coordinates!==null&&!hasMapPoint(p))throw new Error('Invalid map point: '+p.id);
     if(!Array.isArray(p.sources)||!p.sources.length||p.sources.some(s=>!safeSourceUrl(s.url)))throw new Error('Project source missing: '+p.id);
     if(!isPrimarySaleProject(p)||p.offers.some(o=>!primaryOfferEligible(o))||p.status!==primaryProjectStatus(p.offers))throw new Error('Non-primary offer in catalog: '+p.id);
-    if(p.offers.some(o=>o.saleEvidence.checkedAt!==data.collectedAt))throw new Error('Mismatched sale evidence date: '+p.id);
+    if(p.offers.some(o=>o.saleEvidence.checkedAt<data.collectedAt))throw new Error('Sale evidence older than the catalog: '+p.id);
+    ids.add(p.id);
+  }
+  for(const p of data.portfolio??[]) {
+    if(!p||typeof p.id!=='string'||ids.has(p.id)||typeof p.name!=='string'||!p.name.trim()||!['building','completed'].includes(p.status)||!HOUSING_CLASSES.includes(p.housingClass)||!isPortfolioProject(p))throw new Error('Invalid portfolio project');
+    if(p.coordinates!==null&&!hasMapPoint(p))throw new Error('Invalid map point: '+p.id);
+    if(!Array.isArray(p.sources)||!p.sources.length||p.sources.some(s=>!safeSourceUrl(s.url)))throw new Error('Project source missing: '+p.id);
     ids.add(p.id);
   }
   return data;
@@ -57,7 +69,7 @@ export function validateAstanaCatalog(data) {
 export function filterAstanaProjects(projects,filters,bounds=null) {
   const words=normalizeSearch(filters.query).split(' ').filter(Boolean);
   return projects.filter(p=>{
-    if(!isPrimarySaleProject(p))return false;
+    if(!isListedProject(p))return false;
     if(filters.developer&&(p.developer||'__unknown')!==filters.developer)return false;
     if(filters.status&&p.status!==filters.status)return false;
     if(filters.housingClass?.startsWith('registry:')) {

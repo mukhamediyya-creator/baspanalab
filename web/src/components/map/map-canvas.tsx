@@ -4,7 +4,7 @@ import { createPortal } from "react-dom"
 import { viewStore, type Bounds, type Development } from "@/components/map/catalog"
 import { CompareButton } from "@/components/map/compare"
 import type { Engine } from "@/components/map/engine"
-import { StatusBadge, useMapText } from "@/components/map/text"
+import { StatusBadge, UnconfirmedBadge, useMapText } from "@/components/map/text"
 import { Company } from "@/components/shared/company"
 import { Alert, AlertAction, AlertDescription } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
@@ -38,12 +38,12 @@ function PinCard({ project, onDetails, onClose }: { project: Development; onDeta
         <span className="text-muted-foreground">{project.address || m("unknownAddress")}</span>
       </div>
       <div className="flex flex-wrap gap-1.5">
-        <StatusBadge status={project.status} />
+        {project.unconfirmed ? <UnconfirmedBadge /> : <StatusBadge status={project.status} />}
         <Badge variant="secondary" className="h-6">
           {text.housingClass(project)}
         </Badge>
         <Badge variant="outline" className="h-6">
-          {text.finishes(project.finishes)}
+          {project.unconfirmed ? text.stage(project.status) : text.finishes(project.finishes)}
         </Badge>
       </div>
       {project.price ? (
@@ -55,7 +55,7 @@ function PinCard({ project, onDetails, onClose }: { project: Development; onDeta
         <Button className="h-11 flex-1" onClick={onDetails}>
           {tr("Толығырақ", "Подробнее", "Details")}
         </Button>
-        <CompareButton id={project.id} name={project.name} className="h-11 flex-1" />
+        {project.unconfirmed ? null : <CompareButton id={project.id} name={project.name} className="h-11 flex-1" />}
       </div>
     </div>
   )
@@ -119,7 +119,13 @@ export function MapCanvas({ projects, visible, listed, selected, labels, target,
 
   useEffect(() => {
     engine?.setProjects(projects, {
-      pin: (project) => [project.name, project.developer, text.statusShort(project.status), text.housingClass(project)].join(", "),
+      pin: (project) =>
+        [
+          project.name,
+          project.developer,
+          project.unconfirmed ? text.unconfirmed : text.statusShort(project.status),
+          text.housingClass(project),
+        ].join(", "),
       cluster: (count) =>
         tr(
           `${count} ЖК осы маңда, жақындату үшін басыңыз`,

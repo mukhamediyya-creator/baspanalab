@@ -1,16 +1,17 @@
 {
   "checkedAt": "2026-12-13",
   "catalogScope": "developer-primary",
-  "records": 153,
-  "mapped": 153,
+  "records": 155,
+  "mapped": 155,
   "companies": 49,
+  "portfolio": 10,
   "statuses": {
-    "building": 103,
+    "building": 105,
     "completed": 49,
     "mixed": 1,
     "planned": 0
   },
-  "qualifyingOffers": 839,
+  "qualifyingOffers": 841,
   "excluded": [
     {
       "id": "korter-4102",

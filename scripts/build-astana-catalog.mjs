@@ -136,17 +136,38 @@ for(let i=projects.length-1;i>=0;i--){
  const salmanParent=k==='salmancity'&&officialNoStock.some(z=>nameKey(z.name)==='salmancity1')&&officialNoStock.some(z=>nameKey(z.name)==='salmancity2');
  if(zero||salmanParent){excluded.push({id:p.id,name:p.name,reason:'official current apartment stock is zero',sourceUrl:(zero||officialNoStock.find(z=>nameKey(z.name).startsWith('salmancity'))).sourceUrl});projects.splice(i,1);}
 }
+// GBG's own pages. A development enters the sale list only with a priced apartment layout there;
+// the rest are published separately and labelled as unconfirmed, never as for sale.
+const gbg=read('data/astana-primary-sources/gbg.json');
+const gbgName=canonicalDeveloper(gbg.developer);
+const gbgSource=(name,url)=>source(name,url,gbg.checkedAt);
+const gbgRecord=(p,{id,url,sourceName,scope})=>({id,name:p.name,developer:gbgName,coordinates:p.coordinates,address:p.address,district:p.district,
+ housingClass:p.housingClass,registryClass:null,status:'unknown',catalogScope:scope,offers:[],officialUrl:url.startsWith('https://gbg.kz/')?url:null,primarySaleUrl:url,
+ sources:[gbgSource(sourceName,url),gbgSource(new URL(p.coordinatesUrl).hostname.replace(/^www\./,'')+' · project coordinates',p.coordinatesUrl)],fieldSources:{name:url,developer:url,address:url,coordinates:p.coordinatesUrl},
+ sourceFacts:[],conflicts:[],aliases:[],completionLabel:null});
+for(const p of gbg.onSale){
+ const url='https://gbg.kz/en/new-residential/'+p.slug;
+ const record=gbgRecord(p,{id:'gbg-'+p.slug,url,sourceName:'GBG · official apartment layouts',scope:'developer-primary'});
+ record.offers=[{id:record.id+'-layouts',name:p.name,status:'building',market:'primary',sellerType:'developer',propertyType:'apartment',availability:'available',hasResidentialInventory:true,availableUnits:null,
+  availabilityBasis:'official-priced-apartment-layouts',saleEvidence:{kind:'developer-layouts',url,checkedAt:gbg.checkedAt},
+  finishOptions:['rough'],finishEvidence:{kind:'single-specification',url},finishRaw:'черновая',priceFrom:null,priceUpdatedAt:null,completionLabel:p.completionLabel}];
+ record.status='building';record.completionLabel=p.completionLabel;
+ projects.push(record);
+}
+const portfolio=gbg.portfolio.map(p=>({...gbgRecord(p,{id:'gbg-'+p.id,url:p.url,sourceName:p.url.startsWith('https://gbg.kz/')?'GBG · official project page':'Korter · project page',scope:'developer-portfolio'}),
+ status:p.status,checkedAt:gbg.checkedAt,...(p.coordinatesApproximate?{coordinatesApproximate:true}:{})}));
+
 for(const p of projects){
  delete p._priority;
  p.sources=[...new Map(p.sources.map(s=>[s.url,s])).values()];p.aliases=[...new Set(p.aliases.filter(n=>n!==p.name))];
 }
 projects.sort((a,b)=>a.name.localeCompare(b.name,'ru'));
 const data={schemaVersion:2,catalogScope:'developer-primary',version:'2026-12-13.1',collectedAt:checkedAt,
- sources:[source('Korter · fresh developer apartment widgets','https://korter.kz/новостройки-астаны'),source('KN.kz · separate developer apartment offers','https://www.kn.kz/zhilye-kompleksy/search/astana'),source('Ulytau · official available apartment inventory','https://property.ulytau-group.kz/projects'),source('Homeportal · exact phase finishing and coordinates','https://homeportal.kz/ru/'),source('developers.kz · project coordinates only','https://developers.kz/market/astana')],
- coverage:{unit:'project or explicitly named phase with qualifying primary developer offers',archiveIncluded:false,completedPolicy:'rough/improved rough only, linked finish evidence required',sourcesChecked:{korter:korter.projects.length,kn:kn.projects.length,official:ulytau.projects.length},note:'Published primary-sale evidence snapshot; live apartment stock must be confirmed with the developer.'},projects};
+ sources:[source('Korter · fresh developer apartment widgets','https://korter.kz/новостройки-астаны'),source('KN.kz · separate developer apartment offers','https://www.kn.kz/zhilye-kompleksy/search/astana'),source('Ulytau · official available apartment inventory','https://property.ulytau-group.kz/projects'),source('Homeportal · exact phase finishing and coordinates','https://homeportal.kz/ru/'),source('developers.kz · project coordinates only','https://developers.kz/market/astana'),gbgSource('GBG · official project pages','https://gbg.kz/en/new-residential')],
+ coverage:{unit:'project or explicitly named phase with qualifying primary developer offers',archiveIncluded:false,completedPolicy:'rough/improved rough only, linked finish evidence required',sourcesChecked:{korter:korter.projects.length,kn:kn.projects.length,official:ulytau.projects.length},note:'Published primary-sale evidence snapshot; live apartment stock must be confirmed with the developer.'},projects,portfolio};
 validateAstanaCatalog(data);
 const audit={checkedAt,catalogScope:data.catalogScope,records:projects.length,mapped:projects.filter(hasMapPoint).length,companies:new Set(projects.map(p=>p.developer)).size,
- statuses:Object.fromEntries(['building','completed','mixed','planned'].map(s=>[s,projects.filter(p=>p.status===s).length])),qualifyingOffers:projects.reduce((sum,p)=>sum+p.offers.length,0),excluded};
+ portfolio:portfolio.length,statuses:Object.fromEntries(['building','completed','mixed','planned'].map(s=>[s,projects.filter(p=>p.status===s).length])),qualifyingOffers:projects.reduce((sum,p)=>sum+p.offers.length,0),excluded};
 writeFileSync(join(root,'web/public/astana-projects.json'),JSON.stringify(data,null,2)+'\n');
 writeFileSync(join(root,'docs/astana-data-audit.json'),JSON.stringify(audit,null,2)+'\n');
 console.log(JSON.stringify({...audit,excluded:audit.excluded.length},null,2));

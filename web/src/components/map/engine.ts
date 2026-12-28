@@ -33,8 +33,9 @@ function textNode(tag: string, text: string) {
 function pinNode(project: Development) {
   const node = document.createElement("span")
   node.className = "map-pin"
-  node.dataset.status = project.status
-  node.innerHTML = `<svg viewBox="0 0 34 42" aria-hidden="true"><path class="map-pin-body" d="M17 1.5A15.5 15.5 0 0 1 32.5 17c0 9.4-9.4 16.7-13.9 22.9a2 2 0 0 1-3.2 0C10.9 33.7 1.5 26.4 1.5 17A15.5 15.5 0 0 1 17 1.5z"/>${project.status === "mixed" ? HALF : ""}<svg x="8.5" y="8.5" width="17" height="17" viewBox="0 0 24 24"><path class="map-pin-glyph" d="${PIN_GLYPHS[project.status]}"/></svg></svg>`
+  const mark: Status = project.unconfirmed ? "unknown" : project.status
+  node.dataset.status = mark
+  node.innerHTML = `<svg viewBox="0 0 34 42" aria-hidden="true"><path class="map-pin-body" d="M17 1.5A15.5 15.5 0 0 1 32.5 17c0 9.4-9.4 16.7-13.9 22.9a2 2 0 0 1-3.2 0C10.9 33.7 1.5 26.4 1.5 17A15.5 15.5 0 0 1 17 1.5z"/>${mark === "mixed" ? HALF : ""}<svg x="8.5" y="8.5" width="17" height="17" viewBox="0 0 24 24"><path class="map-pin-glyph" d="${PIN_GLYPHS[mark]}"/></svg></svg>`
   const label = document.createElement("span")
   label.className = "map-pin-label"
   label.append(textNode("strong", project.name), textNode("span", project.developer))
@@ -87,9 +88,10 @@ export function createEngine(container: HTMLElement, options: Options) {
       // The ring shows how much of the group is finished and how much is being built.
       const completed = share("completed") + share("mixed") / 2
       const planned = completed + share("planned")
+      const unknown = 100 - share("unknown")
       const node = document.createElement("span")
       node.className = "map-cluster"
-      node.style.background = `conic-gradient(var(--pin-completed) 0 ${completed}%, var(--pin-planned) 0 ${planned}%, var(--pin-building) 0)`
+      node.style.background = `conic-gradient(var(--pin-completed) 0 ${completed}%, var(--pin-planned) 0 ${planned}%, var(--pin-building) 0 ${unknown}%, var(--pin-unknown) 0)`
       node.append(textNode("span", String(members.length)))
       const size = members.length < 10 ? 44 : members.length < 40 ? 52 : 60
       return L.divIcon({ className: "map-cluster-box", html: node, iconSize: [size, size] })
@@ -162,7 +164,7 @@ export function createEngine(container: HTMLElement, options: Options) {
           const { key } = (event as unknown as L.LeafletKeyboardEvent).originalEvent
           if (key === "Enter" || key === " ") openPopup(project.id)
         })
-        statuses.set(marker, project.status)
+        statuses.set(marker, project.unconfirmed ? "unknown" : project.status)
         pins.set(project.id, { marker, node })
       }
       markActive(active, true)
