@@ -63,5 +63,11 @@ export const MARKET: NavItem[] = [
     label: ["GBG компаниясы", "Компания GBG", "GBG company"],
     hint: ["Кешендері мен ұсыныстары", "Комплексы и предложения", "Developments and offers"],
   },
+  {
+    to: "/nak",
+    icon: Building2Icon,
+    label: ["NAK компаниясы", "Компания NAK", "NAK company"],
+    hint: ["Салынып жатқан және дайын үйлер", "Строящиеся и готовые дома", "Homes under construction and ready"],
+  },
 ]
 export const HOME: NavItem = { to: "/", icon: HouseIcon, label: ["Басты бет", "Главная", "Home"], hint: ["", "", ""] }

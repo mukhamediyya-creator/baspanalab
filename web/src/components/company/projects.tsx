@@ -1,6 +1,6 @@
 import { Building2Icon, ExternalLinkIcon, SearchXIcon } from "lucide-react"
 import { useState } from "react"
-import { cityName, describeProject, gbgStore, programIdOf, programs, projects, type GbgProject } from "@/components/gbg/data"
+import type { CompanyProgram, CompanyProject, CompanyStore } from "@/components/company/types"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
@@ -32,9 +32,8 @@ function Photo({ src, name }: { src: string; name: string }) {
   )
 }
 
-function ProjectCard({ project, onProgram }: { project: GbgProject; onProgram: (id: string) => void }) {
+function ProjectCard({ project, onProgram }: { project: CompanyProject; onProgram: (id: string) => void }) {
   const { tr } = useI18n()
-  const facts = describeProject(project, tr)
   return (
     <Card className="h-full">
       <Photo src={project.image} name={project.name} />
@@ -43,37 +42,32 @@ function ProjectCard({ project, onProgram }: { project: GbgProject; onProgram: (
           <h3>{project.name}</h3>
         </CardTitle>
         <CardDescription>
-          {cityName(project.city, tr)}, {facts.address}
+          {project.cityName}, {project.address}
         </CardDescription>
         <div className="flex flex-wrap gap-1.5 pt-1">
           <Badge className={project.built ? "h-6 bg-success-soft text-success" : "h-6"} variant="secondary">
-            {facts.status}
+            {project.status}
           </Badge>
           <Badge variant="outline" className="h-6">
-            {facts.kind}
+            {project.kind}
           </Badge>
         </div>
       </CardHeader>
       <CardContent className="flex flex-1 flex-col gap-4">
         <dl className="flex flex-col gap-2">
-          {[
-            [tr("Пәтер ауданы", "Площадь квартир", "Flat area"), facts.area],
-            [tr("Қабат саны", "Этажность", "Floors"), facts.floors],
-            [tr("Тапсыру мерзімі", "Срок сдачи", "Completion"), facts.completion],
-          ].map(([label, value]) => (
+          {project.rows.map(([label, value]) => (
             <div key={label} className="flex items-baseline justify-between gap-4">
               <dt className="shrink-0 text-muted-foreground">{label}</dt>
               <dd className="text-right font-semibold tabular-nums">{value}</dd>
             </div>
           ))}
         </dl>
-        {facts.caveat ? <p className="rounded-2xl bg-warning-soft px-4 py-3 text-warning">{facts.caveat}</p> : null}
-        {project.programs.length ? (
+        {project.caveat ? <p className="rounded-2xl bg-warning-soft px-4 py-3 text-warning">{project.caveat}</p> : null}
+        {project.offers.length ? (
           <div className="flex flex-col gap-2">
             <span className="text-muted-foreground">{tr("Сатып алу тәсілдері", "Способы покупки", "Purchase options")}</span>
             <ul className="flex flex-wrap items-center gap-1.5">
-              {project.programs.map((label) => {
-                const id = programIdOf(label)
+              {project.offers.map(({ label, id }) => {
                 return (
                   <li key={label}>
                     {id ? (
@@ -143,9 +137,22 @@ function Options({
   )
 }
 
-export function Projects({ onProgram }: { onProgram: (id: string) => void }) {
+export function Projects({
+  projects,
+  programs,
+  store,
+  statusOptions,
+  onProgram,
+}: {
+  projects: CompanyProject[]
+  programs: CompanyProgram[]
+  store: CompanyStore
+  statusOptions: { planned: string; built: string }
+  onProgram: (id: string) => void
+}) {
   const { tr } = useI18n()
-  const { city, status, program } = gbgStore.use()
+  const { city, status, program } = store.use()
+  const cities = [...new Map(projects.map((project) => [project.city, project.cityName]))]
   const all = tr("Барлығы", "Все", "All")
   const shown = projects.filter(
     (project) =>
@@ -157,32 +164,31 @@ export function Projects({ onProgram }: { onProgram: (id: string) => void }) {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-end gap-x-6 gap-y-5">
+        {/* A company that builds in one city has nothing to filter by. */}
+        {cities.length > 1 ? (
+          <Options
+            id="company-city"
+            label={tr("Қала", "Город", "City")}
+            value={city}
+            onChange={(next) => store.set({ city: next })}
+            options={[["", all], ...cities]}
+          />
+        ) : null}
         <Options
-          id="gbg-city"
-          label={tr("Қала", "Город", "City")}
-          value={city}
-          onChange={(next) => gbgStore.set({ city: next })}
-          options={[
-            ["", all],
-            ["astana", cityName("astana", tr)],
-            ["shymkent", cityName("shymkent", tr)],
-          ]}
-        />
-        <Options
-          id="gbg-status"
+          id="company-status"
           label={tr("Күйі", "Статус", "Status")}
           value={status}
-          onChange={(next) => gbgStore.set({ status: next })}
+          onChange={(next) => store.set({ status: next })}
           options={[
             ["", all],
-            ["planned", tr("Тапсыру мерзімі көрсетілген", "С указанным сроком сдачи", "Scheduled completion")],
-            ["built", tr("Тапсырылған", "Сданные", "Commissioned")],
+            ["planned", statusOptions.planned],
+            ["built", statusOptions.built],
           ]}
         />
         <Field className="w-full sm:w-64">
-          <FieldLabel htmlFor="gbg-program">{tr("Сатып алу тәсілі", "Способ покупки", "Purchase option")}</FieldLabel>
-          <Select value={program || ALL} onValueChange={(next) => gbgStore.set({ program: next === ALL ? "" : next })}>
-            <SelectTrigger id="gbg-program" className="h-11! w-full">
+          <FieldLabel htmlFor="company-program">{tr("Сатып алу тәсілі", "Способ покупки", "Purchase option")}</FieldLabel>
+          <Select value={program || ALL} onValueChange={(next) => store.set({ program: next === ALL ? "" : next })}>
+            <SelectTrigger id="company-program" className="h-11! w-full">
               <SelectValue />
             </SelectTrigger>
             <SelectContent position="popper">
@@ -220,7 +226,7 @@ export function Projects({ onProgram }: { onProgram: (id: string) => void }) {
             </EmptyTitle>
           </EmptyHeader>
           <EmptyContent>
-            <Button variant="outline" className="h-11" onClick={() => gbgStore.set({ city: "", status: "", program: "" })}>
+            <Button variant="outline" className="h-11" onClick={() => store.set({ city: "", status: "", program: "" })}>
               {tr("Сүзгілерді тазарту", "Сбросить фильтры", "Reset filters")}
             </Button>
           </EmptyContent>
