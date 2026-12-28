@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react"
+import { lazy, Suspense, useEffect, useLayoutEffect, ViewTransition } from "react"
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation, useNavigate } from "react-router"
 import { toast } from "sonner"
 import { ErrorBoundary } from "@/components/shell/error-boundary"
@@ -44,7 +44,8 @@ function useNavigationEffects() {
   const { pathname, hash } = useLocation()
   const navigate = useNavigate()
   const { setLang, tr } = useI18n()
-  useEffect(() => {
+  // Before paint, so that the new page is already at its top when the page transition pictures it.
+  useLayoutEffect(() => {
     if (!hash) window.scrollTo({ top: 0, behavior: "instant" })
   }, [pathname, hash])
   useEffect(() => {
@@ -86,8 +87,22 @@ function Shell() {
           )}
           action={tr("Қайта жүктеу", "Перезагрузить", "Reload")}
         >
-          <Suspense fallback={<Loading />}>
-            <Outlet />
+          {/* The old page leaves and the new one rises in (see index.css); the header stays where it is. */}
+          {/* The loading outline only leaves: rising twice, outline then page, would double the wait. */}
+          <Suspense
+            fallback={
+              <ViewTransition enter="none" exit="page-exit" default="none">
+                <div>
+                  <Loading />
+                </div>
+              </ViewTransition>
+            }
+          >
+            <ViewTransition enter="page-enter" exit="page-exit" default="none">
+              <div>
+                <Outlet />
+              </div>
+            </ViewTransition>
           </Suspense>
         </ErrorBoundary>
       </main>

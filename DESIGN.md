@@ -44,7 +44,7 @@ shadcn rules that matter here: `FieldGroup` and `Field` for forms, `ToggleGroup`
 
 ## Motion
 
-Numbers count to their new value and the flat glides to its new size, because those show what an edit changed. The house on the home page floats slowly. No entrance animations, no hover lifts. Reduced motion is respected globally.
+Numbers count to their new value and the flat glides to its new size, because those show what an edit changed. The house on the home page floats slowly. Moving between pages, the old page fades out and the new one rises into place under a header that stays still. No other entrance animations, no hover lifts. Reduced motion is respected globally.
 
 ## Words
 

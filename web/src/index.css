@@ -214,7 +214,60 @@
   animation: snow linear infinite;
 }
 
+/* Moving between pages. Browsers without view transitions switch at once. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(.page-exit) {
+  animation: page-exit 140ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+::view-transition-new(.page-enter) {
+  animation: page-enter 420ms 90ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+/* The header is pictured on its own, so a page never slides over it. */
+.site-header {
+  view-transition-name: site-header;
+}
+::view-transition-group(site-header) {
+  z-index: 1;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+@keyframes page-exit {
+  to {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+}
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  /* Pages still cross-fade briefly, without moving. */
+  ::view-transition-old(.page-exit) {
+    animation: none;
+    opacity: 0;
+  }
+  ::view-transition-new(.page-enter) {
+    animation: page-fade 120ms linear both;
+  }
+  ::view-transition-group(*) {
+    animation: none !important;
+  }
+
   .snowflake {
     display: none;
   }
