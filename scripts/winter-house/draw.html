@@ -1,0 +1,98 @@
+<!doctype html><meta charset="utf-8"><title>Winter house</title>
+<body style="margin:0;background:#1b5041"><canvas id="c" width="1050" height="1050" style="width:100vmin;height:100vmin"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d',{willReadFrequently:true});
+const img=new Image();img.src='/src.webp';
+const inside=(p,px,py)=>{let r=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[a,b]=p[i],[d,e]=p[j];if((b>py)!==(e>py)&&px<(d-a)*(py-b)/(e-b)+a)r=!r}return r};
+const clamp=v=>Math.max(0,Math.min(1,v)),mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+const rnd=i=>{const s=Math.sin(i*91.7+13.1)*43758.5453;return s-Math.floor(s)};
+const WHITE=[251,253,255],SHADE=[166,194,216];
+// The two roof slopes, down to the gable so that the window frames below stay green.
+const ROOF=[[104,385],[332,139],[658,163],[761,391],[592,393],[410,226],[162,399]];
+const CROWNS=[[143,590,118],[886,668,100]];
+const PLANTS=[[212,378,100,80],[478,386,98,72]];
+
+function repaint(){
+ const d=x.getImageData(0,0,1050,1050),p=d.data;
+ for(let py=0;py<1050;py++)for(let px=0;px<1050;px++){
+  const i=(py*1050+px)*4;if(p[i+3]<8)continue;
+  const r=p[i],g=p[i+1],b=p[i+2],lum=.3*r+.59*g+.11*b,green=g>r*1.02&&g>b*1.12&&g-b>18;
+  let out=null;
+  if(g>r*1.08&&g>=b&&lum<150&&inside(ROOF,px,py)){
+   out=mix([212,228,242],WHITE,clamp((lum-20)/70));
+  }else if(green&&CROWNS.some(([cx,cy,cr])=>(px-cx)**2+(py-cy)**2<cr*cr)&&py<760&&lum>(px<836?82:38)){
+   out=mix([r,g,b],mix(SHADE,WHITE,clamp((lum-80)/100)),clamp((lum-38)/60));
+  }else if(green&&py>640&&lum>78){
+   // Grass and shrubs: their light and shadow become the shape of the snow.
+   out=mix([r,g,b],mix(SHADE,WHITE,clamp((lum-95)/85)),clamp((lum-78)/42));
+  }else if(green&&PLANTS.some(([ax,ay,w,h])=>px>=ax&&px<ax+w&&py>=ay&&py<ay+h)&&lum>60){
+   out=mix([r,g,b],WHITE,clamp((lum-60)/120)*.85);
+  }else if(py>735&&!green&&lum>150&&r-b>-6){
+   // Path, steps and flower heads get a cool cast so that they belong to the same day.
+   out=mix([r,g,b],[228,238,248],.45);
+  }
+  if(out){p[i]=out[0];p[i+1]=out[1];p[i+2]=out[2]}
+ }
+ x.putImageData(d,0,0);
+}
+
+/** A thick snow layer lying on an edge: lumpy on top, soft blue underside. */
+function drift(points,depth,seed){
+ const top=[],bottom=[];
+ for(let s=0;s<points.length-1;s++){
+  const [a,b]=points[s],[e,f]=points[s+1],n=Math.max(2,Math.round(Math.hypot(e-a,f-b)/22));
+  for(let k=0;k<n;k++){const t=k/n;top.push([a+(e-a)*t,b+(f-b)*t-depth*(.7+rnd(seed+top.length)*.6)]);bottom.push([a+(e-a)*t,b+(f-b)*t+depth*(.15+rnd(seed+bottom.length+40)*.35)])}
+ }
+ const [lx,ly]=points[points.length-1];top.push([lx,ly-depth*.5]);bottom.push([lx,ly+depth*.2]);
+ const path=new Path2D();path.moveTo(points[0][0]-depth*.6,points[0][1]);
+ for(let k=0;k<top.length-1;k++){const [a,b]=top[k],[e,f]=top[k+1];path.quadraticCurveTo(a,b,(a+e)/2,(b+f)/2)}
+ path.quadraticCurveTo(lx+depth,ly-depth*.6,lx+depth*.5,ly+depth*.15);
+ for(let k=bottom.length-1;k>0;k--){const [a,b]=bottom[k],[e,f]=bottom[k-1];path.quadraticCurveTo(a,b,(a+e)/2,(b+f)/2)}
+ path.closePath();
+ const ys=points.map(v=>v[1]),g=x.createLinearGradient(0,Math.min(...ys)-depth,0,Math.max(...ys)+depth*.6);
+ g.addColorStop(0,'#ffffff');g.addColorStop(.6,'#f6faff');g.addColorStop(1,'#bcd3e8');
+ x.save();x.shadowColor='rgba(60,100,140,.35)';x.shadowBlur=6;x.shadowOffsetY=4;x.fillStyle=g;x.fill(path);x.restore();
+}
+/** Clear ice hanging under an edge. */
+function icicles([a,b],[e,f],count,length,seed){
+ for(let k=0;k<count;k++){
+  const t=(k+.5+(rnd(seed+k)-.5)*.6)/count,px=a+(e-a)*t,py=b+(f-b)*t,len=length*(.35+rnd(seed+k+7)*.65),w=3+rnd(seed+k+3)*3;
+  const g=x.createLinearGradient(0,py,0,py+len);g.addColorStop(0,'rgba(245,251,255,.98)');g.addColorStop(1,'rgba(160,205,240,.55)');
+  x.beginPath();x.moveTo(px-w,py);x.quadraticCurveTo(px-w*.3,py+len*.55,px,py+len);x.quadraticCurveTo(px+w*.3,py+len*.55,px+w,py);x.closePath();x.fillStyle=g;x.fill();
+ }
+}
+function mound(cx,cy,rx,ry){
+ const g=x.createLinearGradient(0,cy-ry,0,cy+ry);g.addColorStop(0,'#fff');g.addColorStop(1,'#c4d9ec');
+ x.save();x.shadowColor='rgba(60,100,140,.3)';x.shadowBlur=5;x.shadowOffsetY=3;x.fillStyle=g;x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,7);x.fill();x.restore();
+}
+
+img.onload=async()=>{
+ x.drawImage(img,0,0);repaint();
+ // Roof: ridge and both rakes carry the deepest snow, the eaves a rim of it.
+ drift([[110,381],[222,262],[333,143]],17,1);
+ drift([[333,143],[470,152],[656,166]],17,80);
+ drift([[656,168],[704,262]],10,140);
+ drift([[724,322],[757,386]],9,150);
+ icicles([118,398],[196,398],4,30,200);
+ icicles([596,400],[752,406],9,40,230);
+ // Flat roof of the tower.
+ drift([[658,272],[745,263],[832,255],[905,260],[968,272]],19,300);
+ icicles([662,300],[828,292],8,34,330);icicles([840,306],[966,318],6,28,360);
+ // Chimney cap.
+ mound(550,141,50,13);
+ // Ledges: balcony rail, porch roof, tower balconies, window sills, door step.
+ drift([[180,458],[375,457],[568,459]],8,400);
+ drift([[426,541],[560,536],[722,522]],11,460);
+ icicles([432,564],[600,560],10,24,500);
+ for(const [y,a,b] of [[369,840,958],[489,840,958],[610,922,958]])drift([[a,y],[b,y+2]],6,y);
+ drift([[250,698],[332,699],[414,698]],5,620);
+ drift([[640,688],[690,684]],4,640);
+ // Snow banked along the front rim of the lawn.
+ drift([[52,768],[200,822],[330,850]],7,700);
+ drift([[330,850],[480,882],[610,905]],7,740);
+ drift([[640,906],[790,856],[992,752]],7,780);
+ const blob=await new Promise(done=>c.toBlob(done,'image/webp',.88));
+ const size=await (await fetch('/save',{method:'POST',body:blob})).text();
+ document.title='saved '+size;
+};
+</script>
