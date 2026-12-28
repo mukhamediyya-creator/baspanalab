@@ -1,5 +1,6 @@
+import type { CompanyFilters, CompanyProgram, CompanyProject } from "@/components/company/types"
 import { gbgData } from "@/core/gbg-data.js"
-import type { I18n } from "@/lib/i18n"
+import { LANGS, type I18n, type Lang } from "@/lib/i18n"
 import { createStore } from "@/lib/store"
 
 export type GbgProject = {
@@ -20,8 +21,7 @@ export type GbgProgram = { id: string; name: string; image: string; source: stri
 export const projects = gbgData.projects as GbgProject[]
 export const programs = gbgData.programs as GbgProgram[]
 
-/** Filters and the open offer stay while the visitor moves between pages. */
-export const gbgStore = createStore({ view: "projects", city: "", status: "", program: "", open: "" })
+export const gbgStore = createStore<CompanyFilters>({ view: "projects", city: "", status: "", program: "", open: "" })
 
 type Tr = I18n["tr"]
 export const cityName = (city: string, tr: Tr) =>
@@ -90,3 +90,31 @@ export function describeProject(project: GbgProject, tr: Tr) {
           : null,
   }
 }
+
+/** The GBG data in the shape the company page draws. */
+export function gbgProjects(tr: Tr): CompanyProject[] {
+  return projects.map((project) => {
+    const facts = describeProject(project, tr)
+    return {
+      name: project.name,
+      source: project.source,
+      image: project.image,
+      built: project.built,
+      city: project.city,
+      cityName: cityName(project.city, tr),
+      address: facts.address,
+      status: facts.status,
+      kind: facts.kind,
+      rows: [
+        [tr("Пәтер ауданы", "Площадь квартир", "Flat area"), facts.area],
+        [tr("Қабат саны", "Этажность", "Floors"), facts.floors],
+        [tr("Тапсыру мерзімі", "Срок сдачи", "Completion"), facts.completion],
+      ],
+      caveat: facts.caveat,
+      offers: project.programs.map((label) => ({ label, id: programIdOf(label) })),
+      programIds: project.programIds,
+    }
+  })
+}
+export const gbgPrograms = (lang: Lang): CompanyProgram[] =>
+  programs.map((program) => ({ ...program, facts: program.facts[LANGS.findIndex((item) => item.id === lang)] }))

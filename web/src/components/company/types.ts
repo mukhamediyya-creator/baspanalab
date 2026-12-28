@@ -1,0 +1,23 @@
+import type { createStore } from "@/lib/store"
+
+/** One development as its card shows it: every text is already in the visitor's language. */
+export type CompanyProject = {
+  name: string
+  source: string
+  image: string
+  built: boolean
+  city: string
+  cityName: string
+  address: string
+  status: string
+  kind: string
+  rows: [label: string, value: string][]
+  caveat: string | null
+  offers: { label: string; id: string | null }[]
+  programIds: string[]
+}
+export type CompanyProgram = { id: string; name: string; image?: string; source: string; facts: string[] }
+
+export type CompanyFilters = { view: string; city: string; status: string; program: string; open: string }
+/** Filters and the open offer stay while the visitor moves between pages. */
+export type CompanyStore = ReturnType<typeof createStore<CompanyFilters>>
