@@ -148,105 +148,105 @@
     {
       "city": "Семей",
       "new_price": 475795,
-      "resale_price": 469932
+      "resale_price": 468919
     },
     {
       "city": "Көкшетау",
       "new_price": 376843,
-      "resale_price": 393309
+      "resale_price": 400745
     },
     {
       "city": "Ақтөбе",
       "new_price": 372750,
-      "resale_price": 373563
+      "resale_price": 374815
     },
     {
       "city": "Қонаев",
       "new_price": 474766,
-      "resale_price": 463037
+      "resale_price": 452251
     },
     {
       "city": "Атырау",
-      "new_price": 553394,
-      "resale_price": 523749
+      "new_price": 553392,
+      "resale_price": 524404
     },
     {
       "city": "Орал",
       "new_price": 349668,
-      "resale_price": 393344
+      "resale_price": 398152
     },
     {
       "city": "Тараз",
       "new_price": 422537,
-      "resale_price": 350755
+      "resale_price": 345657
     },
     {
       "city": "Талдықорған",
       "new_price": 484558,
-      "resale_price": 423078
+      "resale_price": 432353
     },
     {
       "city": "Қарағанды",
       "new_price": 401945,
-      "resale_price": 411181
+      "resale_price": 409139
     },
     {
       "city": "Қостанай",
       "new_price": 451351,
-      "resale_price": 449743
+      "resale_price": 445116
     },
     {
       "city": "Қызылорда",
       "new_price": 413009,
-      "resale_price": 346276
+      "resale_price": 348753
     },
     {
       "city": "Ақтау",
-      "new_price": 474849,
-      "resale_price": 353675
+      "new_price": 479994,
+      "resale_price": 355395
     },
     {
       "city": "Павлодар",
       "new_price": 509261,
-      "resale_price": 469203
+      "resale_price": 468532
     },
     {
       "city": "Петропавл",
-      "new_price": 413147,
-      "resale_price": 428544
+      "new_price": 419921,
+      "resale_price": 427885
     },
     {
       "city": "Түркістан",
       "new_price": 421478,
-      "resale_price": 391922
+      "resale_price": 382044
     },
     {
       "city": "Жезқазған",
       "new_price": 473151,
-      "resale_price": 386967
+      "resale_price": 382874
     },
     {
       "city": "Өскемен",
       "new_price": 526138,
-      "resale_price": 424398
+      "resale_price": 420679
     },
     {
       "city": "Астана",
-      "new_price": 746490,
-      "resale_price": 742709
+      "new_price": 744511,
+      "resale_price": 735658
     },
     {
       "city": "Алматы",
-      "new_price": 746673,
-      "resale_price": 756330
+      "new_price": 747967,
+      "resale_price": 753134
     },
     {
       "city": "Шымкент",
       "new_price": 544641,
-      "resale_price": 479879
+      "resale_price": 475803
     }
   ],
-  "pricesPeriod": "2026-10",
+  "pricesPeriod": "2026-11",
   "listings": [
     {
       "city": "Астана",
@@ -370,11 +370,11 @@
     }
   ],
   "pricesVerification": {
-    "source": "https://stat.gov.kz/api/iblock/element/304943/file/kk/",
+    "source": "https://stat.gov.kz/api/iblock/element/304716/file/kk/",
     "sourcePage": "https://stat.gov.kz/industries/economy/prices/spreadsheets/?name=19171",
-    "published": "2026-11-09",
-    "version": "bns-2026-10-20261123",
-    "period": "2026-10",
-    "checked": "2026-11-23"
+    "published": "2026-12-09",
+    "version": "bns-2026-11-20261229",
+    "period": "2026-11",
+    "checked": "2026-12-29"
   }
 }
