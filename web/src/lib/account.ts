@@ -1,5 +1,6 @@
 import { MATCHER_DEFAULTS } from "@/core/matcher-engine.js"
 import { matcherStore, type MatcherProfile } from "@/lib/calc"
+import { setPlanOwner, syncPlans } from "@/lib/plans"
 import { createStore } from "@/lib/store"
 
 export type Profile = { income?: number; savings?: number; age?: number; city?: string; marital?: string }
@@ -8,7 +9,7 @@ export type User = { username: string; firstName: string; lastName: string; crea
 const store = createStore<{ user: User | null; loaded: boolean }>({ user: null, loaded: false })
 export const useAccount = store.use
 
-/** Error codes the server returns: username, password, name, consent, taken, credentials, limit, session, profile:*. */
+/** Error codes the server returns: email, password, name, consent, taken, credentials, limit, session, profile:*. */
 export class AccountError extends Error {}
 
 async function request(path: string, method = "GET", body?: object): Promise<User | null> {
@@ -50,14 +51,21 @@ function applyProfile(user: User | null) {
 function setUser(user: User | null) {
   store.set({ user, loaded: true })
   applyProfile(user)
+  setPlanOwner(user?.username ?? null)
   return user
 }
 
 export const loadAccount = () => request("/api/account").then(setUser, () => store.set({ loaded: true }))
 export const signIn = (username: string, password: string) => request("/api/auth/login", "POST", { username, password }).then(setUser)
-export const signUp = (values: { username: string; password: string; firstName: string; lastName: string; consent: boolean }) =>
+export const signUp = (values: { email: string; password: string; firstName: string; lastName: string; consent: boolean }) =>
   request("/api/auth/register", "POST", values).then(setUser)
-export const signOut = () => request("/api/auth/logout", "POST").then(setUser)
+// Anything still queued is sent first: signing out clears the plans from this browser.
+export const signOut = () =>
+  syncPlans()
+    .then(() => request("/api/auth/logout", "POST"))
+    .then(setUser)
 export const saveProfile = (values: { firstName: string; lastName: string; profile: Profile }) =>
   request("/api/account/profile", "PUT", values).then(setUser)
+export const changePassword = (password: string, newPassword: string) =>
+  request("/api/account/password", "PUT", { password, newPassword }).then(setUser)
 export const deleteAccount = (password: string) => request("/api/account", "DELETE", { password }).then(() => setUser(null))

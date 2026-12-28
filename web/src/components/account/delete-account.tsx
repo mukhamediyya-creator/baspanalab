@@ -86,9 +86,9 @@ export function DeleteAccount({ onDeleted, onSession }: { onDeleted: () => void;
               </AlertDialogTitle>
               <AlertDialogDescription>
                 {tr(
-                  "Аты-жөніңіз, нигіңіз және сақталған деректеріңіз жойылады. Оларды қайтару мүмкін емес.",
-                  "Имя, ник и сохранённые данные будут удалены. Вернуть их нельзя.",
-                  "Your name, nickname and saved data are deleted. They cannot be brought back."
+                  "Аты-жөніңіз, email-іңіз және сақталған деректеріңіз жойылады. Оларды қайтару мүмкін емес.",
+                  "Имя, почта и сохранённые данные будут удалены. Вернуть их нельзя.",
+                  "Your name, e-mail and saved data are deleted. They cannot be brought back."
                 )}
               </AlertDialogDescription>
             </AlertDialogHeader>

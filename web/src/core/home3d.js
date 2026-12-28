@@ -1,28 +1,172 @@
-// 3D view of "how big is N square metres": one open flat drawn to scale, no room partitions.
+// 3D view of "how big is N square metres": a flat drawn to scale, with more rooms and furniture as it grows.
 // Plain canvas with a small perspective projection, so no 3D library has to be downloaded.
 // Units are metres: x along the long side, y along the short side, z up.
-const RATIO=1.35,WALL=2.7,THICK=.2;
+const RATIO=1.35,WALL=2.7,THICK=.2,INNER=.1,LOW=1.1,GAP=.06;
 export function homeSize(area){const a=Math.max(4,area),w=Math.sqrt(a*RATIO);return {w,d:a/w}}
 
-// Real furniture sizes. An item appears once the flat is large enough for it.
+// One layout per flat size. A row is [share of the depth, [[room, share of the width], ...]].
+// `rooms` counts living rooms and bedrooms, the way flats are advertised.
+const LAYOUTS=[
+  {from:0,rooms:1,rows:[[1,[['studio',1]]]]},
+  {from:18,rooms:1,rows:[[1,[['studio',3],['bath',1.1]]]]},
+  {from:30,rooms:1,rows:[[.6,[['main',1.35],['kitchen',1]]],[.4,[['bath',1],['hall',2]]]]},
+  {from:45,rooms:2,rows:[[.56,[['living',1.3],['bedroom',1]]],[.44,[['kitchen',1.35],['bath',.75],['hall',.8]]]]},
+  {from:65,rooms:3,rows:[[.56,[['living',1.4],['bedroom',1],['kids',1]]],[.44,[['kitchen',1.35],['bath',.7],['hall',.9]]]]},
+  {from:95,rooms:4,rows:[[.55,[['living',1.4],['bedroom',1.1],['kids',1]]],[.45,[['kitchen',1.3],['bath',.65],['hall',.65],['study',1]]]]},
+  {from:135,rooms:5,rows:[[.53,[['living',1.5],['bedroom',1.2],['kids',1],['study',1]]],[.47,[['kitchen',1.2],['dining',1.1],['bath',.65],['hall',.7],['guest',1]]]]},
+  {from:185,rooms:6,rows:[[.36,[['living',1.7],['bedroom',1.2],['bath',.7]]],[.3,[['kitchen',1.3],['dining',1.2],['hall',.9],['bath',.6]]],[.34,[['kids',1],['study',1],['guest',1],['kids2',1]]]]},
+  {from:250,rooms:7,rows:[[.36,[['living',1.7],['bedroom',1.2],['bath',.7]]],[.3,[['kitchen',1.3],['dining',1.2],['hall',.7],['bath',.6],['gym',1.1]]],[.34,[['kids',1],['study',1],['guest',1],['kids2',1]]]]},
+  {from:330,rooms:8,rows:[[.36,[['living',1.7],['bedroom',1.2],['bath',.7],['play',1]]],[.3,[['kitchen',1.3],['dining',1.2],['hall',.7],['bath',.6],['gym',1.1]]],[.34,[['kids',1],['study',1],['guest',1],['kids2',1]]]]}
+];
+const layoutFor=area=>LAYOUTS.filter(l=>area>=l.from).pop();
+export const roomCount=area=>layoutFor(area).rooms;
+
+/** Rooms (their clear floor) and the low partition walls between them, with door gaps. */
+export function floorPlan(area){
+  const {w:W,d:D}=homeSize(area),{rows,from}=layoutFor(area),rooms=[],walls=[],doors=[],half=INNER/2;
+  const total=rows.reduce((n,r)=>n+r[0],0);
+  let y=0;
+  const edges=rows.map(([share])=>{const y0=y;y+=D*share/total;return [y0,y]});
+  rows.forEach(([,cells],r)=>{
+    const [y0,y1]=edges[r],sum=cells.reduce((n,c)=>n+c[1],0),top=r?y0+half:0,bottom=r<rows.length-1?y1-half:D;
+    let x=0;
+    cells.forEach(([type,share],i)=>{
+      const x0=x;x+=W*share/sum;
+      const left=i?x0+half:0,right=i<cells.length-1?x-half:W;
+      rooms.push({type,x:left,y:top,w:right-left,d:bottom-top,x0,x1:x,row:r});
+      if(!i)return;
+      // Partition between two neighbours, with a doorway in the middle.
+      const gap=Math.min(.9,(bottom-top)*.4),mid=(top+bottom)/2;
+      walls.push({x:x0-half,y:top,w:INNER,d:mid-gap/2-top},{x:x0-half,y:mid+gap/2,w:INNER,d:bottom-mid-gap/2});
+      doors.push({x:x0-half-.6,y:mid-gap/2,w:1.2+INNER,d:gap});
+    });
+  });
+  // Walls between rows. The doorways belong to the rooms of the outer rows.
+  for(let r=1;r<rows.length;r++){
+    const line=edges[r][0],side=rooms.filter(room=>room.row===(r===1?0:r));
+    let x=0;
+    for(const room of side){
+      const gap=Math.min(.9,room.w*.45),at=room.x+(room.w-gap)/2;
+      walls.push({x,y:line-half,w:at-x,d:INNER});
+      doors.push({x:at,y:line-half-.6,w:gap,d:1.2+INNER});
+      x=at+gap;
+    }
+    walls.push({x,y:line-half,w:W-x,d:INNER});
+  }
+  return {from,rooms,walls:walls.filter(w=>w.w>.01&&w.d>.01),doors};
+}
+
+// Furniture pieces at real sizes. Each is drawn with its back to the wall at y=0.
+const b=(x,y,w,d,h,color,z=0)=>({x,y,z,w,d,h,color});
+const piece=(w,d,...boxes)=>({w,d,boxes});
+const bed=(w,cover)=>piece(w,2.1,b(0,0,w,.1,1,'#a57a4a'),b(0,.1,w,2,.3,'#b98d5a'),b(.03,.13,w-.06,1.94,.2,'#ffffff',.3),b(.03,.75,w-.06,1.32,.05,cover,.5),
+  ...(w>1.2?[b(.15,.2,w/2-.25,.38,.1,'#eef4f0',.5),b(w/2+.1,.2,w/2-.25,.38,.1,'#eef4f0',.5)]:[b(.15,.2,w-.3,.38,.1,'#eef4f0',.5)]));
+const sofa=(w,color='#2f8f6d')=>piece(w,.9,b(0,0,w,.25,.8,color),b(0,.25,w,.65,.42,'#3fa982'));
+const wardrobe=w=>piece(w,.6,b(0,0,w,.6,2,'#d9c3a0'),b(w/2-.02,.6,.04,.02,1.7,'#a57a4a',.15));
+const night=piece(.45,.45,b(0,0,.45,.45,.5,'#c79a63'),b(.14,.12,.17,.17,.3,'#f4dfa0',.5));
+const dresser=piece(1.1,.45,b(0,0,1.1,.45,.85,'#c79a63'));
+const tv=piece(1.6,.4,b(0,0,1.6,.4,.5,'#c79a63'),b(.3,.08,1,.06,.6,'#22423a',.5));
+const coffee=piece(1,.6,b(0,0,1,.6,.38,'#c79a63'));
+const armchair=piece(.85,.85,b(0,0,.85,.22,.8,'#d98a4e'),b(0,.22,.85,.63,.42,'#e8a46a'));
+const plant=piece(.48,.48,b(.08,.08,.32,.32,.35,'#b5673f'),b(0,0,.48,.48,.75,'#4f9a63',.35));
+const shelf=w=>piece(w,.35,b(0,0,w,.35,1.8,'#a57a4a'),b(.08,.35,w*.35,.02,.3,'#8cc9ad',1.1),b(w*.55,.35,w*.3,.02,.3,'#e8cf8a',.6));
+const desk=piece(1.3,1.25,b(0,0,1.3,.65,.74,'#c79a63'),b(.35,.1,.6,.06,.4,'#22423a',.74),b(.43,.75,.45,.45,.45,'#5f8f7d'),b(.43,1.15,.45,.1,.45,'#5f8f7d',.45));
+const fridge=piece(.65,.65,b(0,0,.65,.65,1.9,'#dfe6e2'));
+const counter=w=>piece(w,.64,b(0,0,w,.62,.86,'#7fb39c'),b(0,0,w,.64,.05,'#4b6b5f',.86),b(w*.6,.12,Math.min(.55,w*.35),.4,.02,'#2b2f2e',.91),b(w*.14,.12,Math.min(.5,w*.25),.4,.02,'#cfdcd8',.91));
+const table=seats=>{const n=seats/2,w=n*.75,boxes=[b(0,.5,w,.9,.74,'#c79a63')];
+  for(let i=0;i<n;i++)for(const y of [0,1.5])boxes.push(b(i*.75+.17,y,.4,.4,.45,'#5f8f7d'));return piece(w,1.9,...boxes)};
+const tub=piece(1.7,.75,b(0,0,1.7,.75,.55,'#ffffff'),b(.1,.1,1.5,.55,.02,'#bfe3ee',.55));
+const shower=piece(.9,.9,b(0,0,.9,.9,.1,'#ffffff'),b(.4,.4,.1,.1,.02,'#9fb8b3',.1),b(0,0,.9,.04,1.9,'#bfe3ee'));
+const toilet=piece(.45,.7,b(0,0,.45,.2,.75,'#ffffff'),b(.04,.2,.37,.5,.4,'#f2f5f4'));
+const sink=piece(.6,.45,b(0,0,.6,.45,.8,'#d9c3a0'),b(.08,.07,.44,.32,.1,'#ffffff',.8));
+const washer=piece(.6,.6,b(0,0,.6,.6,.85,'#dfe6e2'),b(.14,.6,.32,.02,.32,'#6d8d99',.28));
+const bench=piece(1,.4,b(0,0,1,.4,.45,'#c79a63'));
+const coats=piece(.9,.35,b(0,0,.9,.35,.1,'#a57a4a'),b(.05,.1,.08,.15,1.6,'#a57a4a',.1),b(.77,.1,.08,.15,1.6,'#a57a4a',.1),b(.2,.08,.22,.2,.8,'#2f8f6d',.8),b(.5,.08,.22,.2,.7,'#d98a4e',.9));
+const treadmill=piece(.85,1.8,b(0,0,.85,1.8,.2,'#3c4744'),b(.1,.05,.08,.1,1.1,'#9fb8b3',.2),b(.67,.05,.08,.1,1.1,'#9fb8b3',.2),b(.1,.05,.65,.12,.2,'#22423a',1.2));
+const weights=piece(1.2,.45,b(0,0,1.2,.45,.5,'#56635f'),b(.1,.1,.25,.25,.22,'#22423a',.5),b(.48,.1,.25,.25,.22,'#22423a',.5),b(.86,.1,.25,.25,.22,'#22423a',.5));
+const mat=piece(.7,1.8,b(0,0,.7,1.8,.04,'#8cc9ad'));
+const toys=piece(.9,.5,b(0,0,.9,.5,.45,'#e8a46a'),b(.1,.1,.25,.25,.2,'#5aa7c7',.45),b(.55,.15,.22,.22,.18,'#d9605a',.45));
+const tent=piece(1.2,1.2,b(0,0,1.2,1.2,.5,'#e8cf8a'),b(.2,.2,.8,.8,.4,'#e8a46a',.5),b(.4,.4,.4,.4,.35,'#d9605a',.9));
+const kidTable=piece(1.3,.7,b(.35,.05,.6,.6,.5,'#f4dfa0'),b(0,.2,.3,.3,.3,'#5aa7c7'),b(1,.2,.3,.3,.3,'#d9605a'));
+
+// What each room holds, in order of importance, with the walls to try ('c' is the middle).
+// A piece that does not fit is left out, so small rooms stay usable.
+const FURNISH={
+  studio:[[counter(1.6),'tl'],[fridge,'tl'],[bed(1.4,'#8cc9ad'),'rbt'],[sofa(1.7),'lbt'],[table(2),'c'],[wardrobe(1.1),'btr'],[plant,'blr']],
+  main:[[bed(1.6,'#8cc9ad'),'trl'],[sofa(2),'blr'],[wardrobe(1.4),'ltr'],[tv,'rtl'],[coffee,'c'],[night,'t'],[plant,'blr']],
+  living:[[sofa(2.4),'tlb'],[tv,'brl'],[coffee,'c'],[armchair,'lr'],[shelf(1.4),'rlt'],[armchair,'rlt'],[plant,'trbl'],[dresser,'blr'],[plant,'blr'],[shelf(1.4),'ltr'],[table(4),'c'],[sofa(2,'#3f7f8f'),'rlb']],
+  bedroom:[[bed(1.8,'#8cc9ad'),'tlr'],[night,'t'],[night,'t'],[wardrobe(1.9),'lrb'],[dresser,'brl'],[armchair,'brl'],[plant,'btr'],[desk,'rbl']],
+  kids:[[bed(.95,'#f0b36b'),'ltr'],[desk,'trb'],[wardrobe(1.2),'blr'],[toys,'rbl'],[shelf(.9),'rtb'],[plant,'br'],[bed(.95,'#8cc9ad'),'rbt'],[kidTable,'c']],
+  kids2:[[bed(.95,'#b9a1d9'),'rtl'],[desk,'tlb'],[wardrobe(1.2),'brl'],[toys,'lbr'],[shelf(.9),'ltb'],[plant,'bl'],[armchair,'br'],[kidTable,'c']],
+  guest:[[bed(1.5,'#e8cf8a'),'trl'],[wardrobe(1.3),'lbr'],[night,'t'],[armchair,'brl'],[dresser,'rbl'],[plant,'blr'],[tv,'blr']],
+  study:[[desk,'tlr'],[shelf(1.4),'lrt'],[shelf(1.4),'rlb'],[armchair,'brl'],[plant,'trb'],[sofa(1.7,'#3f7f8f'),'blr'],[coffee,'c']],
+  kitchen:[[counter(2.4),'tlrb'],[fridge,'tlrb'],[counter(1.4),'lr'],[table(4),'c'],[table(2),'c'],[plant,'brl'],[dresser,'br'],[washer,'br']],
+  dining:[[table(6),'c'],[table(4),'c'],[dresser,'tlr'],[plant,'trbl'],[shelf(1.2),'lrb'],[plant,'blr']],
+  bath:[[tub,'tlr'],[shower,'tlr'],[toilet,'lrb'],[sink,'rlb'],[washer,'brl'],[shower,'brl'],[sink,'lrb']],
+  hall:[[coats,'blr'],[wardrobe(1.2),'lrt'],[bench,'rbl'],[plant,'brt'],[dresser,'lrt'],[armchair,'rlb']],
+  gym:[[treadmill,'tlr'],[weights,'blr'],[mat,'lr'],[treadmill,'tr'],[mat,'c'],[shelf(.9),'lrb'],[plant,'br']],
+  play:[[tent,'tlr'],[kidTable,'c'],[toys,'blr'],[toys,'rlt'],[shelf(1.2),'ltb'],[sofa(1.7,'#d98a4e'),'brl'],[plant,'tr']]
+};
+
+// Turns a piece so its back faces the wall on side t, b, l or r.
+function turned(p,side){
+  const flip=side==='l'||side==='r';
+  const w=flip?p.d:p.w,d=flip?p.w:p.d;
+  const boxes=p.boxes.map(q=>{const r=flip?{...q,x:q.y,y:q.x,w:q.d,d:q.w}:{...q};if(side==='b')r.y=d-r.y-r.d;if(side==='r')r.x=w-r.x-r.w;return r});
+  return {w,d,boxes};
+}
+const overlaps=(p,q)=>p.x<q.x+q.w-1e-9&&q.x<p.x+p.w-1e-9&&p.y<q.y+q.d-1e-9&&q.y<p.y+p.d-1e-9;
+
+/** Furnishes every room of the plan; items never overlap each other, the walls or the doorways. */
 export function furniture(area){
-  const {w:W,d:D}=homeSize(area),items=[];
-  const add=(from,boxes)=>{if(area>=from)items.push({grow:Math.min(1,(area-from)/2+.05),boxes})};
-  const b=(x,y,w,d,h,color,z=0)=>({x,y,z,w,d,h,color});
-  add(14,[b(.1,.1,.65,.65,1.9,'#dfe6e2')]);
-  add(14,[b(.8,.1,Math.min(2.4,W*.3),.62,.86,'#7fb39c'),b(.8,.1,Math.min(2.4,W*.3),.64,.05,'#4b6b5f',.86)]);
-  add(14,[b(W-2.1,.5,1.9,1.6,.3,'#b98d5a'),b(W-2.08,.53,1.86,1.54,.2,'#ffffff',.3),b(W-2.08,.53,1.2,1.54,.05,'#8cc9ad',.5),b(W-.62,.68,.36,.55,.1,'#eef4f0',.5),b(W-.62,1.37,.36,.55,.1,'#eef4f0',.5),b(W-.2,.5,.1,1.6,1,'#a57a4a')]);
-  add(20,[b(.1,D-2.6,.25,2.1,.8,'#2f8f6d'),b(.35,D-2.6,.65,2.1,.42,'#3fa982')]);
-  add(20,[b(1.45,D-2.05,.6,1,.38,'#c79a63')]);
-  add(26,[b(W-.7,2.3,.6,1.6,2.2,'#d9c3a0')]);
-  const tx=W*.5-.2,ty=D*.45;
-  add(38,[b(tx,ty,1.4,.85,.74,'#c79a63')]);
-  for(const [x,y] of [[tx+.12,ty-.45],[tx+.85,ty-.45],[tx+.12,ty+.9],[tx+.85,ty+.9]])add(38,[b(x,y,.4,.4,.45,'#5f8f7d')]);
-  add(38,[b(.25,1.45,.32,.32,.35,'#b5673f'),b(.17,1.37,.48,.48,.75,'#4f9a63',.35)]);
-  add(62,[b(W-2.1,D-1.6,1.9,1.4,.3,'#b98d5a'),b(W-2.08,D-1.57,1.86,1.34,.2,'#ffffff',.3),b(W-2.08,D-1.57,1.2,1.34,.05,'#e8cf8a',.5),b(W-.2,D-1.6,.1,1.4,.9,'#a57a4a')]);
-  add(75,[b(W*.5-.6,.1,1.3,.6,.74,'#c79a63'),b(W*.5-.25,.18,.6,.06,.4,'#22423a',.74)]);
-  add(110,[b(W*.5,D-.45,2.1,.25,.8,'#2f8f6d'),b(W*.5,D-1.1,2.1,.65,.42,'#3fa982')]);
+  const plan=floorPlan(area),items=[],grow=Math.min(1,(area-plan.from)/2+.6);
+  for(const room of plan.rooms){
+    const taken=[...plan.doors];
+    for(const [p,sides] of FURNISH[room.type]){
+      const places=[];
+      for(const side of sides){
+        const t=turned(p,side==='c'?'t':side),sx=room.w-t.w-2*GAP,sy=room.d-t.d-2*GAP;
+        if(sx<0||sy<0)continue;
+        if(side==='c')for(const [u,v] of [[.5,.5],[.5,.7],[.5,.3],[.3,.5],[.7,.5]])places.push({t,x:sx*u,y:sy*v});
+        else for(const u of [0,.5,1,.25,.75])places.push(side==='t'?{t,x:sx*u,y:0}:side==='b'?{t,x:sx*u,y:sy}:side==='l'?{t,x:0,y:sy*u}:{t,x:sx,y:sy*u});
+      }
+      for(const {t,x,y} of places){
+        const spot={x:room.x+GAP+x,y:room.y+GAP+y,w:t.w,d:t.d};
+        // A small margin keeps a passage between pieces.
+        const wide={x:spot.x-.12,y:spot.y-.12,w:spot.w+.24,d:spot.d+.24};
+        if(taken.some(other=>overlaps(wide,other)))continue;
+        taken.push(spot);
+        items.push({room:room.type,grow,boxes:t.boxes.map(q=>({...q,x:q.x+spot.x,y:q.y+spot.y}))});
+        break;
+      }
+    }
+  }
   return items;
+}
+
+const FLOORS={bath:'#d3e6e4',kitchen:'#e4e3d2',dining:'#e9e0c9',hall:'#e2d6bd',gym:'#d9e1d5',kids:'#efe0c4',kids2:'#eae0d6',play:'#efe6c2',bedroom:'#e9d9bd'};
+
+/** Far-to-near order for boxes on a floor. Ones that sit on each other go bottom up. */
+function paintOrder(list,sin,cos,depthOf){
+  const behind=(p,q)=>{
+    let vote=0;
+    if(p.x+p.w<=q.x+1e-6)vote+=sin<0?1:-1;else if(q.x+q.w<=p.x+1e-6)vote+=sin<0?-1:1;
+    if(p.y+p.d<=q.y+1e-6)vote+=cos<0?1:-1;else if(q.y+q.d<=p.y+1e-6)vote+=cos<0?-1:1;
+    if(!vote&&overlaps(p,q))vote=(p.z||0)<(q.z||0)?1:(p.z||0)>(q.z||0)?-1:0;
+    return vote>0;
+  };
+  const next=list.map(()=>[]),waits=list.map(()=>0),depth=list.map(p=>depthOf(p.x+p.w/2,p.y+p.d/2));
+  for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++){
+    if(behind(list[i],list[j])){next[i].push(j);waits[j]++}else if(behind(list[j],list[i])){next[j].push(i);waits[i]++}
+  }
+  const left=new Set(list.keys()),out=[];
+  while(left.size){
+    let pick=-1,ready=false;
+    for(const i of left){const free=waits[i]<=0;if(pick<0||(free&&!ready)||(free===ready&&depth[i]>depth[pick])){pick=i;ready=free}}
+    left.delete(pick);out.push(list[pick]);
+    for(const j of next[pick])waits[j]--;
+  }
+  return out;
 }
 
 const shade=(hex,k)=>{const n=parseInt(hex.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(v*k)));return `rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`};
@@ -48,6 +192,8 @@ export function drawHome(ctx,width,height,{area,fit,yaw,pitch=.66,meter=v=>v.toF
   ctx.save();ctx.shadowColor='rgba(15,55,49,.35)';ctx.shadowBlur=36;ctx.shadowOffsetY=18;poly([P(-THICK,-THICK,-.3),P(W+THICK,-THICK,-.3),P(W+THICK,D+THICK,-.3),P(-THICK,D+THICK,-.3)],'#7c9a8c');ctx.restore();
   box({x:-THICK,y:-THICK,z:-.3,w:W+2*THICK,d:D+2*THICK,h:.3,color:'#8fae9f'});
   poly([P(0,0,0),P(W,0,0),P(W,D,0),P(0,D,0)],'#ecdfc6');
+  const plan=floorPlan(area);
+  for(const r of plan.rooms){const color=FLOORS[r.type];if(color)poly([P(r.x,r.y,0),P(r.x+r.w,r.y,0),P(r.x+r.w,r.y+r.d,0),P(r.x,r.y+r.d,0)],color)}
   // One floor tile is exactly one square metre.
   ctx.strokeStyle='rgba(120,92,48,.34)';
   const line=(a,b)=>{ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()};
@@ -72,16 +218,27 @@ export function drawHome(ctx,width,height,{area,fit,yaw,pitch=.66,meter=v=>v.toF
     ctx.restore();
   };
   sides.filter(s=>s.up>.02).sort((a,b)=>b.n-a.n).forEach(wall);
-  // Furniture and a person for scale, far to near
-  const person={x:W*.42+.2,y:Math.max(.5,D-.85)};
-  const things=furniture(area).map(item=>{const f=item.boxes.reduce((r,b)=>({x0:Math.min(r.x0,b.x),y0:Math.min(r.y0,b.y),x1:Math.max(r.x1,b.x+b.w),y1:Math.max(r.y1,b.y+b.d)}),{x0:1e9,y0:1e9,x1:-1e9,y1:-1e9});return {...item,f,depth:depthOf((f.x0+f.x1)/2,(f.y0+f.y1)/2)}});
-  for(const {f} of things)poly([P(f.x0-.04,f.y0-.04,0),P(f.x1+.14,f.y0-.04,0),P(f.x1+.14,f.y1+.14,0),P(f.x0-.04,f.y1+.14,0)],'rgba(60,45,20,.13)');
-  const figure=()=>{const [fx,fy,k]=P(person.x,person.y,0),up=z=>P(person.x,person.y,z),limb=(z0,z1,wd,color)=>{ctx.strokeStyle=color;ctx.lineCap='round';ctx.lineWidth=wd*k;const a=up(z0),b=up(z1);line(a,b)};
+  // Partitions, furniture and a person for scale, far to near
+  const items=furniture(area);
+  const things=items.map(item=>{const x=Math.min(...item.boxes.map(q=>q.x)),y=Math.min(...item.boxes.map(q=>q.y));
+    return {...item,x,y,w:Math.max(...item.boxes.map(q=>q.x+q.w))-x,d:Math.max(...item.boxes.map(q=>q.y+q.d))-y}});
+  for(const f of things)poly([P(f.x-.04,f.y-.04,0),P(f.x+f.w+.1,f.y-.04,0),P(f.x+f.w+.1,f.y+f.d+.1,0),P(f.x-.04,f.y+f.d+.1,0)],'rgba(60,45,20,.13)');
+  // The person stands on the first free spot, looking from the entrance side.
+  const person={figure:true,x:W*.42,y:Math.max(.2,D-.85),w:.4,d:.4};
+  const blocked=spot=>things.some(t=>overlaps(spot,t))||plan.walls.some(t=>overlaps(spot,t));
+  search:for(let dy=.85;dy<D;dy+=.35)for(const dx of [.42,.5,.34,.6,.26,.7,.16]){
+    const spot={x:W*dx,y:Math.max(.2,D-dy),w:.4,d:.4};
+    if(!blocked(spot)){Object.assign(person,spot);break search}
+  }
+  const figure=()=>{const px=person.x+.2,py=person.y+.2,[fx,fy,k]=P(px,py,0),up=z=>P(px,py,z),limb=(z0,z1,wd,color)=>{ctx.strokeStyle=color;ctx.lineCap='round';ctx.lineWidth=wd*k;const a=up(z0),c=up(z1);line(a,c)};
     ctx.fillStyle='rgba(60,45,20,.2)';ctx.beginPath();ctx.ellipse(fx,fy,.3*k,.17*k,0,0,7);ctx.fill();
     limb(.1,.8,.2,'#22423a');limb(.85,1.25,.32,'#e08a2e');const h=up(1.6);ctx.fillStyle='#7a4a2c';ctx.beginPath();ctx.arc(h[0],h[1],.135*k,0,7);ctx.fill();ctx.lineWidth=1;ctx.lineCap='butt'};
-  things.push({figure:true,depth:depthOf(person.x,person.y)});
-  things.sort((a,b)=>b.depth-a.depth).forEach(t=>{if(t.figure)return figure();
-    [...t.boxes].sort((a,b)=>(a.z||0)-(b.z||0)||depthOf(b.x+b.w/2,b.y+b.d/2)-depthOf(a.x+a.w/2,a.y+a.d/2)).forEach(b=>box({...b,z:b.z*t.grow,h:b.h*t.grow}))});
+  const partitions=plan.walls.map(q=>({...q,partition:true}));
+  paintOrder([...things,...partitions,person],sin,cos,depthOf).forEach(t=>{
+    if(t.figure)return figure();
+    if(t.partition)return box({...t,z:0,h:LOW,color:'#f3f0e6'},'#0f3731',[.95,.86,.9,.97]);
+    paintOrder(t.boxes,sin,cos,depthOf).forEach(q=>box({...q,z:q.z*t.grow,h:q.h*t.grow}));
+  });
   sides.filter(s=>s.up<=.02).forEach(wall);
   // Side lengths along the two near edges
   ctx.font='700 13px "Golos Text",system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';

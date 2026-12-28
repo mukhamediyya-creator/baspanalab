@@ -5,11 +5,11 @@ type Text = readonly [string, string, string]
 
 /** What each error code of the server means for the visitor. */
 const ERRORS: Record<string, Text> = {
-  username: ["Ник 3–24 таңба: әріп, сан, _ . -", "Ник 3–24 символа: буквы, цифры, _ . -", "Nickname: 3–24 letters, digits, _ . -"],
+  email: ["Email дұрыс жазылмаған.", "Проверьте адрес почты.", "Check the e-mail address."],
   password: [
-    "Пароль кемінде 8 таңба болсын және никпен бірдей болмасын.",
-    "Пароль не короче 8 символов и не совпадает с ником.",
-    "Password needs at least 8 characters and must differ from the nickname.",
+    "Пароль кемінде 8 таңба болсын. Email-ге ұқсас немесе 12345678 сияқты оңай пароль болмайды.",
+    "Пароль не короче 8 символов. Нельзя повторять почту или брать простой, вроде 12345678.",
+    "At least 8 characters. It cannot repeat your e-mail or be an easy one such as 12345678.",
   ],
   name: ["Аты мен тегіңізді әріппен жазыңыз.", "Напишите имя и фамилию буквами.", "Enter your first and last name using letters."],
   consent: [
@@ -17,8 +17,8 @@ const ERRORS: Record<string, Text> = {
     "Отметьте согласие с политикой конфиденциальности.",
     "Please accept the privacy policy.",
   ],
-  taken: ["Бұл ник бос емес.", "Этот ник уже занят.", "That nickname is taken."],
-  credentials: ["Ник немесе пароль дұрыс емес.", "Неверный ник или пароль.", "Wrong nickname or password."],
+  taken: ["Бұл email тіркелген. «Кіру» бөлімін ашыңыз.", "Эта почта уже зарегистрирована. Войдите.", "That e-mail is already registered. Sign in."],
+  credentials: ["Email немесе пароль дұрыс емес.", "Неверная почта или пароль.", "Wrong e-mail or password."],
   limit: ["Әрекет тым көп. Біраздан кейін қайталаңыз.", "Слишком много попыток. Повторите позже.", "Too many attempts. Try again later."],
   session: ["Қайта кіріңіз.", "Войдите заново.", "Please sign in again."],
   profile: [
