@@ -169,7 +169,7 @@ export function Header() {
     return () => document.removeEventListener("keydown", toggle)
   }, [])
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-xl" data-print="hide">
+    <header className="site-header sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-xl" data-print="hide">
       <div className="mx-auto flex h-18 w-full max-w-7xl items-center gap-2 px-4 sm:px-6">
         <Logo />
         <NavigationMenu className="ml-4 max-lg:hidden" delayDuration={80}>
