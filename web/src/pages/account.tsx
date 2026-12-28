@@ -83,7 +83,17 @@ function Cabinet({ user, onSession, onDeleted }: { user: User; onSession: () => 
             <Link to="/scenarios">{tr("Сценарийлерді ашу", "Открыть сценарии", "Open plans")}</Link>
           </Button>
         </section>
-        <ChangePassword email={user.username} onSession={onSession} />
+        {user.hasPassword ? (
+          <ChangePassword email={user.username} onSession={onSession} />
+        ) : (
+          <p className="px-6 text-sm text-muted-foreground">
+            {tr(
+              "Сіз Google арқылы кіресіз, сондықтан бұл тіркелгіде пароль жоқ.",
+              "Вы входите через Google, поэтому у этого аккаунта нет пароля.",
+              "You sign in with Google, so this account has no password."
+            )}
+          </p>
+        )}
         <DeleteAccount onSession={onSession} onDeleted={onDeleted} />
       </div>
     </div>

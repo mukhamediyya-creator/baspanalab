@@ -3,6 +3,10 @@ main = "dist/server/index.js"
 compatibility_date = "2025-01-01"
 workers_dev = true
 
+[vars]
+# OAuth client ID for "Sign in with Google" (see DEPLOY.md). Not a secret. Empty hides the button.
+GOOGLE_CLIENT_ID = ""
+
 [assets]
 directory = "dist/client"
 binding = "ASSETS"

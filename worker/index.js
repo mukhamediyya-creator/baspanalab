@@ -54,7 +54,7 @@ export default {async fetch(req,env){try{
  const url=new URL(req.url),path=url.pathname,method=req.method,db=env.DB;
  if(path.startsWith('/api/')){
   if(!['GET','HEAD'].includes(method)){if(req.headers.get('origin')!==url.origin)return json({error:'Запрос с другого сайта запрещён.'},403);if(!String(req.headers.get('content-type')||'').startsWith('application/json'))return json({error:'Ожидается JSON.'},415)}
-  const account=await accountRoute(req,db,path,method,body);if(account)return json(account.data,account.status,account.cookie?{'Set-Cookie':account.cookie}:{});
+  const account=await accountRoute(req,db,path,method,body,Date.now(),{clientId:env.GOOGLE_CLIENT_ID});if(account)return json(account.data,account.status,account.cookie?{'Set-Cookie':account.cookie}:{});
   if(path==='/api/me'&&method==='GET'){if(tokenOk(req,env))return json({username:'Владелец БаспанаLab'});if(!req.headers.get('oai-authenticated-user-id'))return json({error:'Войдите как владелец.'},401);if(!owner(req,env))return json({error:'Управление доступно только владельцу сайта.'},403);return json({username:'Владелец БаспанаLab'})}
   if(path!=='/api/content'&&!owner(req,env))return json({error:'Требуется вход владельца.'},401);
   if(!db)return json({error:'База данных временно недоступна.'},503);await ensureData(db);

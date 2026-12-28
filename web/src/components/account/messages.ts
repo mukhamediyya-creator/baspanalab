@@ -19,6 +19,16 @@ const ERRORS: Record<string, Text> = {
   ],
   taken: ["Бұл email тіркелген. «Кіру» бөлімін ашыңыз.", "Эта почта уже зарегистрирована. Войдите.", "That e-mail is already registered. Sign in."],
   credentials: ["Email немесе пароль дұрыс емес.", "Неверная почта или пароль.", "Wrong e-mail or password."],
+  google: [
+    "Google арқылы кіру болмады. Қайталап көріңіз.",
+    "Не удалось войти через Google. Попробуйте ещё раз.",
+    "Google sign-in did not work. Try again.",
+  ],
+  "password-account": [
+    "Бұл email парольмен тіркелген. Email мен паролiңiздi жазыңыз.",
+    "Эта почта зарегистрирована с паролем. Войдите по почте и паролю.",
+    "This e-mail has a password account. Sign in with your e-mail and password.",
+  ],
   limit: ["Әрекет тым көп. Біраздан кейін қайталаңыз.", "Слишком много попыток. Повторите позже.", "Too many attempts. Try again later."],
   session: ["Қайта кіріңіз.", "Войдите заново.", "Please sign in again."],
   profile: [

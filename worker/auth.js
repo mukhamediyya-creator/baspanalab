@@ -1,4 +1,5 @@
-// Visitor accounts: first name, last name, e-mail and password. No IIN or phone is collected.
+import {verifyGoogleToken} from './google.js';
+// Visitor accounts: first name, last name, e-mail and password, or Google. No IIN or phone is collected.
 // The e-mail is the login name and is kept in users.username; accounts made before that keep their nickname.
 // Nobody is sent a message, so an address is not proven to belong to the visitor and a password cannot be reset.
 // Passwords are stored only as PBKDF2 hashes; session cookies only as SHA-256 hashes.
@@ -66,12 +67,12 @@ async function limited(db,key,limit,windowMs,now){
  const row=await db.prepare('INSERT INTO auth_attempts(key,count,reset_at) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET count=CASE WHEN reset_at<=? THEN 1 ELSE count+1 END,reset_at=CASE WHEN reset_at<=? THEN ? ELSE reset_at END RETURNING count').bind(key,now+windowMs,now,now,now+windowMs).first();
  return row.count>limit;
 }
-const publicUser=row=>({username:row.username,firstName:row.first_name||'',lastName:row.last_name||'',createdAt:row.created_at,profile:JSON.parse(row.profile||'{}')});
+const publicUser=row=>({username:row.username,hasPassword:!!row.pass_hash,firstName:row.first_name||'',lastName:row.last_name||'',createdAt:row.created_at,profile:JSON.parse(row.profile||'{}')});
 async function currentUser(req,db,now){
  const token=cookieValue(req);if(!token)return null;
  return db.prepare('SELECT u.* FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>?').bind(await sha256(token),now).first();
 }
-const matches=async(password,user)=>typeof password==='string'&&password.length<=128&&sameText(await passwordHash(password,user.salt,user.iterations),user.pass_hash);
+const matches=async(password,user)=>!!user.pass_hash&&typeof password==='string'&&password.length<=128&&sameText(await passwordHash(password,user.salt,user.iterations),user.pass_hash);
 async function startSession(req,db,userId,now){
  const token=randomHex(32);
  await db.batch([
@@ -81,12 +82,12 @@ async function startSession(req,db,userId,now){
  return cookie(req,token,SESSION_DAYS*86400);
 }
 // Returns {status,data,cookie?}, or null when the path is not an account route.
-export async function accountRoute(req,db,path,method,readBody,now=Date.now()){
+export async function accountRoute(req,db,path,method,readBody,now=Date.now(),google={}){
  const route=method+' '+path;
- if(!['GET /api/account','POST /api/auth/register','POST /api/auth/login','POST /api/auth/logout','PUT /api/account/profile','PUT /api/account/password','POST /api/account/plans','DELETE /api/account'].includes(route))return null;
+ if(!['GET /api/account','POST /api/auth/register','POST /api/auth/login','POST /api/auth/google','POST /api/auth/logout','PUT /api/account/profile','PUT /api/account/password','POST /api/account/plans','DELETE /api/account'].includes(route))return null;
  if(!db)return {status:503,data:{error:'unavailable'}};
  const address=req.headers.get('cf-connecting-ip')||'local';
- if(route==='GET /api/account'){const user=await currentUser(req,db,now);return {status:200,data:{user:user?publicUser(user):null}}}
+ if(route==='GET /api/account'){const user=await currentUser(req,db,now);return {status:200,data:{user:user?publicUser(user):null,googleClientId:google.clientId||null}}}
  if(route==='POST /api/auth/register'){
   const b=await readBody(req,4096),email=cleanEmail(b?.email);
   if(!email)return {status:400,data:{error:'email'}};
@@ -114,6 +115,30 @@ export async function accountRoute(req,db,path,method,readBody,now=Date.now()){
   const hash=await passwordHash(b.password,row?.salt||'missing-user',row?.iterations||PBKDF2_ITERATIONS);
   if(!row||!sameText(hash,row.pass_hash))return {status:401,data:{error:'credentials'}};
   await db.prepare('DELETE FROM auth_attempts WHERE key=?').bind(attempt).run();
+  return {status:200,data:{user:publicUser(row)},cookie:await startSession(req,db,row.id,now)};
+ }
+ if(route==='POST /api/auth/google'){
+  if(!google.clientId)return {status:503,data:{error:'unavailable'}};
+  const b=await readBody(req,8192);
+  if(await limited(db,await sha256('google|'+address),30,9e5,now))return {status:429,data:{error:'limit'}};
+  const claims=await verifyGoogleToken(b?.credential,google.clientId,now,google.keys);
+  const email=claims&&cleanEmail(claims.email);
+  if(!email)return {status:401,data:{error:'google'}};
+  let row=await db.prepare('SELECT * FROM users WHERE google_sub=?').bind(claims.sub).first();
+  const existing=row?null:await db.prepare('SELECT * FROM users WHERE username_key=?').bind(email).first();
+  if(existing){
+   // Google can speak for an address only when it runs the mailbox: Gmail or a Workspace domain.
+   if(existing.google_sub||!(email.endsWith('@gmail.com')||claims.hd))return {status:409,data:{error:'password-account'}};
+   // Whoever set the password never proved the address was theirs, so it goes, with every session.
+   await db.batch([db.prepare("UPDATE users SET google_sub=?,pass_hash='',salt='',iterations=0 WHERE id=?").bind(claims.sub,existing.id),db.prepare('DELETE FROM sessions WHERE user_id=?').bind(existing.id)]);
+   row={...existing,google_sub:claims.sub,pass_hash:''};
+  }
+  if(!row){
+   if(b.consent!==true)return {status:400,data:{error:'consent'}};
+   if(await limited(db,await sha256('register|'+address),10,36e5,now))return {status:429,data:{error:'limit'}};
+   row=await db.prepare("INSERT INTO users(username,username_key,salt,pass_hash,iterations,created_at,first_name,last_name,google_sub) VALUES(?,?,'','',0,?,?,?,?) ON CONFLICT(username_key) DO NOTHING RETURNING *").bind(email,email,now,cleanName(claims.given_name)||'',cleanName(claims.family_name)||'',claims.sub).first();
+   if(!row)return {status:409,data:{error:'taken'}};
+  }
   return {status:200,data:{user:publicUser(row)},cookie:await startSession(req,db,row.id,now)};
  }
  if(route==='POST /api/auth/logout'){
@@ -144,9 +169,11 @@ export async function accountRoute(req,db,path,method,readBody,now=Date.now()){
   }
   return {status:409,data:{error:'busy'}};
  }
- const b=await readBody(req,4096);
+ const b=await readBody(req,8192);
  if(await limited(db,await sha256('confirm|'+user.id),8,9e5,now))return {status:429,data:{error:'limit'}};
- if(!await matches(b?.password,user))return {status:401,data:{error:'credentials'}};
+ // An account without a password confirms deletion with a fresh Google sign-in instead.
+ const confirmed=user.pass_hash?await matches(b?.password,user):route==='DELETE /api/account'&&(await verifyGoogleToken(b?.credential,google.clientId,now,google.keys))?.sub===user.google_sub;
+ if(!confirmed)return {status:401,data:{error:'credentials'}};
  if(route==='PUT /api/account/password'){
   const error=passwordError(b.newPassword,user.username);
   if(error)return {status:400,data:{error}};

@@ -1,6 +1,7 @@
 import { CircleAlertIcon } from "lucide-react"
 import { useState } from "react"
 import { PasswordField, TextField, useFocusInvalid } from "@/components/account/fields"
+import { GoogleButton } from "@/components/account/google-button"
 import { errorCode, errorText } from "@/components/account/messages"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
@@ -9,7 +10,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Field, FieldContent, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Spinner } from "@/components/ui/spinner"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { signIn, signUp } from "@/lib/account"
+import { signIn, signInWithGoogle, signUp, useAccount } from "@/lib/account"
 import { useI18n } from "@/lib/i18n"
 
 export type AuthMode = "login" | "register"
@@ -164,9 +165,49 @@ function AuthForm({ mode, values, onChange, notice }: FormProps) {
   )
 }
 
+/** One press signs in, or creates the account the first time. Shown under both tabs. */
+function GoogleSignIn({ clientId }: { clientId: string }) {
+  const i18n = useI18n()
+  const { tr } = i18n
+  const [error, setError] = useState<string | null>(null)
+  return (
+    <div className="flex flex-col items-center gap-3 pt-5">
+      <div className="flex w-full items-center gap-3 text-sm text-muted-foreground">
+        <span className="h-px flex-1 bg-border" />
+        {tr("немесе", "или", "or")}
+        <span className="h-px flex-1 bg-border" />
+      </div>
+      <GoogleButton
+        clientId={clientId}
+        onCredential={(credential) => {
+          setError(null)
+          signInWithGoogle(credential).catch((reason) => setError(errorCode(reason)))
+        }}
+      />
+      {error ? (
+        <Alert variant="destructive">
+          <CircleAlertIcon aria-hidden />
+          <AlertDescription>{errorText(error, i18n)}</AlertDescription>
+        </Alert>
+      ) : null}
+      <p className="text-center text-sm text-muted-foreground">
+        {tr(
+          "Google арқылы кірсеңіз, аты-жөніңіз бен email-іңіздің сақталуына келісесіз.",
+          "Входя через Google, вы соглашаетесь на хранение имени и адреса почты.",
+          "By continuing with Google you agree that your name and e-mail are stored."
+        )}{" "}
+        <a href="/privacy" target="_blank" rel="noopener" className="font-medium text-primary underline underline-offset-4">
+          {tr("Құпиялылық саясаты", "Политика конфиденциальности", "Privacy policy")}
+        </a>
+      </p>
+    </div>
+  )
+}
+
 /** Sign in and sign up share the typed e-mail and password, so switching does not lose them. */
 export function AuthCard({ mode, onMode, notice }: { mode: AuthMode; onMode: (mode: AuthMode) => void; notice: string | null }) {
   const { tr } = useI18n()
+  const { googleClientId } = useAccount()
   const [values, setValues] = useState<Values>({ email: "", password: "", firstName: "", lastName: "", consent: false })
   const props = { values, notice, onChange: (patch: Partial<Values>) => setValues((current) => ({ ...current, ...patch })) }
   return (
@@ -188,6 +229,7 @@ export function AuthCard({ mode, onMode, notice }: { mode: AuthMode; onMode: (mo
             <AuthForm mode="register" {...props} notice={null} />
           </TabsContent>
         </Tabs>
+        {googleClientId ? <GoogleSignIn clientId={googleClientId} /> : null}
       </CardContent>
     </Card>
   )

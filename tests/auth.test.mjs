@@ -7,7 +7,7 @@ import {accountRoute,cleanEmail,passwordError,cleanProfile} from '../worker/auth
 // Minimal D1 look-alike over SQLite, running the real migration.
 function makeDb(){
   const sql=new DatabaseSync(':memory:');
-  for(const file of ['0002_users.sql','0003_user_names.sql','0004_user_plans.sql'])for(const s of readFileSync(new URL('../drizzle/'+file,import.meta.url),'utf8').split('--> statement-breakpoint'))sql.exec(s);
+  for(const file of ['0002_users.sql','0003_user_names.sql','0004_user_plans.sql','0005_google_sign_in.sql'])for(const s of readFileSync(new URL('../drizzle/'+file,import.meta.url),'utf8').split('--> statement-breakpoint'))sql.exec(s);
   const prepare=q=>{let args=[];const st={bind(...a){args=a;return st},async first(){return sql.prepare(q).get(...args)??null},async run(){sql.prepare(q).run(...args)}};return st};
   return {sql,prepare,async batch(list){for(const s of list)await s.run()}};
 }
@@ -131,4 +131,65 @@ test('plans: only the owner can write them, only known fields, limited number',a
  const many=Array.from({length:60},(_,i)=>plan('n'+i));
  assert.equal((await post(db,cookie,many)).data.plans.length,60);
  assert.equal((await post(db,cookie,[plan('one-more')])).data.plans.length,60);
+});
+
+// A stand-in for Google: our own key pair signs the tokens.
+const CLIENT='test-client.apps.googleusercontent.com';
+const pairOfKeys=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify']);
+const jwk={...await crypto.subtle.exportKey('jwk',pairOfKeys.publicKey),kid:'k1'};
+const encode=value=>Buffer.from(typeof value==='string'?value:JSON.stringify(value)).toString('base64url');
+async function token(claims={},header={}){
+ const body=encode({alg:'RS256',kid:'k1',...header})+'.'+encode({iss:'https://accounts.google.com',aud:CLIENT,exp:5000,sub:'g-1',email:'aigerim@gmail.com',email_verified:true,given_name:'Айгерім',family_name:'Серік',...claims});
+ return body+'.'+Buffer.from(await crypto.subtle.sign('RSASSA-PKCS1-v1_5',pairOfKeys.privateKey,new TextEncoder().encode(body))).toString('base64url');
+}
+async function google(db,method,path,body,cookie){
+ const req=new Request('https://example.test'+path,{method,headers:{...(cookie?{cookie}:{}),'content-type':'application/json'},body:body?JSON.stringify(body):undefined});
+ return accountRoute(req,db,path,method,read,1000,{clientId:CLIENT,keys:async()=>[jwk]});
+}
+const signInWithGoogle=async(db,claims,extra={consent:true})=>google(db,'POST','/api/auth/google',{credential:await token(claims),...extra});
+
+test('Google sign-in creates an account once and finds it again by Google id',async()=>{
+ const db=makeDb();
+ assert.equal((await signInWithGoogle(db,{},{})).data.error,'consent');
+ const first=await signInWithGoogle(db,{});
+ assert.equal(first.status,200);
+ assert.deepEqual([first.data.user.username,first.data.user.firstName,first.data.user.hasPassword],['aigerim@gmail.com','Айгерім',false]);
+ assert.equal((await signInWithGoogle(db,{email:'renamed@gmail.com'})).data.user.username,'aigerim@gmail.com');
+ assert.equal(db.sql.prepare('SELECT COUNT(*) c FROM users').get().c,1);
+ assert.equal((await google(db,'POST','/api/auth/login',{username:'aigerim@gmail.com',password:''})).status,401,'there is no password to guess');
+});
+
+test('a forged, foreign or expired Google token is refused',async()=>{
+ const db=makeDb();
+ const good=await token();
+ const bad=[await token({aud:'someone-else'}),await token({exp:1}),await token({iss:'https://evil.example'}),await token({email_verified:false}),await token({},{alg:'none'}),await token({},{kid:'other'}),good.slice(0,-6)+'AAAAAA','not.a.token',undefined];
+ for(const credential of bad)assert.equal((await google(db,'POST','/api/auth/google',{credential,consent:true})).status,401,String(credential).slice(0,30));
+ assert.equal(db.sql.prepare('SELECT COUNT(*) c FROM users').get().c,0);
+});
+
+test('Gmail takes over a password account and locks out whoever set the password',async()=>{
+ const db=makeDb();
+ const earlier=pair((await call(db,'POST','/api/auth/register',{body:{...creds,email:'aigerim@gmail.com'},now:1000})).cookie);
+ const linked=await signInWithGoogle(db,{});
+ assert.equal(linked.status,200);
+ assert.equal((await google(db,'GET','/api/account',undefined,earlier)).data.user,null);
+ assert.equal((await call(db,'POST','/api/auth/login',{body:{username:'aigerim@gmail.com',password:creds.password},now:1000})).status,401);
+ assert.equal(db.sql.prepare('SELECT COUNT(*) c FROM users').get().c,1);
+});
+
+test('an address Google does not run keeps its password account',async()=>{
+ const db=makeDb();
+ await call(db,'POST','/api/auth/register',{body:{...creds,email:'aigerim@mail.kz'},now:1000});
+ assert.equal((await signInWithGoogle(db,{email:'aigerim@mail.kz'})).data.error,'password-account');
+ assert.equal((await call(db,'POST','/api/auth/login',{body:{username:'aigerim@mail.kz',password:creds.password},now:1000})).status,200);
+});
+
+test('a Google account is deleted only after signing in with the same Google account',async()=>{
+ const db=makeDb();
+ const cookie=pair((await signInWithGoogle(db,{})).cookie);
+ assert.equal((await google(db,'DELETE','/api/account',{password:''},cookie)).status,401);
+ assert.equal((await google(db,'DELETE','/api/account',{credential:await token({sub:'g-2'})},cookie)).status,401);
+ assert.equal((await google(db,'PUT','/api/account/password',{credential:await token(),newPassword:'long-password-9'},cookie)).status,401);
+ assert.equal((await google(db,'DELETE','/api/account',{credential:await token()},cookie)).status,200);
+ assert.equal(db.sql.prepare('SELECT COUNT(*) c FROM users').get().c,0);
 });

@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { toast } from "sonner"
 import { PasswordField, useFocusInvalid } from "@/components/account/fields"
+import { GoogleButton } from "@/components/account/google-button"
 import { errorCode, errorText } from "@/components/account/messages"
 import {
   AlertDialog,
@@ -14,7 +15,7 @@ import {
 } from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
-import { deleteAccount } from "@/lib/account"
+import { deleteAccount, useAccount } from "@/lib/account"
 import { useI18n } from "@/lib/i18n"
 
 export function DeleteAccount({ onDeleted, onSession }: { onDeleted: () => void; onSession: () => void }) {
@@ -26,13 +27,16 @@ export function DeleteAccount({ onDeleted, onSession }: { onDeleted: () => void;
   const [failures, setFailures] = useState(0)
   const [busy, setBusy] = useState(false)
   const form = useFocusInvalid(failures)
+  const { user, googleClientId } = useAccount()
+  // A Google account has no password to type: signing in with Google again is the confirmation.
+  const withGoogle = !!user && !user.hasPassword && !!googleClientId
 
-  async function submit() {
+  async function submit(proof: { password: string } | { credential: string } = { password }) {
     if (busy) return
     setBusy(true)
     setError(null)
     try {
-      await deleteAccount(password)
+      await deleteAccount(proof)
       toast.success(tr("Тіркелгі мен деректер жойылды.", "Аккаунт и данные удалены.", "Account and data deleted."))
       onDeleted()
     } catch (reason) {
@@ -77,7 +81,7 @@ export function DeleteAccount({ onDeleted, onSession }: { onDeleted: () => void;
             className="contents"
             onSubmit={(event) => {
               event.preventDefault()
-              void submit()
+              if (!withGoogle) void submit()
             }}
           >
             <AlertDialogHeader>
@@ -92,21 +96,37 @@ export function DeleteAccount({ onDeleted, onSession }: { onDeleted: () => void;
                 )}
               </AlertDialogDescription>
             </AlertDialogHeader>
-            <PasswordField
-              label={tr("Растау үшін пароль", "Пароль для подтверждения", "Password to confirm")}
-              value={password}
-              onChange={setPassword}
-              autoComplete="current-password"
-              error={error ? errorText(error, i18n) : undefined}
-            />
+            {withGoogle ? (
+              <div className="flex flex-col gap-2">
+                <p className="text-sm">
+                  {tr(
+                    "Растау үшін Google арқылы қайта кіріңіз. Басқан бойда тіркелгі жойылады.",
+                    "Для подтверждения войдите через Google ещё раз. Аккаунт удалится сразу.",
+                    "To confirm, sign in with Google again. The account is deleted at once."
+                  )}
+                </p>
+                <GoogleButton clientId={googleClientId} onCredential={(credential) => void submit({ credential })} />
+                {error ? <p className="text-sm text-destructive">{errorText(error, i18n)}</p> : null}
+              </div>
+            ) : (
+              <PasswordField
+                label={tr("Растау үшін пароль", "Пароль для подтверждения", "Password to confirm")}
+                value={password}
+                onChange={setPassword}
+                autoComplete="current-password"
+                error={error ? errorText(error, i18n) : undefined}
+              />
+            )}
             <AlertDialogFooter>
               <AlertDialogCancel className="h-11 px-4" disabled={busy}>
                 {tr("Болдырмау", "Отмена", "Cancel")}
               </AlertDialogCancel>
-              <Button type="submit" variant="destructive" className="h-11 px-4" disabled={busy || !password}>
-                {busy ? <Spinner data-icon="inline-start" aria-hidden /> : null}
-                {tr("Біржола жою", "Удалить навсегда", "Delete permanently")}
-              </Button>
+              {withGoogle ? null : (
+                <Button type="submit" variant="destructive" className="h-11 px-4" disabled={busy || !password}>
+                  {busy ? <Spinner data-icon="inline-start" aria-hidden /> : null}
+                  {tr("Біржола жою", "Удалить навсегда", "Delete permanently")}
+                </Button>
+              )}
             </AlertDialogFooter>
           </form>
         </AlertDialogContent>

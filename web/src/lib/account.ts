@@ -4,12 +4,17 @@ import { setPlanOwner, syncPlans } from "@/lib/plans"
 import { createStore } from "@/lib/store"
 
 export type Profile = { income?: number; savings?: number; age?: number; city?: string; marital?: string }
-export type User = { username: string; firstName: string; lastName: string; createdAt: number; profile: Profile }
+export type User = { username: string; hasPassword: boolean; firstName: string; lastName: string; createdAt: number; profile: Profile }
 
-const store = createStore<{ user: User | null; loaded: boolean }>({ user: null, loaded: false })
+// googleClientId stays null until the site owner sets one up; the Google button is hidden without it.
+const store = createStore<{ user: User | null; loaded: boolean; googleClientId: string | null }>({
+  user: null,
+  loaded: false,
+  googleClientId: null,
+})
 export const useAccount = store.use
 
-/** Error codes the server returns: email, password, name, consent, taken, credentials, limit, session, profile:*. */
+/** Error codes the server returns: email, password, name, consent, taken, credentials, google, password-account, limit, session, profile:*. */
 export class AccountError extends Error {}
 
 async function request(path: string, method = "GET", body?: object): Promise<User | null> {
@@ -23,7 +28,8 @@ async function request(path: string, method = "GET", body?: object): Promise<Use
   } catch {
     throw new AccountError("network")
   }
-  const data = (await response.json().catch(() => ({}))) as { user?: User | null; error?: string }
+  const data = (await response.json().catch(() => ({}))) as { user?: User | null; error?: string; googleClientId?: string | null }
+  if (data.googleClientId !== undefined) store.set({ googleClientId: data.googleClientId })
   if (!response.ok) {
     if (data.error === "session") setUser(null)
     throw new AccountError(data.error ?? "network")
@@ -59,6 +65,8 @@ export const loadAccount = () => request("/api/account").then(setUser, () => sto
 export const signIn = (username: string, password: string) => request("/api/auth/login", "POST", { username, password }).then(setUser)
 export const signUp = (values: { email: string; password: string; firstName: string; lastName: string; consent: boolean }) =>
   request("/api/auth/register", "POST", values).then(setUser)
+export const signInWithGoogle = (credential: string) =>
+  request("/api/auth/google", "POST", { credential, consent: true }).then(setUser)
 // Anything still queued is sent first: signing out clears the plans from this browser.
 export const signOut = () =>
   syncPlans()
@@ -68,4 +76,6 @@ export const saveProfile = (values: { firstName: string; lastName: string; profi
   request("/api/account/profile", "PUT", values).then(setUser)
 export const changePassword = (password: string, newPassword: string) =>
   request("/api/account/password", "PUT", { password, newPassword }).then(setUser)
-export const deleteAccount = (password: string) => request("/api/account", "DELETE", { password }).then(() => setUser(null))
+/** Confirmed with the password, or for an account without one with a fresh Google sign-in. */
+export const deleteAccount = (proof: { password: string } | { credential: string }) =>
+  request("/api/account", "DELETE", proof).then(() => setUser(null))
