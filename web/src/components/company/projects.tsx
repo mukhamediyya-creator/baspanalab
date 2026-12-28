@@ -1,6 +1,7 @@
 import { Building2Icon, ExternalLinkIcon, SearchXIcon } from "lucide-react"
 import { useState } from "react"
 import type { CompanyProgram, CompanyProject, CompanyStore } from "@/components/company/types"
+import { WHATSAPP_COLOURS, WhatsAppIcon } from "@/components/company/whatsapp"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
@@ -32,7 +33,7 @@ function Photo({ src, name }: { src: string; name: string }) {
   )
 }
 
-function ProjectCard({ project, onProgram }: { project: CompanyProject; onProgram: (id: string) => void }) {
+function ProjectCard({ project, chat, onProgram }: { project: CompanyProject; chat: string; onProgram: (id: string) => void }) {
   const { tr } = useI18n()
   return (
     <Card className="h-full">
@@ -88,7 +89,14 @@ function ProjectCard({ project, onProgram }: { project: CompanyProject; onProgra
           </p>
         )}
       </CardContent>
-      <CardFooter>
+      <CardFooter className="flex-col gap-2">
+        <Button asChild className={`h-11 w-full ${WHATSAPP_COLOURS}`}>
+          <a href={chat} target="_blank" rel="noopener noreferrer">
+            <WhatsAppIcon className="size-5" />
+            {tr("WhatsApp-та жазу", "Написать в WhatsApp", "Message on WhatsApp")}
+            <span className="sr-only">: {project.name}</span>
+          </a>
+        </Button>
         <Button asChild variant="outline" className="h-11 w-full">
           <a href={project.source} target="_blank" rel="noopener noreferrer">
             {tr("Ресми дереккөз", "Официальный источник", "Official source")}
@@ -142,12 +150,14 @@ export function Projects({
   programs,
   store,
   statusOptions,
+  chatAbout,
   onProgram,
 }: {
   projects: CompanyProject[]
   programs: CompanyProgram[]
   store: CompanyStore
   statusOptions: { planned: string; built: string }
+  chatAbout: (name: string) => string
   onProgram: (id: string) => void
 }) {
   const { tr } = useI18n()
@@ -211,7 +221,7 @@ export function Projects({
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((project) => (
             <li key={project.name}>
-              <ProjectCard project={project} onProgram={onProgram} />
+              <ProjectCard project={project} chat={chatAbout(project.name)} onProgram={onProgram} />
             </li>
           ))}
         </ul>

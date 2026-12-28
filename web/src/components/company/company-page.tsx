@@ -4,6 +4,7 @@ import { CompanySwitch } from "@/components/company/company-switch"
 import { Programs } from "@/components/company/programs"
 import { Projects } from "@/components/company/projects"
 import type { CompanyProgram, CompanyProject, CompanyStore } from "@/components/company/types"
+import { ContactDock, WHATSAPP_COLOURS, WhatsAppIcon, whatsappLink } from "@/components/company/whatsapp"
 import { BrandCard } from "@/components/shared/brand-card"
 import { Page, PageHeader, SectionTitle } from "@/components/shared/page"
 import { Button } from "@/components/ui/button"
@@ -19,6 +20,9 @@ export type Company = {
   logoAlt: string
   site: string
   siteLabel: string
+  /** WhatsApp number as the company's own site links it: digits only. */
+  whatsapp: string
+  phone: string
   contacts: [label: string, value: ReactNode][]
   /** Where the facts come from and what the page is not. */
   notes: [string, string]
@@ -41,6 +45,20 @@ export function CompanyPage({
   const { view } = store.use()
   const targetRef = useRef("")
   const id = `${company.short.toLowerCase()}-offers`
+  const hello = tr(
+    "Сәлеметсіз бе! БаспанаLab сайтынан жазып тұрмын.",
+    "Здравствуйте! Пишу с сайта БаспанаLab.",
+    "Hello! I am writing from the BaspanaLab website."
+  )
+  const chat = whatsappLink(
+    company.whatsapp,
+    `${hello} ${tr("Пәтер бойынша кеңес керек.", "Нужна консультация по квартире.", "I would like advice about a flat.")}`
+  )
+  const chatAbout = (name: string) =>
+    whatsappLink(
+      company.whatsapp,
+      `${hello} ${tr(`«${name}» кешені бойынша кеңес керек.`, `Нужна консультация по ЖК «${name}».`, `I would like advice about ${name}.`)}`
+    )
   const totals = [
     [projects.length, tr("тұрғын үй кешені", "жилых комплексов", "developments")],
     [new Set(projects.map((project) => project.city)).size, tr("қала", "города", "cities")],
@@ -112,6 +130,7 @@ export function CompanyPage({
             programs={programs}
             store={store}
             statusOptions={company.statusOptions}
+            chatAbout={chatAbout}
             onProgram={openProgram}
           />
         </TabsContent>
@@ -129,9 +148,7 @@ export function CompanyPage({
 
       <section className="grid gap-10 pt-20 lg:grid-cols-2 lg:gap-16">
         <div>
-          <SectionTitle
-            title={tr(`${company.short}-мен байланысу`, `Связаться с ${company.short}`, `Contact ${company.short}`)}
-          />
+          <SectionTitle title={tr(`${company.short}-мен байланысу`, `Связаться с ${company.short}`, `Contact ${company.short}`)} />
           <dl className="flex flex-col gap-3">
             {company.contacts.map(([label, value]) => (
               <div key={label} className="grid grid-cols-[7.5rem_minmax(0,1fr)] gap-4">
@@ -140,12 +157,20 @@ export function CompanyPage({
               </div>
             ))}
           </dl>
-          <Button asChild variant="outline" className="mt-6 h-11">
-            <a href={company.site} target="_blank" rel="noopener noreferrer">
-              {tr("Компания сайты", "Сайт компании", "Company website")}
-              <ExternalLinkIcon data-icon="inline-end" />
-            </a>
-          </Button>
+          <div className="mt-6 flex flex-wrap gap-2">
+            <Button asChild className={`h-11 ${WHATSAPP_COLOURS}`}>
+              <a href={chat} target="_blank" rel="noopener noreferrer">
+                <WhatsAppIcon className="size-5" />
+                {tr("WhatsApp-та жазу", "Написать в WhatsApp", "Message on WhatsApp")}
+              </a>
+            </Button>
+            <Button asChild variant="outline" className="h-11">
+              <a href={company.site} target="_blank" rel="noopener noreferrer">
+                {tr("Компания сайты", "Сайт компании", "Company website")}
+                <ExternalLinkIcon data-icon="inline-end" />
+              </a>
+            </Button>
+          </div>
         </div>
         <div>
           <SectionTitle title={tr("Мәліметтер қайдан алынған", "Откуда эти сведения", "Where this information comes from")} />
@@ -156,6 +181,7 @@ export function CompanyPage({
           </div>
         </div>
       </section>
+      <ContactDock company={company.short} chat={chat} phone={company.phone} />
     </Page>
   )
 }

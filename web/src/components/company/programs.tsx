@@ -39,13 +39,7 @@ export function Programs({
         title={tr("Пәтер сатып алу шарттары", "Выгодные условия покупки квартир", "Apartment purchase options")}
         description={intro}
       />
-      <Accordion
-        type="single"
-        collapsible
-        value={open}
-        onValueChange={(next) => store.set({ open: next })}
-        className="rounded-4xl bg-card"
-      >
+      <Accordion type="single" collapsible value={open} onValueChange={(next) => store.set({ open: next })} className="rounded-4xl bg-card">
         {programs.map((program) => {
           const count = projects.filter((project) => project.programIds.includes(program.id)).length
           return (

@@ -16,6 +16,8 @@ export default function Gbg() {
     logoAlt: "GBG, Grand Building Group",
     site: "https://gbg.kz/en",
     siteLabel: "GBG.kz",
+    whatsapp: "77007250725",
+    phone: "tel:725",
     contacts: [
       [
         tr("Сату бөлімі", "Отдел продаж", "Sales"),
