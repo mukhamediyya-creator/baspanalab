@@ -12,6 +12,8 @@ export type CompanyProject = {
   sale?: "active" | "sold"
   /** Marketing labels the company has confirmed, already translated. */
   tags?: string[]
+  /** The page about this development on our own site, where there is one. */
+  page?: string
   city: string
   cityName: string
   address: string

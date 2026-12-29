@@ -20,6 +20,7 @@ const AstanaMap = lazy(() => import("@/pages/astana-map"))
 const Listings = lazy(() => import("@/pages/listings"))
 const Prices = lazy(() => import("@/pages/prices"))
 const Gbg = lazy(() => import("@/pages/gbg"))
+const GbgProject = lazy(() => import("@/pages/gbg-project"))
 const Nak = lazy(() => import("@/pages/nak"))
 const Compare = lazy(() => import("@/pages/compare"))
 const Scenarios = lazy(() => import("@/pages/scenarios"))
@@ -129,6 +130,7 @@ export function App() {
               <Route path="listings" element={<Listings />} />
               <Route path="prices" element={<Prices />} />
               <Route path="gbg" element={<Gbg />} />
+              <Route path="gbg/:slug" element={<GbgProject />} />
               <Route path="nak" element={<Nak />} />
               <Route path="compare" element={<Compare />} />
               <Route path="scenarios" element={<Scenarios />} />

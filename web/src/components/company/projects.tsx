@@ -1,5 +1,6 @@
 import { Building2Icon, CheckIcon, ExternalLinkIcon, ScaleIcon, SearchXIcon } from "lucide-react"
 import { useState } from "react"
+import { Link } from "react-router"
 import { compareKey, toggleCompared, useCompared } from "@/components/company/compare-store"
 import type { CompanyProgram, CompanyProject, CompanyStore } from "@/components/company/types"
 import { WHATSAPP_COLOURS, WhatsAppIcon } from "@/components/company/whatsapp"
@@ -52,10 +53,16 @@ function ProjectCard({
   const compared = picked.includes(key)
   return (
     <Card className="h-full">
-      <Photo src={project.image} name={project.name} />
+      {project.page ? (
+        <Link to={project.page} className="-mt-(--card-spacing) block [&>*]:mt-0">
+          <Photo src={project.image} name={project.name} />
+        </Link>
+      ) : (
+        <Photo src={project.image} name={project.name} />
+      )}
       <CardHeader>
         <CardTitle className={project.sale === "active" ? "text-3xl font-bold" : "text-xl font-semibold"}>
-          <h3>{project.name}</h3>
+          <h3>{project.page ? <Link to={project.page}>{project.name}</Link> : project.name}</h3>
         </CardTitle>
         <CardDescription>
           {project.cityName}, {project.address}
@@ -129,30 +136,40 @@ function ProjectCard({
             : tr("Салыстыруға қосу", "Добавить к сравнению", "Add to comparison")}
           <span className="sr-only">: {project.name}</span>
         </Button>
-        <Button asChild className={`h-11 w-full ${WHATSAPP_COLOURS}`}>
-          <a href={chat} target="_blank" rel="noopener noreferrer">
-            <WhatsAppIcon className="size-5" />
-            {project.sale === "active"
-              ? tr("Пәтер таңдау", "Выбрать квартиру", "Choose a flat")
-              : tr("WhatsApp-та жазу", "Написать в WhatsApp", "Message on WhatsApp")}
-            <span className="sr-only">: {project.name}</span>
-          </a>
-        </Button>
+        {project.page ? (
+          <Button asChild className="h-11 w-full">
+            <Link to={project.page}>
+              {tr("Пәтер таңдау", "Выбрать квартиру", "Choose a flat")}
+              <span className="sr-only">: {project.name}</span>
+            </Link>
+          </Button>
+        ) : null}
         {project.sale === "active" ? (
-          <Button asChild variant="secondary" className="h-11 w-full">
+          <Button asChild className={`h-11 w-full ${WHATSAPP_COLOURS}`}>
             <a href={chat} target="_blank" rel="noopener noreferrer">
               {tr("Брондап үлгеріңіз", "Успеть забронировать", "Book your flat")}
               <span className="sr-only">: {project.name}</span>
             </a>
           </Button>
         ) : null}
-        <Button asChild variant="outline" className="h-11 w-full">
-          <a href={project.source} target="_blank" rel="noopener noreferrer">
-            {tr("Ресми дереккөз", "Официальный источник", "Official source")}
-            <ExternalLinkIcon data-icon="inline-end" />
-            <span className="sr-only">: {project.name}</span>
-          </a>
-        </Button>
+        {project.page ? null : (
+          <Button asChild className={`h-11 w-full ${WHATSAPP_COLOURS}`}>
+            <a href={chat} target="_blank" rel="noopener noreferrer">
+              <WhatsAppIcon className="size-5" />
+              {tr("WhatsApp-та жазу", "Написать в WhatsApp", "Message on WhatsApp")}
+              <span className="sr-only">: {project.name}</span>
+            </a>
+          </Button>
+        )}
+        {project.page ? null : (
+          <Button asChild variant="outline" className="h-11 w-full">
+            <a href={project.source} target="_blank" rel="noopener noreferrer">
+              {tr("Ресми дереккөз", "Официальный источник", "Official source")}
+              <ExternalLinkIcon data-icon="inline-end" />
+              <span className="sr-only">: {project.name}</span>
+            </a>
+          </Button>
+        )}
       </CardFooter>
     </Card>
   )

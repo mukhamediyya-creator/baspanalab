@@ -127,6 +127,12 @@ function tagsOf(name: string, tr: Tr) {
   return [...labels.map((label) => text[label]), ...countdown]
 }
 
+const PAGE: Record<string, string> = {
+  OZAT: "/gbg/ozat",
+  "KÖKJIEK": "/gbg/kokjiek",
+  "SHYRAI RESIDENCE": "/gbg/shyrai-residence",
+}
+
 /** The GBG data in the shape the company page draws. */
 export function gbgProjects(tr: Tr): CompanyProject[] {
   return [...projects].sort((a, b) => saleRank(a) - saleRank(b)).map((project) => {
@@ -137,6 +143,7 @@ export function gbgProjects(tr: Tr): CompanyProject[] {
       image: project.image,
       built: project.built,
       sale: saleOf(project),
+      page: PAGE[project.name],
       tags: saleOf(project) === "active" ? tagsOf(project.name, tr) : [],
       city: project.city,
       cityName: cityName(project.city, tr),
