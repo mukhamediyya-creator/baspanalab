@@ -286,7 +286,7 @@ export function Projects({
       </p>
       {shown.length ? (
         <div className="flex flex-col gap-10">
-          {featured.length ? <ul className="grid gap-6 md:grid-cols-2">{featured.map(card)}</ul> : null}
+          {featured.length ? <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{featured.map(card)}</ul> : null}
           {others.length ? <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{others.map(card)}</ul> : null}
           {sold.length ? (
             <section className="flex flex-col gap-4">
