@@ -10,6 +10,8 @@ export type CompanyProject = {
   built: boolean
   /** Set only where the company's sales are known: on sale now, or sold out. */
   sale?: "active" | "sold"
+  /** Marketing labels the company has confirmed, already translated. */
+  tags?: string[]
   city: string
   cityName: string
   address: string

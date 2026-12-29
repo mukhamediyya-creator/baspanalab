@@ -108,6 +108,25 @@ const saleRank = (project: GbgProject) => {
   return rank < 0 ? ON_SALE.length : rank
 }
 
+/** Urgency labels, each shown only for what GBG sales has confirmed. Example:
+ *  OZAT: { labels: ["lastFlats"], priceRise: "2027-01-15" }. The countdown disappears after that date. */
+type Label = "lastFlats" | "lastFloors" | "bestSeller"
+const CONFIRMED: Record<string, { labels?: Label[]; priceRise?: string }> = {}
+function tagsOf(name: string, tr: Tr) {
+  const { labels = [], priceRise } = CONFIRMED[name] ?? {}
+  const text: Record<Label, string> = {
+    lastFlats: tr("Соңғы пәтерлер", "Последние квартиры", "Last apartments"),
+    lastFloors: tr("Соңғы қабаттар", "Последние этажи", "Last floors"),
+    bestSeller: tr("Сатылым хиті", "Хит продаж", "Best seller"),
+  }
+  const days = priceRise ? Math.ceil((Date.parse(priceRise) - Date.now()) / 86_400_000) : 0
+  const countdown =
+    days > 0
+      ? [tr(`Баға өсуіне ${days} күн қалды`, `До повышения цен дней: ${days}`, `Days until price increase: ${days}`)]
+      : []
+  return [...labels.map((label) => text[label]), ...countdown]
+}
+
 /** The GBG data in the shape the company page draws. */
 export function gbgProjects(tr: Tr): CompanyProject[] {
   return [...projects].sort((a, b) => saleRank(a) - saleRank(b)).map((project) => {
@@ -118,6 +137,7 @@ export function gbgProjects(tr: Tr): CompanyProject[] {
       image: project.image,
       built: project.built,
       sale: saleOf(project),
+      tags: saleOf(project) === "active" ? tagsOf(project.name, tr) : [],
       city: project.city,
       cityName: cityName(project.city, tr),
       address: facts.address,

@@ -61,7 +61,17 @@ function ProjectCard({
           {project.cityName}, {project.address}
         </CardDescription>
         <div className="flex flex-wrap gap-1.5 pt-1">
-          {project.sale === "active" ? <Badge className="h-6">{tr("Сатылымда", "В продаже", "On sale")}</Badge> : null}
+          {project.sale === "active" ? (
+            <Badge className="h-6 gap-1.5">
+              <span className="size-2 rounded-full bg-current motion-safe:animate-pulse" aria-hidden />
+              {tr("Қазір сатылымда", "Сейчас в продаже", "On sale now")}
+            </Badge>
+          ) : null}
+          {project.tags?.map((tag) => (
+            <Badge key={tag} className="h-6 bg-warning-soft text-warning" variant="secondary">
+              {tag}
+            </Badge>
+          ))}
           <Badge className={project.built ? "h-6 bg-success-soft text-success" : "h-6"} variant="secondary">
             {project.status}
           </Badge>
@@ -128,6 +138,14 @@ function ProjectCard({
             <span className="sr-only">: {project.name}</span>
           </a>
         </Button>
+        {project.sale === "active" ? (
+          <Button asChild variant="secondary" className="h-11 w-full">
+            <a href={chat} target="_blank" rel="noopener noreferrer">
+              {tr("Брондап үлгеріңіз", "Успеть забронировать", "Book your flat")}
+              <span className="sr-only">: {project.name}</span>
+            </a>
+          </Button>
+        ) : null}
         <Button asChild variant="outline" className="h-11 w-full">
           <a href={project.source} target="_blank" rel="noopener noreferrer">
             {tr("Ресми дереккөз", "Официальный источник", "Official source")}
