@@ -1,6 +1,7 @@
 import { ArrowLeftIcon } from "lucide-react"
 import { useState } from "react"
 import { Link, useParams } from "react-router"
+import { DemoViewers } from "@/components/company/demo-viewers"
 import { CONTACTS } from "@/components/company/contacts"
 import { useChat, WHATSAPP_COLOURS, WhatsAppIcon } from "@/components/company/whatsapp"
 import { gbgProjects } from "@/components/gbg/data"
@@ -118,6 +119,7 @@ export default function GbgProject() {
             </Badge>
           ))}
         </div>
+        <DemoViewers />
         <p className="max-w-2xl text-lg text-muted-foreground">{tr(...about.lead)}</p>
         <div className="flex flex-wrap gap-2">{book}</div>
       </div>

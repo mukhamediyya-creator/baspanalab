@@ -1,6 +1,7 @@
 import { Building2Icon, CheckIcon, ExternalLinkIcon, ScaleIcon, SearchXIcon } from "lucide-react"
 import { useState } from "react"
 import { Link } from "react-router"
+import { DemoViewers } from "@/components/company/demo-viewers"
 import { compareKey, toggleCompared, useCompared } from "@/components/company/compare-store"
 import type { CompanyProgram, CompanyProject, CompanyStore } from "@/components/company/types"
 import { WHATSAPP_COLOURS, WhatsAppIcon } from "@/components/company/whatsapp"
@@ -88,6 +89,7 @@ function ProjectCard({
         </div>
       </CardHeader>
       <CardContent className="flex flex-1 flex-col gap-4">
+        {project.sale === "active" ? <DemoViewers /> : null}
         <dl className="flex flex-col gap-2">
           {project.rows.map(({ label, value }) => (
             <div key={label} className="flex items-baseline justify-between gap-4">
