@@ -1,12 +1,13 @@
 {
   "checkedAt": "2026-12-28",
   "developer": "GBG",
-  "note": "onSale: the official project page listed apartment layouts with a price per m². portfolio: GBG developments shown on the map without evidence of a current apartment sale.",
+  "note": "onSale: the official project page listed apartment layouts with a price per m². sold: GBG developments that are no longer on sale (site owner, 29.12.2026); kept as a record and left off the map. portfolio: developments shown on the map without evidence of a current apartment sale.",
   "onSale": [
-    { "slug": "ozat", "name": "OZAT", "coordinates": [51.149626, 71.342747], "coordinatesUrl": "https://developers.kz/market/zhk-ozat", "address": "ул. Е-127, 1", "district": "Nura", "housingClass": "economy", "completionLabel": "IV кв. 2027" },
-    { "slug": "baqyt", "name": "BAQYT", "coordinates": [51.115929, 71.521103], "coordinatesUrl": "https://developers.kz/market/zhk-mzhk-baqyt", "address": "ул. Ахмет Байтурсынулы, 47стр", "district": "Saraishyk", "housingClass": "business", "completionLabel": "III кв. 2026" }
+    { "slug": "ozat", "name": "OZAT", "coordinates": [51.149626, 71.342747], "coordinatesUrl": "https://developers.kz/market/zhk-ozat", "address": "ул. Е-127, 1", "district": "Nura", "housingClass": "economy", "completionLabel": "IV кв. 2027" }
   ],
-  "portfolio": [
+  "portfolio": [],
+  "sold": [
+    { "slug": "baqyt", "name": "BAQYT", "coordinates": [51.115929, 71.521103], "coordinatesUrl": "https://developers.kz/market/zhk-mzhk-baqyt", "address": "ул. Ахмет Байтурсынулы, 47стр", "district": "Saraishyk", "housingClass": "business", "completionLabel": "III кв. 2026" },
     { "id": "birlik", "name": "BIRLIK", "status": "completed", "coordinates": [51.114879, 71.52076], "coordinatesUrl": "https://developers.kz/market/zhk-mzhk-birlik", "address": "ул. Байтурсынулы, 28/1", "district": "Saraishyk", "housingClass": "business", "url": "https://gbg.kz/en/new-residential/birlik" },
     { "id": "bailyq", "name": "BAILYQ", "status": "completed", "coordinates": [51.115193, 71.524964], "coordinatesUrl": "https://www.kn.kz/zhilye-kompleksy/astana/bailyq", "address": "ул. Байтурсынулы, 32", "district": "Saraishyk", "housingClass": "business", "url": "https://gbg.kz/en/new-residential/bailyq" },
     { "id": "bilim-i", "name": "BILIM I", "status": "completed", "coordinates": [51.112126, 71.509034], "coordinatesUrl": "https://krisha.kz/complex/show/astana/bilim/", "address": "ул. Байтурсынулы, 30", "district": "Saraishyk", "housingClass": "business", "url": "https://gbg.kz/en/new-residential/bilim-i" },

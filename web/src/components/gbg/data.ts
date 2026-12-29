@@ -91,15 +91,25 @@ export function describeProject(project: GbgProject, tr: Tr) {
   }
 }
 
+/** GBG developments on sale, in the order they are shown; all the others are sold out.
+ *  From the site owner, 29.12.2026. */
+const ON_SALE = ["OZAT", "KÖKJIEK", "SHYRAI RESIDENCE"]
+const saleOf = (project: GbgProject) => (ON_SALE.includes(project.name) ? "active" : "sold")
+const saleRank = (project: GbgProject) => {
+  const rank = ON_SALE.indexOf(project.name)
+  return rank < 0 ? ON_SALE.length : rank
+}
+
 /** The GBG data in the shape the company page draws. */
 export function gbgProjects(tr: Tr): CompanyProject[] {
-  return projects.map((project) => {
+  return [...projects].sort((a, b) => saleRank(a) - saleRank(b)).map((project) => {
     const facts = describeProject(project, tr)
     return {
       name: project.name,
       source: project.source,
       image: project.image,
       built: project.built,
+      sale: saleOf(project),
       city: project.city,
       cityName: cityName(project.city, tr),
       address: facts.address,

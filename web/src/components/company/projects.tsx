@@ -54,13 +54,14 @@ function ProjectCard({
     <Card className="h-full">
       <Photo src={project.image} name={project.name} />
       <CardHeader>
-        <CardTitle className="text-xl font-semibold">
+        <CardTitle className={project.sale === "active" ? "text-3xl font-bold" : "text-xl font-semibold"}>
           <h3>{project.name}</h3>
         </CardTitle>
         <CardDescription>
           {project.cityName}, {project.address}
         </CardDescription>
         <div className="flex flex-wrap gap-1.5 pt-1">
+          {project.sale === "active" ? <Badge className="h-6">{tr("Сатылымда", "В продаже", "On sale")}</Badge> : null}
           <Badge className={project.built ? "h-6 bg-success-soft text-success" : "h-6"} variant="secondary">
             {project.status}
           </Badge>
@@ -121,7 +122,9 @@ function ProjectCard({
         <Button asChild className={`h-11 w-full ${WHATSAPP_COLOURS}`}>
           <a href={chat} target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon className="size-5" />
-            {tr("WhatsApp-та жазу", "Написать в WhatsApp", "Message on WhatsApp")}
+            {project.sale === "active"
+              ? tr("Пәтер таңдау", "Выбрать квартиру", "Choose a flat")
+              : tr("WhatsApp-та жазу", "Написать в WhatsApp", "Message on WhatsApp")}
             <span className="sr-only">: {project.name}</span>
           </a>
         </Button>
@@ -133,6 +136,31 @@ function ProjectCard({
           </a>
         </Button>
       </CardFooter>
+    </Card>
+  )
+}
+
+/** A sold-out development stays as history: muted, with no way to buy. */
+function SoldCard({ project }: { project: CompanyProject }) {
+  const { tr } = useI18n()
+  return (
+    <Card className="h-full bg-muted/40">
+      <div className="opacity-60 grayscale">
+        <Photo src={project.image} name={project.name} />
+      </div>
+      <CardHeader>
+        <CardTitle className="text-lg font-semibold text-muted-foreground">
+          <h3>{project.name}</h3>
+        </CardTitle>
+        <CardDescription>
+          {project.cityName}, {project.address}
+        </CardDescription>
+        <div className="pt-1">
+          <Badge variant="outline" className="h-6">
+            {tr("Сатылып кетті", "Продано", "Sold out")}
+          </Badge>
+        </div>
+      </CardHeader>
     </Card>
   )
 }
@@ -200,6 +228,15 @@ export function Projects({
       (!status || (status === "built") === project.built) &&
       (!program || project.programIds.includes(program))
   )
+  const onSale = shown.filter((project) => project.sale !== "sold")
+  const sold = shown.filter((project) => project.sale === "sold")
+  const featured = onSale.filter((project) => project.sale === "active")
+  const others = onSale.filter((project) => project.sale !== "active")
+  const card = (project: CompanyProject) => (
+    <li key={project.name}>
+      <ProjectCard company={company} project={project} chat={chatAbout(project.name)} onProgram={onProgram} />
+    </li>
+  )
   const available = programs.filter((item) => projects.some((project) => project.programIds.includes(item.id)))
   return (
     <div className="flex flex-col gap-6">
@@ -248,13 +285,22 @@ export function Projects({
         {tr("Көрсетілді", "Показано", "Showing")}: {shown.length} / {projects.length}
       </p>
       {shown.length ? (
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {shown.map((project) => (
-            <li key={project.name}>
-              <ProjectCard company={company} project={project} chat={chatAbout(project.name)} onProgram={onProgram} />
-            </li>
-          ))}
-        </ul>
+        <div className="flex flex-col gap-10">
+          {featured.length ? <ul className="grid gap-6 md:grid-cols-2">{featured.map(card)}</ul> : null}
+          {others.length ? <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{others.map(card)}</ul> : null}
+          {sold.length ? (
+            <section className="flex flex-col gap-4">
+              <h2 className="text-xl font-semibold">{tr("Сатылып кеткен кешендер", "Проданные комплексы", "Sold-out developments")}</h2>
+              <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                {sold.map((project) => (
+                  <li key={project.name}>
+                    <SoldCard project={project} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+        </div>
       ) : (
         <Empty>
           <EmptyHeader>

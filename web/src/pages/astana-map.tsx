@@ -62,7 +62,9 @@ function Sources({ data }: { data: Catalog }) {
         <h2 className="text-2xl font-semibold tracking-tight">
           {tr("Картада қандай ЖК көрсетіледі", "Что показано на карте", "What the map shows")}
         </h2>
-        {["scopeHint", "coverage", "portfolioNote", "statusNote", "classNote", "inventoryNote"].map((key) => (
+        {["scopeHint", "coverage", "portfolioNote", "statusNote", "classNote", "inventoryNote"]
+          .filter((key) => key !== "portfolioNote" || projects.some((project) => project.unconfirmed))
+          .map((key) => (
           <p key={key} className="text-muted-foreground">
             {m(key)}
           </p>

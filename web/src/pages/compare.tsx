@@ -22,7 +22,7 @@ export default function Compare() {
   const picked = useCompared()
   const chatAbout = useChat()
   const groups = [
-    { company: "GBG" as const, projects: gbgProjects(tr) },
+    { company: "GBG" as const, projects: gbgProjects(tr).filter((project) => project.sale !== "sold") },
     { company: "NAK" as const, projects: nakProjects(i18n) },
   ]
   const all: Chosen[] = groups.flatMap(({ company, projects }) =>

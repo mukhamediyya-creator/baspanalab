@@ -8,6 +8,8 @@ export type CompanyProject = {
   source: string
   image: string
   built: boolean
+  /** Set only where the company's sales are known: on sale now, or sold out. */
+  sale?: "active" | "sold"
   city: string
   cityName: string
   address: string

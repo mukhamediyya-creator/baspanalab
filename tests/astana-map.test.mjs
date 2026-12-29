@@ -65,13 +65,21 @@ test('primary sale, finishing, statuses and stock labels exist in all three lang
  }
 });
 test('unconfirmed company developments are listed apart and never counted as on sale',()=>{
- assert.ok(data.portfolio.length);
- for(const p of data.portfolio){assert.equal(isPrimarySaleProject(p),false,p.id);assert.equal(isPortfolioProject(p),true,p.id);assert.equal(p.offers.length,0);}
+ const portfolio=[{...data.projects[0],id:'test-portfolio',developer:'GBG',catalogScope:'developer-portfolio',offers:[]}];
+ assert.equal(validateAstanaCatalog({...data,portfolio}).portfolio,portfolio);
+ for(const p of portfolio){assert.equal(isPrimarySaleProject(p),false,p.id);assert.equal(isPortfolioProject(p),true,p.id);assert.equal(p.offers.length,0);}
  assert.ok(data.projects.every(p=>!isPortfolioProject(p)));
- const all=[...data.projects,...data.portfolio];
+ const all=[...data.projects,...portfolio];
  const gbg=filterAstanaProjects(all,filter({query:'GBG'}));
- assert.ok(data.portfolio.every(p=>gbg.includes(p)));
+ assert.ok(portfolio.every(p=>gbg.includes(p)));
  assert.ok(filterAstanaProjects(all,filter({query:'GBG',maxPrice:1e9})).every(p=>!isPortfolioProject(p)));
- assert.throws(()=>validateAstanaCatalog({...data,portfolio:[{...data.portfolio[0],offers:[offer()]}]}));
- assert.throws(()=>validateAstanaCatalog({...data,portfolio:[{...data.portfolio[0],id:data.projects[0].id}]}));
+ assert.throws(()=>validateAstanaCatalog({...data,portfolio:[{...portfolio[0],offers:[offer()]}]}));
+ assert.throws(()=>validateAstanaCatalog({...data,portfolio:[{...portfolio[0],id:data.projects[0].id}]}));
+});
+
+test('sold-out GBG developments are off the map',()=>{
+ const gbg=JSON.parse(readFileSync(new URL('../data/astana-primary-sources/gbg.json',import.meta.url)));
+ const ids=new Set([...data.projects,...data.portfolio].map(p=>p.id));
+ assert.ok(gbg.sold.length);
+ for(const p of gbg.sold)assert.ok(!ids.has('gbg-'+(p.slug??p.id)),p.name);
 });
