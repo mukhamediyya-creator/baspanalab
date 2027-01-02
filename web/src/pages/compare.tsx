@@ -2,6 +2,7 @@ import { CheckIcon, ExternalLinkIcon, XIcon } from "@/components/icons"
 import type { ReactNode } from "react"
 import { Link } from "react-router"
 import { chooseHouse, flatStore, toggleFlat } from "@/components/company/compare-store"
+import { BudgetFlats } from "@/components/company/budget-flats"
 import { OwnChooser } from "@/components/company/own-chooser"
 import { coverOf } from "@/components/gbg/renders"
 import { useHub, type HubProject } from "@/components/hub/catalog"
@@ -307,6 +308,11 @@ function Picker({ projects, collectedAt }: { projects: HubProject[]; collectedAt
   const chosen = shown.some(isOwn) ? shown.filter(isOwn).map((key) => key.split(":")[0]) : house ? [house] : []
   return (
     <>
+      <BudgetFlats houses={companies.flatMap((item) => item.houses)} />
+
+      <h2 className="pt-20 pb-6 text-3xl leading-tight sm:text-4xl">
+        {tr("Пәтерлерді кестемен салыстыру", "Сравнить квартиры в таблице", "Compare flats in a table")}
+      </h2>
       <div className="flex flex-col gap-6">
         <ToggleGroup
           type="single"

@@ -35,3 +35,17 @@ export function flatsOf(projects,developer,houses=2){
   .sort((a,b)=>unit(a,1)[1]-unit(b,1)[1]||(a.id<b.id?-1:1)).slice(0,houses)
   .map(project=>({project,flats:ROOMS.map(rooms=>{const [,price,least,most]=unit(project,rooms);return {key:flatKey(project.id,rooms),project,rooms,price,least,most}})}));
 }
+
+/** What a sum buys in one development: the largest flat it covers, by the lowest published price of each size.
+ *  `flats` come from flatsOf. When the sum is too small, `short` says how much is missing for the cheapest one. */
+export function flatFor(flats,money){
+ const sized=flats.filter(({price,least})=>price>0&&least>0);
+ const cheapest=sized.reduce((low,flat)=>!low||flat.price<low.price?flat:low,null);
+ if(!cheapest)return null;
+ const fits=sized.filter(({price})=>price<=money).map(flat=>{
+  const perMetre=flat.price/flat.least,area=Math.max(flat.least,Math.min(flat.most??flat.least,money/perMetre));
+  return {...flat,perMetre,area,left:Math.max(0,money-area*perMetre)};
+ });
+ if(!fits.length)return {cheapest,short:cheapest.price-money,best:null};
+ return {cheapest,short:0,best:fits.reduce((top,flat)=>flat.area>top.area||(flat.area===top.area&&flat.rooms>top.rooms)?flat:top)};
+}

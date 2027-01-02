@@ -20,12 +20,17 @@ const LAYOUTS=[
   {from:250,rooms:7,rows:[[.36,[['living',1.9],['bedroom',1.1],['bath',.65]]],[.3,[['kitchen',1.3],['dining',1.2],['hall',.7],['bath',.6],['gym',1.1]]],[.34,[['kids',1],['study',1],['guest',1],['kids2',1]]]]},
   {from:330,rooms:8,rows:[[.36,[['living',1.9],['bedroom',1.2],['bath',.7],['play',1]]],[.3,[['kitchen',1.3],['dining',1.2],['hall',.7],['bath',.6],['gym',1.1]]],[.34,[['kids',1],['study',1],['guest',1],['kids2',1]]]]}
 ];
-const layoutFor=area=>LAYOUTS.filter(l=>area>=l.from).pop();
+/** The layout for an area, or for a real flat whose number of rooms is known: then the rooms decide and the area only scales them. */
+const layoutFor=(area,rooms)=>{
+  if(!rooms||(rooms===1&&area<30))return LAYOUTS.filter(l=>area>=l.from).pop();
+  const same=LAYOUTS.filter(l=>l.rooms===Math.min(rooms,8)&&l.rows.length>1);
+  return same.filter(l=>area>=l.from).pop()??same[0];
+};
 export const roomCount=area=>layoutFor(area).rooms;
 
 /** Rooms (their clear floor) and the low partition walls between them, with door gaps. */
-export function floorPlan(area){
-  const {w:W,d:D}=homeSize(area),{rows,from}=layoutFor(area),rooms=[],walls=[],doors=[],half=INNER/2;
+export function floorPlan(area,count){
+  const {w:W,d:D}=homeSize(area),{rows,from}=layoutFor(area,count),rooms=[],walls=[],doors=[],half=INNER/2;
   const total=rows.reduce((n,r)=>n+r[0],0);
   let y=0;
   const edges=rows.map(([share])=>{const y0=y;y+=D*share/total;return [y0,y]});
@@ -151,8 +156,8 @@ function turned(p,side){
 const overlaps=(p,q)=>p.x<q.x+q.w-1e-9&&q.x<p.x+p.w-1e-9&&p.y<q.y+q.d-1e-9&&q.y<p.y+p.d-1e-9;
 
 /** Furnishes every room of the plan; items never overlap each other, the walls or the doorways. */
-export function furniture(area){
-  const plan=floorPlan(area),items=[],grow=Math.min(1,(area-plan.from)/2+.6);
+export function furniture(area,count){
+  const plan=floorPlan(area,count),items=[],grow=count?1:Math.min(1,(area-plan.from)/2+.6);
   for(const room of plan.rooms){
     const taken=[...plan.doors],done=new Set();
     for(const [p,sides] of FURNISH[room.type]){
@@ -176,6 +181,38 @@ export function furniture(area){
     }
   }
   return items;
+}
+
+/** The floor a piece takes, whatever boxes it is made of. */
+export function footprint({boxes}){
+  const x=Math.min(...boxes.map(q=>q.x)),y=Math.min(...boxes.map(q=>q.y));
+  return {x,y,w:Math.max(...boxes.map(q=>q.x+q.w))-x,d:Math.max(...boxes.map(q=>q.y+q.d))-y};
+}
+/** The same piece with its corner at x, y, kept inside the flat. */
+export function movedTo(item,x,y,area){
+  const {w:W,d:D}=homeSize(area),at=footprint(item);
+  const dx=Math.max(0,Math.min(W-at.w,x))-at.x,dy=Math.max(0,Math.min(D-at.d,y))-at.y;
+  return {...item,boxes:item.boxes.map(q=>({...q,x:q.x+dx,y:q.y+dy}))};
+}
+/** Whether a piece can stand where it is: not in a wall, not before a door, not on another piece. */
+export function canStand(item,others,area,count){
+  const at=footprint(item),{w:W,d:D}=homeSize(area),{walls,doors}=floorPlan(area,count);
+  return at.x>=-1e-6&&at.y>=-1e-6&&at.x+at.w<=W+1e-6&&at.y+at.d<=D+1e-6&&![...walls,...doors,...others.map(footprint)].some(q=>overlaps(at,q));
+}
+const STEPS=[];
+for(let i=-15;i<=15;i++)for(let j=-15;j<=15;j++)STEPS.push([i/10,j/10]);
+STEPS.sort((a,b)=>Math.hypot(...a)-Math.hypot(...b));
+/** The piece where it is, or in the nearest free place within a metre and a half; null when there is none. */
+export function settle(item,others,area,count){
+  const at=footprint(item);
+  for(const [dx,dy] of STEPS){const next=movedTo(item,at.x+dx,at.y+dy,area);if(canStand(next,others,area,count))return next}
+  return null;
+}
+/** A quarter turn on the spot, or next to it where there is no room. */
+export function quarterTurn(item,others,area,count){
+  const at=footprint(item);
+  const turn={...item,boxes:item.boxes.map(q=>({...q,x:at.d-(q.y-at.y)-q.d,y:q.x-at.x,w:q.d,d:q.w}))};
+  return settle(movedTo(turn,at.x+(at.w-at.d)/2,at.y+(at.d-at.w)/2,area),others,area,count);
 }
 
 const FLOORS={living:'#e5cda3',main:'#e5cda3',bath:'#eadfc8',kitchen:'#e4e3d2',dining:'#e9e0c9',hall:'#e2d6bd',gym:'#e8dcc4',kids:'#efe0c4',kids2:'#eae0d6',play:'#efe6c2',bedroom:'#e9d9bd'};
@@ -207,13 +244,36 @@ const shade=(hex,k)=>{const n=parseInt(hex.slice(1),16),f=v=>Math.max(0,Math.min
 const smooth=(a,b,v)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t)};
 export const HOME_YAW=2.48;
 
-export function drawHome(ctx,width,height,{area,fit,yaw,pitch=.66,meter=v=>v.toFixed(1)+' m',zalName=''}){
+/** Where a point of the flat is on the picture (P), and which point of the floor is under a point of the picture (floor). */
+export function homeView(width,height,{area,fit,yaw,pitch=.66}){
   const {w:W,d:D}=homeSize(area),big=homeSize(fit),radius=Math.hypot(big.w,big.d)/2+.6;
   const cos=Math.cos(yaw),sin=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),dist=radius*5;
   const scale=Math.min(width/(radius*2.3),height/(radius*2*sp+WALL*1.75));
   const cy=height*.55+WALL*cp*scale*.42;
   const depthOf=(x,y)=>(x-W/2)*sin+(y-D/2)*cos;
   const P=(x,y,z)=>{const px=(x-W/2)*cos-(y-D/2)*sin,py=depthOf(x,y),k=scale*dist/(dist+py*cp-z*sp);return [width/2+px*k,cy-(z*cp+py*sp)*k,k]};
+  const floor=(sx,sy)=>{const v=sy-cy,py=-v*dist/(sp*scale*dist+v*cp),px=(sx-width/2)*(dist+py*cp)/(scale*dist);return [W/2+px*cos+py*sin,D/2-px*sin+py*cos]};
+  return {W,D,cos,sin,cp,scale,depthOf,P,floor};
+}
+/** The piece under a point of the picture, the nearest one if several are in line; -1 when there is none. */
+export function pieceAt(view,items,sx,sy){
+  let found=-1,nearest=Infinity;
+  items.forEach((item,index)=>{
+    for(const q of item.boxes){
+      const z=q.z*item.grow,h=q.h*item.grow,corners=[0,1].flatMap(t=>[[q.x,q.y],[q.x+q.w,q.y],[q.x+q.w,q.y+q.d],[q.x,q.y+q.d]].map(([x,y])=>view.P(x,y,z+h*t)));
+      // Inside the outline of the box: no side of its convex hull has the point on the outer side.
+      const inside=corners.some((a,i)=>corners.some((c,j)=>j>i&&corners.some((e,k)=>k>j&&within([sx,sy],a,c,e))));
+      const away=view.depthOf(q.x+q.w/2,q.y+q.d/2)-z*.5;
+      if(inside&&away<nearest){nearest=away;found=index}
+    }
+  });
+  return found;
+}
+const within=(p,a,b,c)=>{const side=(u,v)=>(v[0]-u[0])*(p[1]-u[1])-(v[1]-u[1])*(p[0]-u[0]),x=side(a,b),y=side(b,c),z=side(c,a);return (x>=0&&y>=0&&z>=0)||(x<=0&&y<=0&&z<=0)};
+
+/** `rooms` fixes the number of rooms; `items` are pieces already moved by hand; `held` is the piece in hand, {index, lifted, free}. */
+export function drawHome(ctx,width,height,{area,fit,yaw,pitch=.66,meter=v=>v.toFixed(1)+' m',zalName='',rooms=0,items:own,held}){
+  const {W,D,cos,sin,cp,scale,depthOf,P}=homeView(width,height,{area,fit,yaw,pitch});
   const poly=(pts,fill,stroke)=>{ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.stroke()}};
   const facing=q=>{let s=0;for(let i=0;i<q.length;i++){const a=q[i],b=q[(i+1)%q.length];s+=a[0]*b[1]-b[0]*a[1]}return s<0};
   const box=({x,y,z=0,w,d,h,color,round,panel,rug},top,light=[.84,.74,.8,.9])=>{
@@ -246,7 +306,7 @@ export function drawHome(ctx,width,height,{area,fit,yaw,pitch=.66,meter=v=>v.toF
   ctx.save();ctx.shadowColor='rgba(60,30,12,.35)';ctx.shadowBlur=36;ctx.shadowOffsetY=18;poly([P(-THICK,-THICK,-.3),P(W+THICK,-THICK,-.3),P(W+THICK,D+THICK,-.3),P(-THICK,D+THICK,-.3)],'#b08a5c');ctx.restore();
   box({x:-THICK,y:-THICK,z:-.3,w:W+2*THICK,d:D+2*THICK,h:.3,color:'#c7a877'});
   poly([P(0,0,0),P(W,0,0),P(W,D,0),P(0,D,0)],'#ecdfc6');
-  const plan=floorPlan(area);
+  const plan=floorPlan(area,rooms);
   for(const r of plan.rooms){const color=FLOORS[r.type];if(color)poly([P(r.x,r.y,0),P(r.x+r.w,r.y,0),P(r.x+r.w,r.y+r.d,0),P(r.x,r.y+r.d,0)],color)}
   // One floor tile is exactly one square metre.
   ctx.strokeStyle='rgba(120,92,48,.34)';
@@ -288,13 +348,16 @@ export function drawHome(ctx,width,height,{area,fit,yaw,pitch=.66,meter=v=>v.toF
   };
   sides.filter(s=>s.up>.02).sort((a,b)=>b.n-a.n).forEach(wall);
   // Partitions, furniture and a person for scale, far to near
-  const items=furniture(area);
-  const things=items.map(item=>{const x=Math.min(...item.boxes.map(q=>q.x)),y=Math.min(...item.boxes.map(q=>q.y));
-    return {...item,x,y,w:Math.max(...item.boxes.map(q=>q.x+q.w))-x,d:Math.max(...item.boxes.map(q=>q.y+q.d))-y}});
-  for(const f of things)poly([P(f.x-.04,f.y-.04,0),P(f.x+f.w+.1,f.y-.04,0),P(f.x+f.w+.1,f.y+f.d+.1,0),P(f.x-.04,f.y+f.d+.1,0)],'rgba(60,45,20,.13)');
+  const things=(own??furniture(area,rooms)).map((item,index)=>({...item,...footprint(item),index}));
+  const mark=(f,grow,color,edge)=>{const pts=[P(f.x-grow,f.y-grow,0),P(f.x+f.w+grow,f.y-grow,0),P(f.x+f.w+grow,f.y+f.d+grow,0),P(f.x-grow,f.y+f.d+grow,0)];ctx.lineWidth=2;poly(pts,color,edge);ctx.lineWidth=1};
+  for(const f of things){
+    if(held?.index===f.index)mark(f,.08,held.free?'rgba(219,161,54,.45)':'rgba(168,37,48,.4)',held.free?'#2b1a0e':'#a82530');
+    else poly([P(f.x-.04,f.y-.04,0),P(f.x+f.w+.1,f.y-.04,0),P(f.x+f.w+.1,f.y+f.d+.1,0),P(f.x-.04,f.y+f.d+.1,0)],'rgba(60,45,20,.13)');
+  }
+  const inHand=held?.lifted?things.find(t=>t.index===held.index):null,standing=things.filter(t=>t!==inHand);
   // The person stands on the first free spot, looking from the entrance side.
   const person={figure:true,x:W*.42,y:Math.max(.2,D-.85),w:.4,d:.4};
-  const blocked=spot=>things.some(t=>overlaps(spot,t))||plan.walls.some(t=>overlaps(spot,t));
+  const blocked=spot=>standing.some(t=>overlaps(spot,t))||plan.walls.some(t=>overlaps(spot,t));
   search:for(let dy=.85;dy<D;dy+=.35)for(const dx of [.42,.5,.34,.6,.26,.7,.16]){
     const spot={x:W*dx,y:Math.max(.2,D-dy),w:.4,d:.4};
     if(!blocked(spot)){Object.assign(person,spot);break search}
@@ -303,11 +366,14 @@ export function drawHome(ctx,width,height,{area,fit,yaw,pitch=.66,meter=v=>v.toF
     ctx.fillStyle='rgba(60,45,20,.2)';ctx.beginPath();ctx.ellipse(fx,fy,.3*k,.17*k,0,0,7);ctx.fill();
     limb(.1,.8,.2,'#5a3320');limb(.85,1.25,.32,'#e08a2e');const h=up(1.6);ctx.fillStyle='#7a4a2c';ctx.beginPath();ctx.arc(h[0],h[1],.135*k,0,7);ctx.fill();ctx.lineWidth=1;ctx.lineCap='butt'};
   const partitions=plan.walls.map(q=>({...q,partition:true}));
-  paintOrder([...things,...partitions,person],sin,cos,depthOf).forEach(t=>{
+  const show=(t,up=0)=>paintOrder(t.boxes,sin,cos,depthOf).forEach(q=>box({...q,z:q.z*t.grow+up,h:q.h*t.grow}));
+  paintOrder([...standing,...partitions,person],sin,cos,depthOf).forEach(t=>{
     if(t.figure)return figure();
     if(t.partition)return box({...t,z:0,h:LOW,color:'#f3f0e6'},'#2b1a0e',[.95,.86,.9,.97]);
-    paintOrder(t.boxes,sin,cos,depthOf).forEach(q=>box({...q,z:q.z*t.grow,h:q.h*t.grow}));
+    show(t);
   });
+  // The piece in hand hangs a little above the floor and in front of everything, so it is never lost behind a wall.
+  if(inHand){ctx.save();ctx.globalAlpha=.92;show(inHand,.18);ctx.restore()}
   sides.filter(s=>s.up<=.02).forEach(wall);
   // Side lengths along the two near edges
   ctx.font='700 13px "Golos Text",system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
