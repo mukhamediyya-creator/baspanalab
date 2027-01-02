@@ -1,10 +1,10 @@
-import { BookmarkIcon, MapPinIcon, UserRoundIcon } from "lucide-react"
 import { useNavigate } from "react-router"
 import { CompanyLogo } from "@/components/shared/company"
 import { COMPANIES, HOME, MARKET, TOOLS } from "@/components/shell/nav"
 import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
 import { bankPreset, banks } from "@/core/banks.js"
 import { bankNameById } from "@/core/companies.js"
+import { gbgDetails } from "@/core/gbg-details.js"
 import { mortgageStore, placeStore, type Mortgage } from "@/lib/calc"
 import { useContent } from "@/lib/content"
 import { useI18n } from "@/lib/i18n"
@@ -37,19 +37,28 @@ export default function CommandMenu({ open, onOpenChange }: { open: boolean; onO
               "Nothing found. Try another word."
             )}
           </CommandEmpty>
+          <CommandGroup heading={tr("GBG пәтерлері", "Квартиры GBG", "GBG flats")}>
+            {Object.entries(gbgDetails).map(([slug, { name }]) => (
+              <CommandItem
+                key={slug}
+                value={`${name} GBG пәтер үй кешен квартира дом ЖК flat`}
+                onSelect={run(() => navigate(`/gbg/${slug}`))}
+              >
+                <CompanyLogo name="GBG" size="sm" />
+                {name}
+              </CommandItem>
+            ))}
+          </CommandGroup>
           <CommandGroup heading={tr("Беттер", "Страницы", "Pages")}>
-            {[HOME, ...TOOLS, ...MARKET, ...COMPANIES].map((item) => (
+            {[HOME, ...COMPANIES, ...TOOLS, ...MARKET].map((item) => (
               <CommandItem key={item.to} value={item.label.join(" ")} onSelect={run(() => navigate(item.to))}>
-                <item.icon />
                 {pick(item.label)}
               </CommandItem>
             ))}
             <CommandItem value="Сценарийлерім Мои сценарии Saved plans" onSelect={run(() => navigate("/scenarios"))}>
-              <BookmarkIcon />
               {tr("Сценарийлерім", "Мои сценарии", "Saved plans")}
             </CommandItem>
             <CommandItem value="Жеке кабинет Личный кабинет Account" onSelect={run(() => navigate("/account"))}>
-              <UserRoundIcon />
               {tr("Жеке кабинет", "Личный кабинет", "My account")}
             </CommandItem>
           </CommandGroup>
@@ -79,7 +88,6 @@ export default function CommandMenu({ open, onOpenChange }: { open: boolean; onO
                     navigate("/budget#area")
                   })}
                 >
-                  <MapPinIcon />
                   {translate(row.city)}
                   <span className="ml-auto text-muted-foreground tabular-nums">{compact(row.new_price)} ₸/m²</span>
                 </CommandItem>

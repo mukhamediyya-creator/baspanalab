@@ -18,6 +18,24 @@ export const validMax = (max: number | null) => max === null || (Number.isFinite
 const PROJECT_CITIES: Record<string, string | undefined> = { almaty: "Алматы", astana: ASTANA, kyzylorda: "Қызылорда" }
 export const projectCity = (project: Project) => PROJECT_CITIES[project.city] ?? project.city
 
+const UNKNOWN = "Нақтылау қажет"
+/** Developments outside Astana worth showing: one without a price and without a date tells a visitor nothing.
+ *  Astana has its own full catalogue (hub.json), so its few records here would only contradict it. */
+export const isUseful = (project: Project) =>
+  projectCity(project) !== ASTANA && (project.price !== UNKNOWN || project.completion !== UNKNOWN)
+/** GBG in Almaty: from the project passport, 2.1.2027; prices are not published yet. */
+export const MURAGER: Project = {
+  id: 0,
+  city: "almaty",
+  name: "MURAGER",
+  developer: "GBG",
+  address: "Алатау ауданы, Саин көшесінің батысы, Мөңке би көшесінің солтүстігі",
+  completion: "2027 ж. IV тоқсан",
+  price: UNKNOWN,
+  details: "",
+  source: "/gbg/murager",
+}
+
 /** Records of the catalogue whose developer is unknown or not a company: no logo and no initials for them. */
 export const isCompany = (developer: string) => !/^(Компанияны|Altyn)/.test(developer)
 

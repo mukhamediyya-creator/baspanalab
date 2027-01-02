@@ -1,9 +1,9 @@
-import { SearchIcon, SearchXIcon, XIcon } from "lucide-react"
+import { SearchIcon, XIcon } from "@/components/icons"
 import { useMemo } from "react"
 import { matchesCity, priceOf, pricesStore, validArea, type Market, type PriceSort } from "@/components/prices/state"
 import { SectionTitle } from "@/components/shared/page"
 import { Button } from "@/components/ui/button"
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { Field, FieldLabel } from "@/components/ui/field"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -198,9 +198,6 @@ export function PriceRanking({
       ) : (
         <Empty>
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <SearchXIcon />
-            </EmptyMedia>
             <EmptyTitle>{t("noResults")}</EmptyTitle>
             <EmptyDescription>
               {tr(

@@ -1,20 +1,16 @@
 import * as L from "leaflet"
 import { MarkerClusterGroup } from "leaflet.markercluster"
 import type { Bounds, Development, Status } from "@/components/map/catalog"
-import { PIN_GLYPHS } from "@/components/map/pin"
+import { ATTRIBUTION, pinNode, textNode, TILES } from "@/components/map/pins"
 import { hasMapPoint } from "@/core/astana-map-model.js"
+import { isPromoted } from "@/core/hub.js"
 
 const ASTANA: L.LatLngTuple = [51.13, 71.43]
+/** On a phone the two GBG pins stand at the edges: this centre keeps both of their labels whole. */
+const ASTANA_NARROW: L.LatLngTuple = [51.13, 71.441]
 /** From this zoom every development has its own pin. */
 const SINGLE_PINS = 16
 const LABELS_FROM = 15
-const TILES = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-const ATTRIBUTION =
-  '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors'
-
-/** Left half of a pin: a partly finished development shows both colours. */
-const HALF = '<path class="map-pin-half" d="M17 2.7A14.3 14.3 0 0 0 2.7 17c0 8.9 9.2 16.3 13.5 22.1.2.3.5.4.8.4z"/>'
-
 type Options = {
   center: [number, number] | null
   zoom: number | null
@@ -22,31 +18,13 @@ type Options = {
   onPopup: (id: string | null) => void
   onTiles: (working: boolean) => void
 }
-type Pin = { marker: L.Marker; node: HTMLElement }
-
-// Catalogue values only ever enter the page as text, never as HTML.
-function textNode(tag: string, text: string) {
-  const node = document.createElement(tag)
-  node.textContent = text
-  return node
-}
-function pinNode(project: Development) {
-  const node = document.createElement("span")
-  node.className = "map-pin"
-  const mark: Status = project.unconfirmed ? "unknown" : project.status
-  node.dataset.status = mark
-  node.innerHTML = `<svg viewBox="0 0 34 42" aria-hidden="true"><path class="map-pin-body" d="M17 1.5A15.5 15.5 0 0 1 32.5 17c0 9.4-9.4 16.7-13.9 22.9a2 2 0 0 1-3.2 0C10.9 33.7 1.5 26.4 1.5 17A15.5 15.5 0 0 1 17 1.5z"/>${mark === "mixed" ? HALF : ""}<svg x="8.5" y="8.5" width="17" height="17" viewBox="0 0 24 24"><path class="map-pin-glyph" d="${PIN_GLYPHS[mark]}"/></svg></svg>`
-  const label = document.createElement("span")
-  label.className = "map-pin-label"
-  label.append(textNode("strong", project.name), textNode("span", project.developer))
-  node.append(label)
-  return node
-}
+type Pin = { marker: L.Marker; node: HTMLElement; promoted: boolean }
 
 /** Everything that touches Leaflet. React only calls these methods and listens to the callbacks. */
 export function createEngine(container: HTMLElement, options: Options) {
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches
   const cityZoom = () => (container.clientWidth < 640 ? 11 : 12)
+  const cityCenter = () => (container.clientWidth < 640 ? ASTANA_NARROW : ASTANA)
   const pins = new Map<string, Pin>()
   const statuses = new WeakMap<L.Marker, Status>()
   let clusterLabel = (count: number) => String(count)
@@ -65,7 +43,7 @@ export function createEngine(container: HTMLElement, options: Options) {
     markerZoomAnimation: !calm,
   })
   map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener noreferrer">Leaflet</a>')
-  map.setView(options.center ?? ASTANA, options.zoom ?? cityZoom())
+  map.setView(options.center ?? cityCenter(), options.zoom ?? cityZoom())
   L.tileLayer(TILES, { maxZoom: 19, detectRetina: true, keepBuffer: 4, updateWhenZooming: false, attribution: ATTRIBUTION })
     .on("tileerror", () => {
       if (++failedTiles === 3) options.onTiles(false)
@@ -99,6 +77,8 @@ export function createEngine(container: HTMLElement, options: Options) {
   })
   // The plugin is typed for Leaflet 2 and does not know it is a Leaflet 1 layer.
   map.addLayer(cluster as unknown as L.Layer)
+  // The GBG pins never disappear into a group of others.
+  const pinned = L.layerGroup().addTo(map)
 
   const popupNode = document.createElement("div")
   const popup = L.popup({
@@ -139,7 +119,7 @@ export function createEngine(container: HTMLElement, options: Options) {
     const pin = id ? pins.get(id) : undefined
     if (!pin) return
     pin.node.toggleAttribute("data-active", on)
-    pin.marker.setZIndexOffset(on ? 1000 : 0)
+    pin.marker.setZIndexOffset(on ? 1000 : pin.promoted ? 500 : 0)
   }
 
   return {
@@ -149,14 +129,17 @@ export function createEngine(container: HTMLElement, options: Options) {
     focusPin: (id: string) => pins.get(id)?.marker.getElement()?.focus({ preventScroll: true }),
     setProjects(projects: Development[], text: { pin: (project: Development) => string; cluster: (count: number) => string }) {
       cluster.clearLayers()
+      pinned.clearLayers()
       pins.clear()
       clusterLabel = text.cluster
       for (const project of projects) {
         if (!hasMapPoint(project)) continue
+        const promoted = isPromoted(project)
         const node = pinNode(project)
         const marker = L.marker(project.coordinates as L.LatLngTuple, {
           icon: L.divIcon({ className: "map-pin-box", html: node, iconSize: [34, 42], iconAnchor: [17, 41] }),
           riseOnHover: true,
+          zIndexOffset: promoted ? 500 : 0,
         })
         marker.on("add", () => marker.getElement()?.setAttribute("aria-label", text.pin(project)))
         marker.on("click", () => openPopup(project.id))
@@ -165,13 +148,16 @@ export function createEngine(container: HTMLElement, options: Options) {
           if (key === "Enter" || key === " ") openPopup(project.id)
         })
         statuses.set(marker, project.unconfirmed ? "unknown" : project.status)
-        pins.set(project.id, { marker, node })
+        pins.set(project.id, { marker, node, promoted })
       }
       markActive(active, true)
     },
     setVisible(ids: string[]) {
       cluster.clearLayers()
-      cluster.addLayers(ids.flatMap((id) => pins.get(id)?.marker ?? []))
+      pinned.clearLayers()
+      const shown = ids.flatMap((id) => pins.get(id) ?? [])
+      cluster.addLayers(shown.filter((pin) => !pin.promoted).map((pin) => pin.marker))
+      for (const pin of shown) if (pin.promoted) pinned.addLayer(pin.marker)
     },
     setActive(id: string | null) {
       markActive(active, false)
@@ -202,7 +188,7 @@ export function createEngine(container: HTMLElement, options: Options) {
       const points = ids.flatMap((id) => pins.get(id)?.marker.getLatLng() ?? [])
       if (points.length) map.fitBounds(L.latLngBounds(points), { padding: [48, 48], maxZoom: SINGLE_PINS, animate: !calm })
     },
-    city: () => map.setView(ASTANA, cityZoom(), { animate: !calm }),
+    city: () => map.setView(cityCenter(), cityZoom(), { animate: !calm }),
     zoomIn: () => map.zoomIn(),
     zoomOut: () => map.zoomOut(),
     destroy() {

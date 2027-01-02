@@ -1,4 +1,4 @@
-import { EyeIcon, EyeOffIcon } from "lucide-react"
+import { EyeIcon, EyeOffIcon } from "@/components/icons"
 import { useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from "react"
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"

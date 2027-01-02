@@ -1,16 +1,14 @@
-import { ExternalLinkIcon } from "lucide-react"
+import { ExternalLinkIcon } from "@/components/icons"
 import { useRef, type ReactNode } from "react"
-import { CompanySwitch } from "@/components/company/company-switch"
-import { CompareBar } from "@/components/company/compare-bar"
 import { Programs } from "@/components/company/programs"
 import { Projects } from "@/components/company/projects"
 import type { CompanyProgram, CompanyProject, CompanyStore } from "@/components/company/types"
 import { ContactDock, useChat, WHATSAPP_COLOURS, WhatsAppIcon } from "@/components/company/whatsapp"
-import { BrandCard } from "@/components/shared/brand-card"
 import { Page, PageHeader, SectionTitle } from "@/components/shared/page"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useI18n } from "@/lib/i18n"
+import { cn } from "@/lib/utils"
 
 export type Company = {
   /** Short name, used in headings and element ids. */
@@ -29,6 +27,11 @@ export type Company = {
   notes: [string, string]
   programsIntro: string
   statusOptions: { planned: string; built: string }
+  /** Shown beside the chat button, and below the developments. */
+  action?: ReactNode
+  /** Above the developments. */
+  top?: ReactNode
+  extra?: ReactNode
 }
 
 export function CompanyPage({
@@ -49,12 +52,6 @@ export function CompanyPage({
   const link = useChat()
   const chat = link(company.whatsapp)
   const chatAbout = (name: string) => link(company.whatsapp, name)
-  const totals = [
-    [projects.length, tr("тұрғын үй кешені", "жилых комплексов", "developments")],
-    [new Set(projects.map((project) => project.city)).size, tr("қала", "города", "cities")],
-    [programs.length, tr("сатып алу ұсынысы", "предложений покупки", "purchase offers")],
-  ] as const
-
   function openProgram(program: string) {
     targetRef.current = program
     store.set({ view: "programs", open: program })
@@ -66,50 +63,33 @@ export function CompanyPage({
 
   return (
     <Page>
-      <CompanySwitch />
-      <PageHeader title={company.title} tab={company.short} description={company.description} />
-
-      <BrandCard className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16 lg:p-10">
-        <div className="flex flex-col items-start gap-5">
-          <span className="grid h-20 w-40 place-items-center rounded-3xl bg-white px-5 py-3">
+      <PageHeader
+        title={company.title}
+        tab={company.short}
+        description={company.description}
+        mark={
+          <span className="grid h-20 w-40 place-items-center rounded-lg bg-white px-5 py-3">
             <img src={company.logo} alt={company.logoAlt} className="h-14 w-full object-contain" />
           </span>
-          <div className="flex max-w-xl flex-col gap-2">
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              {tr("Баспана таңдаудың жаңа мүмкіндіктері", "Новые возможности выбора жилья", "Explore your housing options")}
-            </h2>
-            <p className="text-brand-muted">
-              {tr(
-                "Компанияның ресми жобалары бір бетте. Кешенді таңдап, сатып алу тәсілдерін салыстырыңыз.",
-                "Официальные проекты компании на одной странице. Выберите комплекс и сравните способы покупки.",
-                "Explore the company’s developments and compare the available purchase routes."
-              )}
-            </p>
-          </div>
-          <Button asChild variant="secondary" className="h-11">
-            <a href={company.site} target="_blank" rel="noopener noreferrer">
-              {company.siteLabel}
-              <ExternalLinkIcon data-icon="inline-end" />
-            </a>
-          </Button>
-        </div>
-        <dl className="grid grid-cols-3 gap-6 lg:grid-cols-1 lg:gap-5">
-          {totals.map(([value, label]) => (
-            <div key={label} className="flex flex-col-reverse justify-end lg:flex-row-reverse lg:items-baseline lg:gap-3">
-              <dt className="text-sm text-brand-muted lg:text-base">{label}</dt>
-              <dd className="text-4xl font-bold tabular-nums lg:w-14">{value}</dd>
-            </div>
-          ))}
-        </dl>
-      </BrandCard>
+        }
+      >
+        {company.action}
+        <Button asChild variant="outline" size="lg" className="h-12 text-base">
+          <a href={company.site} target="_blank" rel="noopener noreferrer">
+            {company.siteLabel}
+            <ExternalLinkIcon data-icon="inline-end" />
+          </a>
+        </Button>
+      </PageHeader>
 
-      <Tabs id={id} value={view} onValueChange={(next) => store.set({ view: next })} className="gap-8 pt-12">
-        <TabsList className="h-13.5! max-w-full">
-          <TabsTrigger value="projects" className="px-3 sm:px-5">
+      {company.top ?? null}
+      <Tabs id={id} value={view} onValueChange={(next) => store.set({ view: next })} className={cn("gap-8", company.top && "pt-12")}>
+        <TabsList className="h-13! max-w-full">
+          <TabsTrigger value="projects" className="px-2.5 sm:px-5 sm:text-base">
             {tr("Кешендер", "Жилые комплексы", "Developments")}
             <span className="tabular-nums">{projects.length}</span>
           </TabsTrigger>
-          <TabsTrigger value="programs" className="px-3 sm:px-5">
+          <TabsTrigger value="programs" className="px-2.5 sm:px-5 sm:text-base">
             {tr("Сатып алу шарттары", "Условия покупки", "Purchase terms")}
             <span className="tabular-nums">{programs.length}</span>
           </TabsTrigger>
@@ -136,6 +116,8 @@ export function CompanyPage({
           />
         </TabsContent>
       </Tabs>
+
+      {company.extra}
 
       <section className="grid gap-10 pt-20 lg:grid-cols-2 lg:gap-16">
         <div>
@@ -172,7 +154,6 @@ export function CompanyPage({
           </div>
         </div>
       </section>
-      <CompareBar />
       <ContactDock company={company.short} chat={chat} phone={company.phone} />
     </Page>
   )

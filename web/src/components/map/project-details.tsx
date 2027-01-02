@@ -1,5 +1,7 @@
-import { ChevronDownIcon, ExternalLinkIcon, MapPinIcon, TriangleAlertIcon } from "lucide-react"
+import { ChevronDownIcon, ExternalLinkIcon, MapPinIcon, TriangleAlertIcon } from "@/components/icons"
 import { useState } from "react"
+import { Link } from "react-router"
+import { useHub } from "@/components/hub/catalog"
 import type { Development, Offer } from "@/components/map/catalog"
 import { quarterKey } from "@/components/map/catalog"
 import { CompareButton } from "@/components/map/compare"
@@ -10,6 +12,7 @@ import { Button } from "@/components/ui/button"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { classText } from "@/core/astana-map-i18n.js"
 import { hasMapPoint, safeSourceUrl } from "@/core/astana-map-model.js"
+import { pageOf } from "@/core/hub.js"
 
 const OFFERS_SHOWN = 4
 const linkStyle = "inline-flex items-center gap-1.5 font-medium text-primary underline-offset-4 hover:underline"
@@ -66,6 +69,9 @@ export function ProjectDetails({
   const [allOffers, setAllOffers] = useState(false)
   const official = safeSourceUrl(project.officialUrl)
   const site = official ?? safeSourceUrl(project.primarySaleUrl)
+  const { data: hub } = useHub()
+  const listed = hub?.projects.find((item) => item.id === project.id)
+  const page = listed ? pageOf(listed) : null
   const offers = allOffers ? project.offers : project.offers.slice(0, OFFERS_SHOWN)
   const facts: [string, string | null][] = [
     [m("address"), project.address || m("unknownAddress")],
@@ -114,7 +120,7 @@ export function ProjectDetails({
 
       <div className={project.unconfirmed ? "hidden" : "flex flex-col gap-1"}>
         {project.price ? (
-          <p className="text-2xl font-semibold tracking-tight tabular-nums">{text.from(project.price)}</p>
+          <p className="text-2xl font-bold tracking-tight tabular-nums">{text.from(project.price)}</p>
         ) : (
           <p className="text-lg font-semibold">{m("cmpPriceUnknown")}</p>
         )}
@@ -139,6 +145,11 @@ export function ProjectDetails({
             </a>
           </Button>
         ) : null}
+        {project.unconfirmed || !page ? null : (
+          <Button asChild variant="secondary" className="h-11">
+            <Link to={page}>{tr("Кешен беті", "Страница ЖК", "Its page")}</Link>
+          </Button>
+        )}
         {hasMapPoint(project) ? (
           <Button variant="secondary" className="h-11" onClick={() => onShow(project.id)}>
             <MapPinIcon data-icon="inline-start" />

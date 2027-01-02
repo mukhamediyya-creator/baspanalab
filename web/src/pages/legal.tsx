@@ -70,7 +70,7 @@ export default function Legal({ kind }: { kind: "privacy" | "terms" }) {
           <p className="text-sm text-muted-foreground">{legalUpdated[lang]}</p>
           {document.sections.map((section, index) => (
             <section key={ids[index]} id={ids[index]} className="flex flex-col gap-3">
-              <h2 className="text-2xl font-semibold tracking-tight">{section.h[lang]}</h2>
+              <h2 className="text-2xl font-bold tracking-tight">{section.h[lang]}</h2>
               {section.p[lang].map((paragraph) => (
                 <p key={paragraph} className="leading-relaxed">
                   {paragraph}

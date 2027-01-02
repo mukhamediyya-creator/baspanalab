@@ -3,19 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0f3731" />
-    <meta name="description" content="БаспанаLab — Қазақстандағы баспана, ипотека және жинақты жоспарлау құралдары.">
+    <meta name="theme-color" content="#f1e4cc" />
+    <meta name="description" content="БаспанаLab: Қазақстандағы баспана, ипотека және жинақты жоспарлау құралдары.">
     <title>БаспанаLab</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
     <link rel="preload" href="/fonts/GolosText.ttf" as="font" type="font/ttf" crossorigin />
-    <script>
-      // Set the theme before first paint so dark mode does not flash white.
-      try {
-        var theme = localStorage.getItem("baspanaTheme") || "system"
-        if (theme === "dark" || (theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches))
-          document.documentElement.classList.add("dark")
-      } catch (e) {}
-    </script>
   </head>
   <body>
     <div id="root"></div>

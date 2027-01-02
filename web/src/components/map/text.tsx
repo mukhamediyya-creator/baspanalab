@@ -31,12 +31,14 @@ function create(i18n: I18n) {
     statusShort: (value: Status) => status(value).split(",")[0],
     unconfirmed: tr("Сатылымы расталмаған", "Продажи не подтверждены", "Sale not confirmed"),
     /** Construction stage of an unconfirmed development: its finish is not claimed. */
-    stage: (value: Status) =>
-      value === "completed" ? tr("Пайдалануға берілген", "Сдан в эксплуатацию", "Commissioned") : status(value),
-    housingClass: (project: Development) =>
-      project.housingClass === "unknown" && project.registryClass
-        ? `${project.registryClass}, ${m("registryShort")}`
-        : classText(project.housingClass, lang),
+    stage: (value: Status) => (value === "completed" ? tr("Пайдалануға берілген", "Сдан в эксплуатацию", "Commissioned") : status(value)),
+    housingClass: (project: { id: string; housingClass: string; registryClass?: string | null }) =>
+      // GBG calls OZAT "standard class"; the catalogue only knows the nearest word for it.
+      project.id === "gbg-ozat"
+        ? tr("Стандарт", "Стандарт", "Standard")
+        : project.housingClass === "unknown" && project.registryClass
+          ? `${project.registryClass}, ${m("registryShort")}`
+          : classText(project.housingClass, lang),
     classOption: (value: string) => (value.startsWith("registry:") ? `${value.slice(9)}, ${m("registryShort")}` : classText(value, lang)),
     district: (value: string | null) => (value ? districtText(value, lang) : m("unknownDistrict")),
     /** With the word "district", because Almaty is also a city. */
@@ -51,7 +53,7 @@ function create(i18n: I18n) {
         .join(", "),
     from: (price: number) => tr(`${money(price)} бастап`, `от ${money(price)}`, `from ${money(price)}`),
     quarter,
-    completion: ({ quarters }: Development) => {
+    completion: ({ quarters }: Pick<Development, "quarters">) => {
       if (!quarters.length) return null
       const last = quarters[quarters.length - 1]
       return quarters.length === 1 ? quarter(last) : `${quarter(quarters[0])} – ${quarter(last)}`
@@ -95,8 +97,7 @@ export function UnconfirmedBadge() {
 export function StatusBadge({ status }: { status: Status }) {
   const { statusShort } = useMapText()
   return (
-    <Badge variant="secondary" className="h-6 gap-1.5 pl-1">
-      <StatusMark status={status} className="size-4" />
+    <Badge variant="secondary" className="h-6">
       {statusShort(status)}
     </Badge>
   )

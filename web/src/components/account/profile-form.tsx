@@ -1,4 +1,4 @@
-import { CircleAlertIcon, InfoIcon } from "lucide-react"
+import { CircleAlertIcon, InfoIcon } from "@/components/icons"
 import { useId, useState } from "react"
 import { toast } from "sonner"
 import { TextField, useFocusInvalid } from "@/components/account/fields"

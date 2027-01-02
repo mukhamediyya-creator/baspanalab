@@ -1,4 +1,4 @@
-import { LocateFixedIcon, MapIcon, MinusIcon, PlusIcon } from "lucide-react"
+import { LocateFixedIcon, MapIcon, MinusIcon, PlusIcon } from "@/components/icons"
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import { viewStore, type Bounds, type Development } from "@/components/map/catalog"
@@ -179,7 +179,7 @@ export function MapCanvas({ projects, visible, listed, selected, labels, target,
       {engine ? (
         <>
           <div className="absolute top-3 right-3 z-1000 flex gap-2 sm:top-4 sm:right-4">
-            <span className="rounded-4xl bg-card shadow-lg ring-1 ring-foreground/10">
+            <span className="rounded-4xl bg-card shadow-sm ring-1 ring-foreground/10">
               <Button
                 variant="ghost"
                 className="h-11 max-sm:w-11 max-sm:px-0!"
@@ -191,7 +191,7 @@ export function MapCanvas({ projects, visible, listed, selected, labels, target,
                 <span className="max-sm:sr-only">{tr("Табылғанды көрсету", "Показать найденные", "Fit results")}</span>
               </Button>
             </span>
-            <span className="rounded-4xl bg-card shadow-lg ring-1 ring-foreground/10">
+            <span className="rounded-4xl bg-card shadow-sm ring-1 ring-foreground/10">
               <Button variant="ghost" className="h-11" onClick={engine.city}>
                 <MapIcon data-icon="inline-start" />
                 {tr("Бүкіл Астана", "Вся Астана", "All Astana")}
@@ -199,7 +199,7 @@ export function MapCanvas({ projects, visible, listed, selected, labels, target,
               </Button>
             </span>
           </div>
-          <div className="absolute z-1000 flex rounded-4xl bg-card shadow-lg ring-1 ring-foreground/10 max-lg:top-3 max-lg:left-3 max-lg:flex-row-reverse sm:max-lg:top-4 sm:max-lg:left-4 lg:right-4 lg:bottom-10 lg:flex-col">
+          <div className="absolute z-1000 flex rounded-4xl bg-card shadow-sm ring-1 ring-foreground/10 max-lg:top-3 max-lg:left-3 max-lg:flex-row-reverse sm:max-lg:top-4 sm:max-lg:left-4 lg:right-4 lg:bottom-10 lg:flex-col">
             <Button variant="ghost" size="icon" className="size-11" aria-label={m("zoomIn")} onClick={engine.zoomIn}>
               <PlusIcon />
             </Button>
@@ -208,7 +208,7 @@ export function MapCanvas({ projects, visible, listed, selected, labels, target,
             </Button>
           </div>
           {tiles ? null : (
-            <Alert className="absolute inset-x-3 top-18 z-1000 mx-auto w-auto max-w-md shadow-lg">
+            <Alert className="absolute inset-x-3 top-18 z-1000 mx-auto w-auto max-w-md shadow-sm">
               <AlertDescription>{m("tilesError")}</AlertDescription>
             </Alert>
           )}

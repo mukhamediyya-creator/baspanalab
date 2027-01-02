@@ -27,7 +27,7 @@ export function CityDots({ className }: { className?: string }) {
   return (
     <svg
       viewBox={`-3 -3 ${WIDTH + 6} ${HEIGHT + 6}`}
-      preserveAspectRatio="xMaxYMid meet"
+      preserveAspectRatio="xMidYMid meet"
       className={className}
       aria-hidden
       focusable="false"

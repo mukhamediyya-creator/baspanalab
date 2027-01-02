@@ -1,4 +1,4 @@
-import { ChevronsUpDownIcon, SearchIcon, SlidersHorizontalIcon, XIcon } from "lucide-react"
+import { ChevronsUpDownIcon, SearchIcon, SlidersHorizontalIcon, XIcon } from "@/components/icons"
 import { useMemo, useState } from "react"
 import { filterStore, type Development, type MapFilters } from "@/components/map/catalog"
 import { useMapText } from "@/components/map/text"
@@ -13,6 +13,7 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectVa
 import { Sheet, SheetClose, SheetContent, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { Switch } from "@/components/ui/switch"
 import { CONSTRUCTION_STATUSES, HOUSING_CLASSES, normalizeSearch } from "@/core/astana-map-model.js"
+import { PROMOTED } from "@/core/hub.js"
 
 const ALL = "all"
 const set = filterStore.set
@@ -24,7 +25,9 @@ function useOptions(projects: Development[]) {
     const has = (test: (project: Development) => boolean) => projects.some(test)
     const registry = ["I", "II", "III", "IV"].filter((value) => has((project) => project.registryClass?.split(" ")[0] === value))
     return {
-      developers: [...new Set(projects.map((project) => project.developer))].sort((a, b) => a.localeCompare(b, text.lang)),
+      developers: [...new Set(projects.map((project) => project.developer))].sort(
+        (a, b) => Number(b === PROMOTED) - Number(a === PROMOTED) || a.localeCompare(b, text.lang)
+      ),
       statuses: (CONSTRUCTION_STATUSES as Development["status"][])
         .filter((value) => has((project) => project.status === value))
         .map((value) => ({ value, label: text.status(value) })),

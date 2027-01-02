@@ -47,6 +47,7 @@ async function checked(response: Response) {
 
 export const adminRequest = async <T = unknown>(path: string, method: "POST" | "PUT" | "DELETE", data: unknown = {}) =>
   (await checked(await send(path, method, data))).json() as Promise<T>
+export const adminGet = async <T>(path: string) => (await checked(await send(path))).json() as Promise<T>
 /** A plain link cannot carry the owner key, so the file is requested here and handed over as a Blob. */
 export const adminExport = async () => (await checked(await send("/api/admin/export"))).blob()
 

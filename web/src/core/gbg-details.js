@@ -1,4 +1,4 @@
-// Flat layouts, listed prices per m² and photos from the gbg.kz project pages, read on 29.12.2026.
+// Flat layouts and listed prices per m² from the gbg.kz project pages, read on 29.12.2026.
 export const gbgDetails={
  "ozat": {
   "name": "OZAT",
@@ -368,14 +368,6 @@ export const gbgDetails={
     "image": "https://gbg.kz/storage/images/plans/01M4FRJ4X1J7GYT854VS6WQYRZ.webp",
     "price": 395000
    }
-  ],
-  "gallery": [
-   "https://gbg.kz/storage/images/depiction-blocks/gallery/01KZRFJ9ZGEVQ57TJ41D83R4CT.webp",
-   "https://gbg.kz/storage/images/depiction-blocks/gallery/01KZRFJ9ZNZHBP1M0JXWHXG3VG.webp",
-   "https://gbg.kz/storage/images/depiction-blocks/gallery/01KZRFJ9ZRWFZ8WEH4KY336ZYN.webp",
-   "https://gbg.kz/storage/images/depiction-blocks/gallery/01KZRFJ9ZWPY55P0DJ3V6DF6K4.webp",
-   "https://gbg.kz/storage/images/depiction-blocks/gallery/01KZRFJA002ARWG90AXMSACYDK.webp",
-   "https://gbg.kz/storage/images/depiction-blocks/gallery/01KZRFJA0397NE3Z6G833NDC3M.webp"
   ]
  },
  "kokjiek": {
@@ -821,15 +813,12 @@ export const gbgDetails={
     "image": "https://gbg.kz/storage/images/plans/01KDSNV0Y948HXNX28EAXHRRT9.webp",
     "price": 486000
    }
-  ],
-  "gallery": [
-   "https://gbg.kz/storage/images/depiction-blocks/gallery/01KPR46NNFJYA46G5H6A3QPX5J.webp",
-   "https://gbg.kz/storage/images/depiction-blocks/gallery/01KPR46NNHSB2KDJZSWY3GZWRR.webp",
-   "https://gbg.kz/storage/images/depiction-blocks/gallery/01KPR46NNK9C5XVTW2E775526C.webp",
-   "https://gbg.kz/storage/images/depiction-blocks/gallery/01KPR46NNNEQ8BQZBNZ1CRQ3RD.webp",
-   "https://gbg.kz/storage/images/depiction-blocks/gallery/01KPR46NNQ0GP5ZFXH4CRFD0S3.webp",
-   "https://gbg.kz/storage/images/depiction-blocks/gallery/01KPR46NNSD3WQ5PC5MMH25DWT.webp"
   ]
+ },
+ // Layouts and prices are not published yet.
+ "murager": {
+  "name": "MURAGER",
+  "plans": []
  },
  "shyrai-residence": {
   "name": "SHYRAI RESIDENCE",
@@ -1124,10 +1113,6 @@ export const gbgDetails={
     "image": "https://gbg.kz/storage/images/plans/01KDSQ1T4JBDX5724DGWAHCF8J.webp",
     "price": null
    }
-  ],
-  "gallery": [
-   "https://gbg.kz/storage/images/depiction-blocks/01KW1M03RXRNB2RZVDDN1X981Y.webp",
-   "https://gbg.kz/storage/images/depiction-blocks/01KW1M5CB17WRKGMRV1VW6GE27.webp"
   ]
  }
 }

@@ -14,23 +14,28 @@ export function deltaW(p){
   const n=p.years*12,r=p.rate/1200;
   const pay=loan===0?0:r===0?loan/n:loan*r/(1-(1+r)**-n);
   const dm=(1+p.deposit/100)**(1/12)-1,T=p.horizon*12;
-  let fundB=0,fundR=down+cost,debt=loan,shortfall=null;
+  let fundB=0,fundR=down+cost,debt=loan,shortfall=null,paidLoan=0,paidRent=0;
   const rows=[{year:0,buy:down+cost>0?P0*(1-p.salePct/100)-loan:0,rent:fundR}];
   rows[0].buy=P0*(1-p.salePct/100)-loan;
   for(let m=1;m<=T;m++){
     const value=P0*(1+p.priceGrowth/100)**(m/12);
     const rent=p.rent*(1+p.rentGrowth/100)**((m-1)/12);
-    const costB=pay+value*p.upkeepPct/1200;
-    if(shortfall===null&&(p.budget<costB||p.budget<rent))shortfall=m;
-    fundB=fundB*(1+dm)+Math.max(0,p.budget-costB);
-    fundR=fundR*(1+dm)+Math.max(0,p.budget-rent);
-    debt=r===0?debt-pay:debt*(1+r)-pay;
+    const due=m<=n?pay:0; // the loan is repaid after n months
+    const costB=due+value*p.upkeepPct/1200;
+    // No budget given: both spend what the dearer choice costs, so the cheaper one saves the difference.
+    // A fixed budget adds the same sum to both sides, so the difference between them stays the same.
+    const budget=p.budget??Math.max(costB,rent);
+    if(shortfall===null&&(budget<costB||budget<rent))shortfall=m;
+    fundB=fundB*(1+dm)+Math.max(0,budget-costB);
+    fundR=fundR*(1+dm)+Math.max(0,budget-rent);
+    debt=m>=n?0:debt*(1+r)-pay;
+    paidLoan+=due;paidRent+=rent;
     if(m%12===0)rows.push({year:m/12,buy:fundB+value*(1-p.salePct/100)-Math.max(debt,0),rent:fundR});
   }
   const value=P0*(1+p.priceGrowth/100)**p.horizon;
   const equity=value*(1-p.salePct/100)-Math.max(debt,0);
   const buy=fundB+equity,rent=fundR;
-  return {payment:pay,value,debt:Math.max(debt,0),fundB,equity,buy,rent,delta:buy-rent,shortfall,rows};
+  return {payment:pay,value,debt:Math.max(debt,0),fundB,equity,buy,rent,delta:buy-rent,shortfall,paidBuy:down+paidLoan,paidRent,rows};
 }
 function root(f,lo,hi){
   const a=f(lo),b=f(hi);
@@ -40,3 +45,9 @@ function root(f,lo,hi){
 }
 export const breakEvenGrowth=p=>root(x=>deltaW({...p,priceGrowth:x}).delta,-10,40);
 export const breakEvenRate=p=>root(x=>deltaW({...p,rate:x}).delta,0,60);
+/** The rent page and its saved plans: a loan and the rent terms in, what each choice leaves out. */
+export function buyOrRent(loan,rent){
+  const p={...DELTA_DEFAULTS,price:loan.price,downPct:loan.down,rate:loan.rate,years:loan.years,rent:rent.monthly,
+    rentGrowth:rent.growth,priceGrowth:rent.priceGrowth,deposit:rent.deposit,horizon:rent.years,budget:null};
+  return {...deltaW(p),breakEven:breakEvenGrowth(p)};
+}

@@ -1,8 +1,8 @@
-import { ChevronDownIcon, RotateCcwIcon } from "lucide-react"
+import { ChevronDownIcon, RotateCcwIcon } from "@/components/icons"
 import { useMemo } from "react"
 import { BuildingYear } from "@/components/shared/building-year"
-import { Capital } from "@/components/rent/capital"
 import { CompareBars } from "@/components/rent/compare-bars"
+import { GrowthField } from "@/components/rent/growth-field"
 import { useRangeError } from "@/components/rent/range-error"
 import { AnimatedNumber } from "@/components/shared/animated-number"
 import { BankProgramInfo, BankProgramSelect } from "@/components/shared/bank-program"
@@ -15,7 +15,8 @@ import { Button } from "@/components/ui/button"
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import { FieldGroup } from "@/components/ui/field"
-import { mortgage, rentComparison } from "@/core/finance.js"
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { buyOrRent } from "@/core/delta-w.js"
 import { BOUNDS, rentMortgageStore, rentStore, validInputs } from "@/lib/calc"
 import { useI18n } from "@/lib/i18n"
 
@@ -25,15 +26,18 @@ function reset() {
 }
 
 export default function Rent() {
-  const { t, tr, money, years } = useI18n()
+  const { t, tr, number, money, years } = useI18n()
   const rangeError = useRangeError()
   const rent = rentStore.use()
   const loan = rentMortgageStore.use()
   const setLoan = rentMortgageStore.set
   const valid = validInputs("rent", rent) && validInputs("mortgage", loan)
-  const result = useMemo(() => (valid ? { ...rentComparison(loan, rent), loan: mortgage(loan) } : null), [loan, rent, valid])
-  // Rounded first, so the difference always matches the two sums on screen.
-  const difference = result ? Math.round(result.mortgage) - Math.round(result.rent) : NaN
+  const result = useMemo(() => (valid ? buyOrRent(loan, rent) : null), [loan, rent, valid])
+  // An estimate over years: millions with two decimals say as much as it knows.
+  const millions = (value: number) => (Math.abs(value) < 5_000 ? money(0) : `${number(value / 1e6, 2)}\u00a0${tr("млн ₸", "млн ₸", "M ₸")}`)
+  const buyLabel = tr("Сатып алу", "Покупка", "Buy")
+  const rentLabel = tr("Жалдау", "Аренда", "Rent")
+  const perYear = tr("% жылына", "% в год", "% a year")
   const period = years(rent.years)
 
   return (
@@ -46,7 +50,7 @@ export default function Rent() {
         <PageActions page="rent" name={t("rent")} />
       </PageHeader>
 
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div className="flex flex-col gap-6">
           <Card>
             <CardHeader>
@@ -81,7 +85,7 @@ export default function Rent() {
                     label={tr("Жалдау ақысының өсімі", "Рост аренды", "Rent increase")}
                     value={rent.growth}
                     onChange={(growth) => rentStore.set({ growth })}
-                    unit={tr("% жылына", "% в год", "% a year")}
+                    unit={perYear}
                     error={rangeError(rent.growth, BOUNDS.rent.growth)}
                   />
                 </div>
@@ -134,6 +138,36 @@ export default function Rent() {
               <BuildingYear year={loan.builtYear} onChange={(builtYear) => setLoan({ builtYear })} />
             </CardContent>
           </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg">{tr("Жинақ пен баға", "Накопления и цены", "Savings and prices")}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <FieldGroup>
+                <NumberField
+                  label={tr("Депозит кірісі", "Доход по депозиту", "Deposit yield")}
+                  value={rent.deposit}
+                  onChange={(deposit) => rentStore.set({ deposit })}
+                  unit={perYear}
+                  error={rangeError(rent.deposit, BOUNDS.rent.deposit)}
+                />
+                <GrowthField
+                  label={tr("Үй бағасының өсімі", "Рост цены жилья", "Home price growth")}
+                  value={rent.priceGrowth}
+                  onChange={(priceGrowth) => rentStore.set({ priceGrowth })}
+                  unit={perYear}
+                  range={[-10, 40]}
+                  description={tr(
+                    "Баға төмендейді деп ойласаңыз, теріс сан қойыңыз.",
+                    "Если ждёте падения цен, поставьте отрицательное число.",
+                    "If you expect prices to fall, use a negative number."
+                  )}
+                  error={rangeError(rent.priceGrowth, BOUNDS.rent.priceGrowth)}
+                />
+              </FieldGroup>
+            </CardContent>
+          </Card>
         </div>
 
         <div className="flex flex-col gap-6 lg:sticky lg:top-24">
@@ -141,46 +175,48 @@ export default function Rent() {
             {result ? (
               <>
                 <div className="flex flex-col gap-2">
-                  <h2 className="text-xl font-semibold">{t(difference > 0 ? "rentLess" : difference < 0 ? "mortgageLess" : "equal")}</h2>
+                  <h2 className="text-xl font-semibold">{t(result.delta > 0 ? "buyWins" : "rentWins")}</h2>
                   <AnimatedNumber
                     className="text-4xl leading-none font-bold tracking-tight text-lime sm:text-6xl"
-                    value={Math.abs(difference)}
-                    format={money}
+                    value={Math.abs(result.delta)}
+                    format={millions}
                   />
                   <p className="text-brand-muted">
-                    {tr(`${period} ішіндегі төлемдер айырмасы`, `Разница выплат за ${period}`, `Difference in payments over ${period}`)}
+                    {tr(
+                      `${period} өткен соң қолыңызда осынша артық қалады`,
+                      `На столько больше у вас останется через ${period}`,
+                      `This much more is left after ${period}`
+                    )}
                   </p>
                 </div>
                 <CompareBars
                   onBrand
-                  format={money}
+                  format={millions}
                   rows={[
-                    { label: t("rentPaid"), value: result.rent, parts: [{ value: result.rent, className: "bg-chart-2" }] },
                     {
-                      label: t("mortgagePaid"),
-                      value: result.mortgage,
+                      label: tr("Сатып алсаңыз қалады", "Останется, если купить", "Left if you buy"),
+                      value: result.buy,
                       parts: [
-                        { value: result.deposit, className: "bg-brand-foreground" },
-                        { value: result.payments, className: "bg-brand-muted" },
+                        { value: result.equity, className: "bg-brand-foreground" },
+                        { value: result.fundB, className: "bg-brand-muted" },
                       ],
-                      note: tr(
-                        `Бастапқы жарна ${money(result.deposit)}, несие бойынша төлемдер ${money(result.payments)}`,
-                        `Первый взнос ${money(result.deposit)}, выплаты по кредиту ${money(result.payments)}`,
-                        `Down payment ${money(result.deposit)}, loan payments ${money(result.payments)}`
-                      ),
+                    },
+                    {
+                      label: tr("Жалдасаңыз қалады", "Останется, если снимать", "Left if you rent"),
+                      value: result.rent,
+                      parts: [{ value: result.rent, className: "bg-chart-2" }],
                     },
                   ]}
                 />
-                <p className="text-brand-muted">
-                  {tr(
-                    "Бұл тек төленген ақша. Үйдің құны мен қалған қарыз ескерілген есеп: ",
-                    "Это только выплаты. Расчёт с учётом стоимости жилья и остатка долга: ",
-                    "This counts payments only. For the value of the home and the remaining debt, see "
-                  )}
-                  <a href="#capital" className="font-medium text-brand-foreground underline underline-offset-4">
-                    {tr("соңында қай таңдауда көбірек қалады", "какой вариант оставит вам больше", "which choice leaves you with more")}
-                  </a>
-                </p>
+                {result.breakEven === null ? null : (
+                  <p className="text-brand-muted">
+                    {tr(
+                      `Үй жылына ${number(result.breakEven, 1)}%-дан жылдам қымбаттаса, сатып алған тиімді. Сіз ${number(rent.priceGrowth, 1)}% қойдыңыз.`,
+                      `Покупка выгоднее, если жильё дорожает быстрее ${number(result.breakEven, 1)}% в год. У вас стоит ${number(rent.priceGrowth, 1)}%.`,
+                      `Buying wins if homes rise by more than ${number(result.breakEven, 1)}% a year. You have ${number(rent.priceGrowth, 1)}%.`
+                    )}
+                  </p>
+                )}
               </>
             ) : (
               <h2 className="text-xl font-semibold">{t("invalidInputs")}</h2>
@@ -189,32 +225,63 @@ export default function Rent() {
 
           {result ? (
             <>
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-lg">{tr("Бұл қалай шықты", "Из чего это сложилось", "How this adds up")}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <Table className="text-sm sm:text-base">
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead className="pl-0">
+                          <span className="sr-only">{tr("Көрсеткіш", "Показатель", "Figure")}</span>
+                        </TableHead>
+                        <TableHead className="text-right">{buyLabel}</TableHead>
+                        <TableHead className="pr-0 text-right">{rentLabel}</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {[
+                        [
+                          tr("Бірінші айдағы төлем", "Платёж в первый месяц", "First monthly payment"),
+                          money(result.payment),
+                          money(rent.monthly),
+                        ],
+                        [
+                          tr(`${period} ішінде төлейсіз`, `Отдадите за ${period}`, `Paid over ${period}`),
+                          millions(result.paidBuy),
+                          millions(result.paidRent),
+                        ],
+                        [
+                          tr("Үйдің құны, қарызды шегергенде", "Жильё за вычетом долга", "Home less the debt"),
+                          millions(result.equity),
+                          tr("жоқ", "нет", "none"),
+                        ],
+                        [
+                          tr("Депозитте жиналады", "Накопится на депозите", "Saved in the deposit"),
+                          millions(result.fundB),
+                          millions(result.rent),
+                        ],
+                        [tr("Барлығы қалады", "Всего останется", "Left in total"), millions(result.buy), millions(result.rent)],
+                      ].map(([label, buy, renting]) => (
+                        <TableRow key={label} className="last:font-semibold">
+                          <TableCell className="pl-0 whitespace-normal">{label}</TableCell>
+                          <TableCell className="text-right tabular-nums">{buy}</TableCell>
+                          <TableCell className="pr-0 text-right tabular-nums">{renting}</TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </CardContent>
+              </Card>
               <YearChart
-                title={t("cashChart")}
+                title={tr("Жыл сайын қанша қалады", "Сколько останется по годам", "What is left, year by year")}
                 rows={result.rows}
                 series={[
-                  { key: "mortgage", label: t("mortgagePaid") },
-                  { key: "rent", label: t("rentPaid") },
+                  { key: "buy", label: buyLabel },
+                  { key: "rent", label: rentLabel },
                 ]}
               />
-              <section className="flex flex-col gap-4 px-1">
-                <h2 className="text-lg font-semibold">
-                  {tr("Осы ипотека толық мерзімге", "Эта ипотека за весь срок", "This mortgage over its full term")}
-                </h2>
-                <dl className="grid grid-cols-2 gap-x-6 gap-y-5 xl:grid-cols-4">
-                  {[
-                    [t("monthlyPayment"), result.loan.payment],
-                    [t("loanAmount"), result.loan.principal],
-                    [t("interest"), result.loan.interest],
-                    [t("totalCost"), result.loan.total],
-                  ].map(([label, value]) => (
-                    <div key={label} className="flex flex-col gap-0.5">
-                      <dt className="text-sm text-muted-foreground">{label}</dt>
-                      <dd className="font-semibold tabular-nums">{money(value as number)}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </section>
             </>
           ) : null}
           <Collapsible className="px-1">
@@ -231,8 +298,6 @@ export default function Rent() {
           </Collapsible>
         </div>
       </div>
-
-      <Capital />
     </Page>
   )
 }

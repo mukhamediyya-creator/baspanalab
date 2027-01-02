@@ -1,7 +1,10 @@
-import { ArrowLeftIcon, ChevronLeftIcon, ChevronRightIcon, DownloadIcon, MapIcon, XIcon } from "lucide-react"
+import { ArrowLeftIcon, ChevronLeftIcon, ChevronRightIcon, DownloadIcon, MapIcon, XIcon } from "@/components/icons"
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react"
 import "leaflet/dist/leaflet.css"
 import "@/components/map/map.css"
+import { useHub } from "@/components/hub/catalog"
+import { PartnerNote } from "@/components/hub/partner-note"
+import { PromotedRow } from "@/components/hub/promoted"
 import {
   desktopNow,
   filterProjects,
@@ -26,7 +29,8 @@ import { Button } from "@/components/ui/button"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Sheet, SheetClose, SheetContent, SheetTitle } from "@/components/ui/sheet"
 import { Skeleton } from "@/components/ui/skeleton"
-import { catalogCounts, CONSTRUCTION_STATUSES, hasMapPoint, safeSourceUrl } from "@/core/astana-map-model.js"
+import { CONSTRUCTION_STATUSES, hasMapPoint, safeSourceUrl } from "@/core/astana-map-model.js"
+import { isPromoted, promotedFirst } from "@/core/hub.js"
 import { cn } from "@/lib/utils"
 
 const NONE: Development[] = []
@@ -59,19 +63,19 @@ function Sources({ data }: { data: Catalog }) {
   return (
     <section className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
       <div className="flex max-w-2xl flex-col gap-4">
-        <h2 className="text-2xl font-semibold tracking-tight">
+        <h2 className="text-2xl font-bold tracking-tight">
           {tr("Картада қандай ЖК көрсетіледі", "Что показано на карте", "What the map shows")}
         </h2>
         {["scopeHint", "coverage", "portfolioNote", "statusNote", "classNote", "inventoryNote"]
           .filter((key) => key !== "portfolioNote" || data.projects.some((project) => project.unconfirmed))
           .map((key) => (
-          <p key={key} className="text-muted-foreground">
-            {m(key)}
-          </p>
-        ))}
+            <p key={key} className="text-muted-foreground">
+              {m(key)}
+            </p>
+          ))}
       </div>
       <div className="flex flex-col items-start gap-4">
-        <h2 className="text-2xl font-semibold tracking-tight">{m("sources")}</h2>
+        <h2 className="text-2xl font-bold tracking-tight">{m("sources")}</h2>
         <p className="text-muted-foreground">
           {m("checked")}: <time dateTime={data.collectedAt}>{day(data.collectedAt)}</time>
         </p>
@@ -109,6 +113,7 @@ export default function AstanaMap() {
   const text = useMapText()
   const { m, tr, number, lang } = text
   const { data, failed, retry } = useCatalog()
+  const { data: hub } = useHub()
   const filters = filterStore.use()
   const { selected } = viewStore.use()
   const desktop = useDesktop()
@@ -124,17 +129,20 @@ export default function AstanaMap() {
   const { query, developer, status, housingClass, district, maxPrice, inView } = useDeferredValue(filters)
   const matches = useMemo(
     () =>
-      filterProjects(projects, { query, developer, status, housingClass, district, maxPrice }).sort((a, b) =>
-        a.name.localeCompare(b.name, lang)
-      ),
+      promotedFirst(
+        filterProjects(projects, { query, developer, status, housingClass, district, maxPrice }).sort((a, b) =>
+          a.name.localeCompare(b.name, lang)
+        )
+      ) as Development[],
     [projects, query, developer, status, housingClass, district, maxPrice, lang]
   )
   const area = inView ? bounds : null
   const listed = useMemo(() => (area ? filterProjects(matches, { inView: true }, area) : matches), [matches, area])
   // The header counts developments on sale only.
-  const counts = useMemo(() => catalogCounts(projects.filter((project) => !project.unconfirmed)), [projects])
   const chosen = projects.find((project) => project.id === selected) ?? null
   const open = details && chosen !== null
+  // GBG stays on top even when the filters leave none of its developments in the list.
+  const promoted = hub?.projects.find((project) => isPromoted(project) && project.price)
 
   useEffect(() => {
     document.title = `${tr("Астана картасы", "Карта Астаны", "Astana map")} · БаспанаLab`
@@ -196,19 +204,9 @@ export default function AstanaMap() {
   const list = (
     <>
       <header className="flex flex-col gap-4 px-5 pt-5 pb-1">
-        <h1 className="text-xl leading-tight font-semibold tracking-tight sm:text-2xl">{m("title").replace(/\.$/, "")}</h1>
-        {data ? (
-          <dl className="grid grid-cols-[minmax(0,1fr)_auto_auto] gap-4 text-sm">
-            {(["total", "mapped", "developers"] as const).map((key) => (
-              <div key={key} className="flex min-w-0 flex-col-reverse justify-end">
-                <dt className="leading-snug wrap-break-word text-muted-foreground">{m(key)}</dt>
-                <dd className="text-2xl font-semibold tabular-nums">{number(counts[key])}</dd>
-              </div>
-            ))}
-          </dl>
-        ) : null}
+        <h1 className="text-2xl leading-tight">{m("title").replace(/\.$/, "")}</h1>
       </header>
-      <div className="sticky top-0 z-10 bg-card px-5 py-3 max-lg:top-18">
+      <div className="sticky top-0 z-10 bg-card px-5 py-3 max-lg:top-19">
         <SearchAndFilters projects={projects} found={listed.length} desktop={desktop} />
       </div>
       {data ? (
@@ -217,9 +215,11 @@ export default function AstanaMap() {
             <p role="status" className="text-sm font-medium">
               {m("results", { count: number(listed.length), mapped: number(listed.filter(hasMapPoint).length) })}
             </p>
+            <PartnerNote />
             <Legend projects={projects} className="flex-wrap gap-x-4 gap-y-1.5 text-muted-foreground lg:hidden" />
           </div>
           <h2 className="sr-only">{tr("Табылған ЖК", "Найденные ЖК", "Developments found")}</h2>
+          {promoted && !listed.some(isPromoted) ? <PromotedRow project={promoted} /> : null}
           <ProjectList projects={listed} selected={selected} onOpen={openFromList} onShow={showOnMap} />
         </>
       ) : failed ? (
@@ -245,7 +245,7 @@ export default function AstanaMap() {
     <>
       <div
         className={cn(
-          "relative flex flex-col lg:grid lg:h-[calc(100svh-4.5rem-1px)] lg:min-h-140",
+          "relative flex flex-col lg:grid lg:h-[calc(100svh-4.75rem-1px)] lg:min-h-140",
           panel ? "lg:grid-cols-[26rem_minmax(0,1fr)]" : "lg:grid-cols-[minmax(0,1fr)]"
         )}
       >
@@ -253,7 +253,7 @@ export default function AstanaMap() {
           id="map-panel"
           hidden={desktop && !panel}
           aria-label={tr("Табылған ЖК тізімі", "Список найденных ЖК", "List of developments")}
-          className="relative z-10 min-h-0 bg-card max-lg:order-2 max-lg:-mt-7 max-lg:rounded-t-4xl max-lg:pb-4 max-lg:shadow-[0_-8px_24px_rgb(0_0_0/0.12)] lg:border-r"
+          className="relative z-10 min-h-0 bg-card max-lg:order-2 max-lg:-mt-7 max-lg:rounded-t-4xl max-lg:border-t max-lg:pb-4 lg:border-r"
         >
           <div ref={listTop} className="absolute top-0 h-px w-full" aria-hidden />
           <span aria-hidden className="mx-auto mt-3 block h-1.5 w-11 rounded-full bg-border lg:hidden" />
@@ -280,7 +280,7 @@ export default function AstanaMap() {
               <ScrollArea className="min-h-0 flex-1 *:data-[slot=scroll-area-viewport]:[&>div]:block!">
                 <div className="flex flex-col gap-3 px-5 pt-2 pb-4">
                   <Company name={chosen.developer} size="md" className="text-muted-foreground" />
-                  <h2 ref={heading} tabIndex={-1} className="text-2xl leading-tight font-semibold tracking-tight outline-none">
+                  <h2 ref={heading} tabIndex={-1} className="text-2xl leading-tight font-bold tracking-tight outline-none">
                     {chosen.name}
                   </h2>
                 </div>
@@ -290,7 +290,7 @@ export default function AstanaMap() {
           ) : null}
         </aside>
 
-        <div className="relative max-lg:sticky max-lg:top-18 max-lg:order-1 max-lg:h-[54svh] max-lg:min-h-72">
+        <div className="relative max-lg:sticky max-lg:top-19 max-lg:order-1 max-lg:h-[54svh] max-lg:min-h-72">
           <MapCanvas
             projects={projects}
             visible={matches}
@@ -304,7 +304,7 @@ export default function AstanaMap() {
           />
           <Button
             variant="secondary"
-            className="absolute top-1/2 left-0 h-16 w-7 -translate-y-1/2 rounded-l-none bg-card px-0 shadow-lg max-lg:hidden"
+            className="absolute top-1/2 left-0 h-16 w-7 -translate-y-1/2 rounded-l-none bg-card px-0 shadow-sm max-lg:hidden"
             aria-label={m("togglePanel")}
             aria-expanded={panel}
             aria-controls="map-panel"
@@ -315,7 +315,7 @@ export default function AstanaMap() {
           {data ? (
             <Legend
               projects={projects}
-              className="pointer-events-none absolute bottom-4 left-4 flex-col gap-1.5 rounded-3xl bg-card/95 px-4 py-3 shadow-lg ring-1 ring-foreground/10 max-lg:hidden"
+              className="pointer-events-none absolute bottom-4 left-4 flex-col gap-1.5 rounded-3xl bg-card/95 px-4 py-3 shadow-sm ring-1 ring-foreground/10 max-lg:hidden"
             />
           ) : null}
         </div>
@@ -327,7 +327,7 @@ export default function AstanaMap() {
           )}
         >
           {mapHidden && !desktop ? (
-            <Button className="pointer-events-auto h-11 shadow-lg" onClick={backToMap}>
+            <Button className="pointer-events-auto h-11 shadow-sm" onClick={backToMap}>
               <MapIcon data-icon="inline-start" />
               {tr("Картаға оралу", "К карте", "Back to the map")}
             </Button>
@@ -344,7 +344,7 @@ export default function AstanaMap() {
             <div className="flex items-start justify-between gap-4 p-5 pb-4">
               <div className="flex min-w-0 flex-col gap-2">
                 <Company name={chosen.developer} className="text-muted-foreground" />
-                <SheetTitle className="text-2xl leading-tight font-semibold tracking-tight">{chosen.name}</SheetTitle>
+                <SheetTitle className="text-2xl leading-tight font-bold tracking-tight">{chosen.name}</SheetTitle>
               </div>
               <SheetClose asChild>
                 <Button variant="secondary" size="icon-lg" className="size-11 shrink-0" aria-label={m("close")}>

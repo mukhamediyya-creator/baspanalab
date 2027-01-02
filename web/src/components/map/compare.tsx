@@ -1,6 +1,7 @@
-import { CheckIcon, ExternalLinkIcon, MapPinIcon, PlusIcon, ScaleIcon, Trash2Icon, XIcon } from "lucide-react"
+import { CheckIcon, ExternalLinkIcon, MapPinIcon, PlusIcon, Trash2Icon, XIcon } from "@/components/icons"
 import { useState, type CSSProperties, type ReactNode } from "react"
 import { toast } from "sonner"
+import { OwnChooser } from "@/components/company/own-chooser"
 import { COMPARE_LIMIT, compareStore, type Development } from "@/components/map/catalog"
 import { StatusBadge, useMapText } from "@/components/map/text"
 import { AnimatedNumber } from "@/components/shared/animated-number"
@@ -10,6 +11,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
 import { FieldGroup } from "@/components/ui/field"
+import { canCompare, isOwn, sideBySide, toggleChoice } from "@/core/compare.js"
 import { hasMapPoint, safeSourceUrl } from "@/core/astana-map-model.js"
 import { mortgage } from "@/core/finance.js"
 import { cn } from "@/lib/utils"
@@ -22,16 +24,15 @@ export function CompareButton({ id, name, className }: { id: string; name: strin
   const on = compareStore.use().ids.includes(id)
   function toggle() {
     const { ids } = compareStore.get()
-    if (ids.includes(id)) return compareStore.set({ ids: ids.filter((item) => item !== id) })
-    if (ids.length >= COMPARE_LIMIT)
-      return toast.info(
-        tr(
-          "Бірден 3 ЖК-ға дейін салыстыруға болады. Басқасын қосу үшін біреуін алып тастаңыз.",
-          "Сравнить можно до 3 ЖК. Уберите один, чтобы добавить другой.",
-          "You can compare up to 3 developments. Remove one to add another."
-        )
+    const next = toggleChoice(ids, id, COMPARE_LIMIT) as string[]
+    if (next !== ids) return compareStore.set({ ids: next })
+    toast.info(
+      tr(
+        "Бірден 3 ЖК-ға дейін салыстыруға болады. Басқасын қосу үшін біреуін алып тастаңыз.",
+        "Сравнить можно до 3 ЖК. Уберите один, чтобы добавить другой.",
+        "You can compare up to 3 developments. Remove one to add another."
       )
-    compareStore.set({ ids: [...ids, id] })
+    )
   }
   return (
     <Button variant={on ? "default" : "outline"} className={className} aria-pressed={on} onClick={toggle}>
@@ -59,7 +60,7 @@ function ComparisonTable({
 }) {
   const text = useMapText()
   const { m, money, number } = text
-  const { down, rate, years } = compareStore.use()
+  const { ids, down, rate, years } = compareStore.use()
   const valid = within(down, LIMITS.down) && within(rate, LIMITS.rate) && within(years, LIMITS.years)
   const loans = projects.map(({ price }) => (valid && price ? mortgage({ price, down, rate, years }) : null))
   const bestPrice = bestOf(projects.map((project) => project.price))
@@ -136,10 +137,12 @@ function ComparisonTable({
           <div key={project.id} role="columnheader" className="flex min-w-0 flex-col items-start gap-1.5">
             <Company name={project.developer} className="max-w-full text-muted-foreground max-sm:[&>span:last-child]:sr-only" />
             <span className="max-w-full text-base leading-snug font-semibold wrap-break-word">{project.name}</span>
-            <Button variant="ghost" size="sm" className="-ml-3 text-muted-foreground" onClick={() => onRemove(project.id)}>
-              {text.tr("Алып тастау", "Убрать", "Remove")}
-              <span className="sr-only">: {project.name}</span>
-            </Button>
+            {ids.includes(project.id) ? (
+              <Button variant="ghost" size="sm" className="-ml-3 text-muted-foreground" onClick={() => onRemove(project.id)}>
+                {text.tr("Алып тастау", "Убрать", "Remove")}
+                <span className="sr-only">: {project.name}</span>
+              </Button>
+            ) : null}
           </div>
         ))}
       </div>
@@ -203,14 +206,17 @@ function ComparisonTable({
 /** Floating list of the picked developments and the comparison itself. */
 export function CompareTray({ projects, onShow }: { projects: Development[]; onShow: (id: string) => void }) {
   const { m, tr, number } = useMapText()
-  const { ids, down, rate, years } = compareStore.use()
+  const { ids, house, down, rate, years } = compareStore.use()
   const [open, setOpen] = useState(false)
-  const picked = ids.flatMap((id) => projects.find((project) => project.id === id) ?? [])
-  const enough = picked.length > 1
+  const shown = sideBySide(ids, house) as string[]
+  const picked = shown.flatMap((id) => projects.find((project) => project.id === id) ?? [])
+  // Next to anything else the visitor chooses a GBG home, in the dialog.
+  const enough = picked.length > 1 || ids.some((id) => !isOwn(id))
+  const homes = projects.filter((project) => isOwn(project.id)).sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity))
   const remove = (id: string) => {
-    compareStore.set({ ids: ids.filter((item) => item !== id) })
-    // One development leaves nothing to compare.
-    if (picked.length <= 2) setOpen(false)
+    const next = ids.filter((item) => item !== id)
+    compareStore.set({ ids: next })
+    if (!next.some((item) => !isOwn(item)) && next.length < 2) setOpen(false)
   }
 
   if (!picked.length) return null
@@ -226,7 +232,7 @@ export function CompareTray({ projects, onShow }: { projects: Development[]; onS
     <>
       <section
         aria-label={m("cmpTitle")}
-        className="pointer-events-auto flex w-full max-w-xl items-center gap-2 rounded-4xl bg-card p-2 shadow-xl ring-1 ring-foreground/10 lg:w-fit lg:max-w-full"
+        className="pointer-events-auto flex w-full max-w-xl items-center gap-2 rounded-4xl bg-card p-2 shadow-sm ring-1 ring-foreground/10 lg:w-fit lg:max-w-full"
       >
         <Button
           variant="ghost"
@@ -234,24 +240,26 @@ export function CompareTray({ projects, onShow }: { projects: Development[]; onS
           className="size-11 shrink-0 text-muted-foreground"
           aria-label={m("cmpClear")}
           title={m("cmpClear")}
-          onClick={() => compareStore.set({ ids: [] })}
+          onClick={() => compareStore.set({ ids: [], house: null })}
         >
           <Trash2Icon />
         </Button>
         <span className="min-w-0 flex-1 truncate text-sm font-medium sm:hidden">{picked.map((project) => project.name).join(", ")}</span>
         <ul className="flex min-w-0 flex-1 gap-1.5 max-sm:hidden">
           {picked.map((project) => (
-            <li key={project.id} className="flex min-w-0 items-center rounded-3xl bg-muted pl-3">
+            <li key={project.id} className="flex min-h-10 min-w-0 items-center rounded-3xl bg-muted px-3 has-[button]:pr-0">
               <span className="truncate text-sm font-medium">{project.name}</span>
-              <Button
-                variant="ghost"
-                size="icon-lg"
-                className="shrink-0"
-                aria-label={`${m("cmpRemove")}: ${project.name}`}
-                onClick={() => remove(project.id)}
-              >
-                <XIcon />
-              </Button>
+              {ids.includes(project.id) ? (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="size-8 shrink-0"
+                  aria-label={`${m("cmpRemove")}: ${project.name}`}
+                  onClick={() => remove(project.id)}
+                >
+                  <XIcon />
+                </Button>
+              ) : null}
             </li>
           ))}
         </ul>
@@ -260,7 +268,6 @@ export function CompareTray({ projects, onShow }: { projects: Development[]; onS
         </span>
         {enough ? (
           <Button className="h-11 shrink-0" onClick={() => setOpen(true)}>
-            <ScaleIcon data-icon="inline-start" />
             {tr("Салыстыру", "Сравнить", "Compare")}
             <span className="tabular-nums sm:hidden">{picked.length}</span>
           </Button>
@@ -287,38 +294,48 @@ export function CompareTray({ projects, onShow }: { projects: Development[]; onS
             </DialogClose>
           </header>
           <div className="min-h-0 overflow-y-auto overscroll-contain border-t" tabIndex={0} role="region" aria-label={m("cmpTitle")}>
-            <FieldGroup className="grid grid-cols-3 gap-3 bg-muted/60 p-4 sm:gap-6 sm:px-6">
-              <NumberField
-                label={tr("Жарна", "Взнос", "Deposit")}
-                value={down}
-                unit="%"
-                onChange={(next) => compareStore.set({ down: next })}
-                error={error(down, LIMITS.down)}
-              />
-              <NumberField
-                label={tr("Мөлшерлеме", "Ставка", "Rate")}
-                value={rate}
-                unit="%"
-                onChange={(next) => compareStore.set({ rate: next })}
-                error={error(rate, LIMITS.rate)}
-              />
-              <NumberField
-                label={tr("Мерзім", "Срок", "Term")}
-                value={years}
-                unit={tr("жыл", "лет", "years")}
-                onChange={(next) => compareStore.set({ years: next })}
-                error={error(years, LIMITS.years)}
-              />
-            </FieldGroup>
-            <ComparisonTable
-              projects={picked}
-              onRemove={remove}
-              onShow={(id) => {
-                setOpen(false)
-                onShow(id)
-              }}
+            <OwnChooser
+              homes={homes}
+              chosen={shown.filter(isOwn)}
+              onChoose={(id) => compareStore.set({ house: id, ids: ids.filter((item) => !isOwn(item)) })}
+              className="p-4 sm:p-6"
             />
-            <p className="p-4 text-sm text-muted-foreground sm:hidden">{m("cmpNote")}</p>
+            {canCompare(shown) ? (
+              <>
+                <FieldGroup className="grid grid-cols-3 gap-3 bg-muted/60 p-4 sm:gap-6 sm:px-6">
+                  <NumberField
+                    label={tr("Жарна", "Взнос", "Deposit")}
+                    value={down}
+                    unit="%"
+                    onChange={(next) => compareStore.set({ down: next })}
+                    error={error(down, LIMITS.down)}
+                  />
+                  <NumberField
+                    label={tr("Мөлшерлеме", "Ставка", "Rate")}
+                    value={rate}
+                    unit="%"
+                    onChange={(next) => compareStore.set({ rate: next })}
+                    error={error(rate, LIMITS.rate)}
+                  />
+                  <NumberField
+                    label={tr("Мерзім", "Срок", "Term")}
+                    value={years}
+                    unit={tr("жыл", "лет", "years")}
+                    onChange={(next) => compareStore.set({ years: next })}
+                    error={error(years, LIMITS.years)}
+                  />
+                </FieldGroup>
+                <ComparisonTable
+                  projects={picked}
+                  onRemove={remove}
+                  onShow={(id) => {
+                    setOpen(false)
+                    onShow(id)
+                  }}
+                />
+                <p className="p-4 text-sm text-muted-foreground sm:hidden">{m("cmpNote")}</p>
+              </>
+            ) : null}
           </div>
         </DialogContent>
       </Dialog>

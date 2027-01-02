@@ -1,6 +1,4 @@
-import { ArrowRightIcon } from "lucide-react"
-import { useMemo } from "react"
-import { useNavigate } from "react-router"
+import { Link, useNavigate } from "react-router"
 import { AnimatedNumber } from "@/components/shared/animated-number"
 import { Flat3D } from "@/components/shared/flat-3d"
 import { Button } from "@/components/ui/button"
@@ -8,14 +6,9 @@ import { Field, FieldLabel } from "@/components/ui/field"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Slider } from "@/components/ui/slider"
-import { purchasingPower } from "@/core/finance.js"
-import { mortgageStore, placeStore } from "@/lib/calc"
+import { mortgageStore, PAYMENT_LIMITS, paymentStore, placeStore, priceForPayment, usableTerms } from "@/lib/calc"
 import { useContent } from "@/lib/content"
 import { useI18n } from "@/lib/i18n"
-import { createStore } from "@/lib/store"
-
-const paymentStore = createStore({ monthly: 350_000 })
-const LIMITS = { min: 100_000, max: 1_500_000, step: 10_000 }
 
 /** One slider answers the question people come with: what flat does my monthly payment buy? */
 export function AffordableFlat() {
@@ -23,32 +16,31 @@ export function AffordableFlat() {
   const navigate = useNavigate()
   const { monthly } = paymentStore.use()
   const { city, market } = placeStore.use()
-  const terms = mortgageStore.use()
+  const terms = usableTerms(mortgageStore.use())
   const { data, failed } = useContent()
 
-  const down = Number.isFinite(terms.down) && terms.down < 100 ? terms.down : 20
-  const rate = Number.isFinite(terms.rate) ? terms.rate : 15
-  const term = Number.isInteger(terms.years) && terms.years > 0 ? terms.years : 20
+  const { down, rate, years: term } = terms
   const row = data?.prices.find((item) => item.city === city) ?? data?.prices[0]
   const perMetre = row ? (market === "new" ? row.new_price : row.resale_price) : NaN
-  const priceFor = useMemo(
-    () => (payment: number) => purchasingPower({ deposit: 0, monthly: payment, years: term, rate }).principal / (1 - down / 100),
-    [down, rate, term]
-  )
+  const priceFor = (payment: number) => priceForPayment(payment, terms)
   const price = priceFor(monthly)
   const area = price / perMetre
 
   return (
     <div className="grid gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:grid-rows-[1fr_auto] lg:gap-y-8">
       <div className="flex flex-col gap-4 lg:self-end">
-        <h2 className="text-3xl leading-[1.1] font-semibold tracking-tight sm:text-4xl">
-          {tr("Айлық төлеміңізге қандай пәтер келеді?", "Какую квартиру даёт ваш платёж?", "What flat does your monthly payment buy?")}
+        <h2 className="text-3xl leading-[1.08] sm:text-5xl">
+          {tr(
+            "Төлеміңізге қалаңызда қанша метр келеді?",
+            "Сколько метров даёт ваш платёж в вашем городе?",
+            "How much space does your payment buy in your city?"
+          )}
         </h2>
         <p className="max-w-lg text-lg text-muted-foreground">
           {tr(
-            "Айына қанша төлей алатыныңызды көрсетіңіз. Пәтердің ауданы мен бағасы бірден шығады.",
-            "Покажите, сколько можете платить в месяц, и сразу увидите площадь и цену квартиры.",
-            "Set what you can pay each month and see the size and price of the flat at once."
+            "Қаланы таңдап, төлемді жылжытыңыз. Пәтер көз алдыңызда өседі не кішірейеді.",
+            "Выберите город и подвигайте платёж. Квартира вырастет или уменьшится у вас на глазах.",
+            "Choose a city and move the payment. The flat grows or shrinks as you watch."
           )}
         </p>
       </div>
@@ -64,7 +56,7 @@ export function AffordableFlat() {
           <Slider
             className="py-3"
             aria-labelledby="monthly-label"
-            {...LIMITS}
+            {...PAYMENT_LIMITS}
             value={[monthly]}
             onValueChange={([next]) => paymentStore.set({ monthly: next })}
           />
@@ -101,7 +93,9 @@ export function AffordableFlat() {
             }}
           >
             {tr("Толық есебін көру", "Посмотреть полный расчёт", "See the full calculation")}
-            <ArrowRightIcon data-icon="inline-end" />
+          </Button>
+          <Button asChild variant="link" size="lg" className="h-12 px-2 text-base">
+            <Link to="/prices">{tr("20 қаланың бағасы", "Цены в 20 городах", "Prices in 20 cities")}</Link>
           </Button>
         </div>
         <p className="text-sm text-muted-foreground">
@@ -116,8 +110,8 @@ export function AffordableFlat() {
       {row ? (
         <Flat3D
           area={area}
-          fit={Math.max(area, Math.min(priceFor(LIMITS.max) / perMetre, 140))}
-          className="rounded-4xl max-lg:order-2 lg:col-start-2 lg:row-span-2 lg:row-start-1"
+          fit={Math.max(area, Math.min(priceFor(PAYMENT_LIMITS.max) / perMetre, 140))}
+          className="rounded-xl max-lg:order-2 lg:col-start-2 lg:row-span-2 lg:row-start-1"
           canvasClassName="mt-20 h-64 sm:mt-0 sm:h-[28rem] lg:h-full lg:min-h-[36rem]"
           caption={
             <span className="flex flex-col text-foreground">
@@ -135,7 +129,7 @@ export function AffordableFlat() {
           }
         />
       ) : failed ? (
-        <div className="grid min-h-72 place-items-center rounded-4xl bg-stage p-8 text-center text-muted-foreground max-lg:order-2 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        <div className="grid min-h-72 place-items-center rounded-xl bg-stage p-8 text-center text-muted-foreground max-lg:order-2 lg:col-start-2 lg:row-span-2 lg:row-start-1">
           {tr(
             "Қала бағалары жүктелмеді. Бетті қайта жүктеңіз.",
             "Цены по городам не загрузились. Перезагрузите страницу.",
@@ -143,7 +137,7 @@ export function AffordableFlat() {
           )}
         </div>
       ) : (
-        <Skeleton className="min-h-80 rounded-4xl max-lg:order-2 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:min-h-[36rem]" />
+        <Skeleton className="min-h-80 rounded-xl max-lg:order-2 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:min-h-[36rem]" />
       )}
     </div>
   )

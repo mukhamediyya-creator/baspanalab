@@ -1,5 +1,5 @@
 import { useEffect, type RefObject } from "react"
-import { ExternalLinkIcon } from "lucide-react"
+import { ExternalLinkIcon } from "@/components/icons"
 import type { CompanyProgram, CompanyProject, CompanyStore } from "@/components/company/types"
 import { SectionTitle } from "@/components/shared/page"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"

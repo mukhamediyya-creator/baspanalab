@@ -1,4 +1,4 @@
-import { DownloadIcon } from "lucide-react"
+import { DownloadIcon } from "@/components/icons"
 import type { MouseEvent } from "react"
 import { ProgrammeCard, ProgrammeRow } from "@/components/matcher/programme"
 import { STATUSES, type Match, type Status } from "@/components/matcher/types"

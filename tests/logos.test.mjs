@@ -14,5 +14,5 @@ test('every bank in the rules and in the calculator has its logo',()=>{
 });
 test('companies without a file get safe initials',()=>{
   assert.equal(initials('BI Group'),'BI');assert.equal(initials('ТОО Дилан-Куш'),'ДК');
-  assert.equal(companyMark('BI Group'),null);
+  assert.equal(companyMark('ТОО Дилан-Куш'),null);
 });

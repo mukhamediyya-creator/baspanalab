@@ -1,4 +1,4 @@
-import { MessageCircleIcon, PhoneIcon } from "lucide-react"
+import { MessageCircleIcon, PhoneIcon } from "@/components/icons"
 import { useI18n } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
@@ -36,10 +36,10 @@ export const WHATSAPP_COLOURS = "bg-[#0f7a6d] text-white hover:bg-[#0b6157]"
 /** Chat and call, always within reach on a company page. */
 export function ContactDock({ company, chat, phone }: { company: string; chat: string; phone: string }) {
   const { tr } = useI18n()
-  const button = "grid size-13 place-items-center rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring"
+  const button = "grid size-13 place-items-center rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring"
   return (
     <div
-      className="fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-30 flex flex-col gap-2 rounded-full border bg-card p-1.5 shadow-lg"
+      className="fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-30 flex flex-col gap-1.5 rounded-xl border bg-card p-1.5"
       data-print="hide"
     >
       <a

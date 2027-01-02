@@ -1,4 +1,4 @@
-import { CircleAlertIcon } from "lucide-react"
+import { CircleAlertIcon } from "@/components/icons"
 import { useState } from "react"
 import { PasswordField, TextField, useFocusInvalid } from "@/components/account/fields"
 import { errorCode, errorText } from "@/components/account/messages"

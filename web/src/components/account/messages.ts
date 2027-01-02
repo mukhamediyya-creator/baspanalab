@@ -17,7 +17,11 @@ const ERRORS: Record<string, Text> = {
     "Отметьте согласие с политикой конфиденциальности.",
     "Please accept the privacy policy.",
   ],
-  taken: ["Бұл email тіркелген. «Кіру» бөлімін ашыңыз.", "Эта почта уже зарегистрирована. Войдите.", "That e-mail is already registered. Sign in."],
+  taken: [
+    "Бұл email тіркелген. «Кіру» бөлімін ашыңыз.",
+    "Эта почта уже зарегистрирована. Войдите.",
+    "That e-mail is already registered. Sign in.",
+  ],
   credentials: ["Email немесе пароль дұрыс емес.", "Неверная почта или пароль.", "Wrong e-mail or password."],
   limit: ["Әрекет тым көп. Біраздан кейін қайталаңыз.", "Слишком много попыток. Повторите позже.", "Too many attempts. Try again later."],
   session: ["Қайта кіріңіз.", "Войдите заново.", "Please sign in again."],

@@ -1,4 +1,4 @@
-import { ExternalLinkIcon } from "lucide-react"
+import { ExternalLinkIcon } from "@/components/icons"
 import { CompanyLogo } from "@/components/shared/company"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"

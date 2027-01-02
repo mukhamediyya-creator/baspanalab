@@ -1,4 +1,4 @@
-import { Building2Icon, PlusIcon } from "lucide-react"
+import { PlusIcon } from "@/components/icons"
 import { useState } from "react"
 import { toast } from "sonner"
 import { TextField } from "@/components/account/fields"
@@ -6,7 +6,7 @@ import { adminRequest } from "@/components/admin/api"
 import { ConfirmDelete, EditorSheet, RowActions } from "@/components/admin/shared"
 import { SectionTitle } from "@/components/shared/page"
 import { Button } from "@/components/ui/button"
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
+import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { Field, FieldLabel } from "@/components/ui/field"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
@@ -121,9 +121,6 @@ export function AdminProjects({ projects, onChanged }: { projects: Project[]; on
       ) : (
         <Empty>
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <Building2Icon />
-            </EmptyMedia>
             <EmptyTitle>Проектов пока нет</EmptyTitle>
             <EmptyDescription>Добавьте первый, и он появится на странице новостроек.</EmptyDescription>
           </EmptyHeader>

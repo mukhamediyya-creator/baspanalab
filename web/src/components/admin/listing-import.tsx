@@ -1,4 +1,4 @@
-import { ChevronDownIcon, CircleAlertIcon } from "lucide-react"
+import { ChevronDownIcon, CircleAlertIcon } from "@/components/icons"
 import { useRef, useState } from "react"
 import { toast } from "sonner"
 import { adminRequest, errorMessage } from "@/components/admin/api"

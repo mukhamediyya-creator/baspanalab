@@ -3,9 +3,9 @@ import { companyMark, initials } from "@/core/companies.js"
 import { cn } from "@/lib/utils"
 
 const sizes = {
-  sm: ["size-8 rounded-lg p-1 text-[11px]", "h-8 w-20 rounded-lg px-1.5 py-1"],
-  md: ["size-11 rounded-xl p-1.5 text-sm", "h-11 w-28 rounded-xl px-2.5 py-1.5"],
-  lg: ["size-14 rounded-2xl p-2 text-base", "h-14 w-36 rounded-2xl px-3 py-2"],
+  sm: ["size-8 rounded-sm p-1 text-[11px]", "h-8 w-20 rounded-sm px-1.5 py-1"],
+  md: ["size-11 rounded-md p-1.5 text-sm", "h-11 w-28 rounded-md px-2.5 py-1.5"],
+  lg: ["size-14 rounded-lg p-2 text-base", "h-14 w-36 rounded-lg px-3 py-2"],
 }
 
 /** Official mark, or initials when there is no file. Decorative: always put the name next to it. */
@@ -24,7 +24,7 @@ export function CompanyLogo({ name, size = "md", className }: { name: string; si
     <span
       className={cn(
         // Marks are drawn for a white background, so the tile stays white in dark mode too.
-        "grid shrink-0 place-items-center overflow-hidden ring-1 ring-foreground/10",
+        "grid shrink-0 grid-cols-1 grid-rows-1 place-items-center overflow-hidden ring-1 ring-foreground/10",
         mark.dark ? "bg-[#0a5c3a]" : "bg-white",
         sizes[size][mark.wide ? 1 : 0],
         className

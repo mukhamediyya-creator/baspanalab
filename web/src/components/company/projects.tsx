@@ -1,28 +1,34 @@
-import { Building2Icon, CheckIcon, ExternalLinkIcon, ScaleIcon, SearchXIcon } from "lucide-react"
+import { ExternalLinkIcon } from "@/components/icons"
 import { useState } from "react"
 import { Link } from "react-router"
 import { DemoViewers } from "@/components/company/demo-viewers"
-import { compareKey, toggleCompared, useCompared } from "@/components/company/compare-store"
+import { addFlat, chooseHouse, flatStore } from "@/components/company/compare-store"
 import type { CompanyProgram, CompanyProject, CompanyStore } from "@/components/company/types"
 import { WHATSAPP_COLOURS, WhatsAppIcon } from "@/components/company/whatsapp"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { Empty, EmptyContent, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
+import { Empty, EmptyContent, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { Field, FieldLabel, FieldTitle } from "@/components/ui/field"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
-import { COMPARE_LIMIT } from "@/core/compare.js"
+import { isOwn, OTHERS } from "@/core/compare.js"
 import { useI18n } from "@/lib/i18n"
+import { cn } from "@/lib/utils"
 
 const ALL = "all"
+
+/** A GBG development is chosen as a whole: its flat follows the rooms of the others. */
+function startComparison(key: string, company: string) {
+  if (isOwn(key)) chooseHouse(key.split(":")[0])
+  else addFlat(key)
+  flatStore.set({ company: isOwn(key) ? OTHERS[0] : company })
+}
 
 function Photo({ src, name }: { src: string; name: string }) {
   const [failed, setFailed] = useState(false)
   if (failed)
     return (
-      <div className="-mt-(--card-spacing) grid aspect-[16/10] place-items-center bg-stage text-muted-foreground" aria-hidden>
-        <Building2Icon className="size-10" />
+      <div className="grid aspect-[16/10] size-full place-items-center bg-stage text-xl font-semibold text-muted-foreground" aria-hidden>
+        {name}
       </div>
     )
   return (
@@ -31,13 +37,14 @@ function Photo({ src, name }: { src: string; name: string }) {
       alt={name}
       loading="lazy"
       decoding="async"
-      className="aspect-[16/10] w-full bg-stage object-cover"
+      className="aspect-[16/10] size-full bg-stage object-cover"
       onError={() => setFailed(true)}
     />
   )
 }
 
-function ProjectCard({
+/** One development across the full width: its picture, its facts and one clear next step. */
+function ProjectPanel({
   company,
   project,
   chat,
@@ -49,156 +56,143 @@ function ProjectCard({
   onProgram: (id: string) => void
 }) {
   const { tr } = useI18n()
-  const picked = useCompared()
-  const key = compareKey(company, project.name)
-  const compared = picked.includes(key)
+  const active = project.sale === "active"
+  const button = "h-12 text-base"
+  const whatsapp = (label: string) => (
+    <Button asChild size="lg" className={cn(button, WHATSAPP_COLOURS)}>
+      <a href={chat} target="_blank" rel="noopener noreferrer">
+        <WhatsAppIcon className="size-5" />
+        {label}
+        <span className="sr-only">: {project.name}</span>
+      </a>
+    </Button>
+  )
   return (
-    <Card className="h-full">
+    <article className="grid overflow-hidden rounded-xl bg-card ring-1 ring-border lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       {project.page ? (
-        <Link to={project.page} className="-mt-(--card-spacing) block [&>*]:mt-0">
-          <Photo src={project.image} name={project.name} />
+        <Link to={project.page} tabIndex={-1} aria-hidden className="block">
+          <Photo src={project.image} name="" />
         </Link>
       ) : (
         <Photo src={project.image} name={project.name} />
       )}
-      <CardHeader>
-        <CardTitle className={project.sale === "active" ? "text-3xl font-bold" : "text-xl font-semibold"}>
-          <h3>{project.page ? <Link to={project.page}>{project.name}</Link> : project.name}</h3>
-        </CardTitle>
-        <CardDescription>
-          {project.cityName}, {project.address}
-        </CardDescription>
-        <div className="flex flex-wrap gap-1.5 pt-1">
-          {project.sale === "active" ? (
-            <Badge className="h-6 gap-1.5">
-              <span className="size-2 rounded-full bg-current motion-safe:animate-pulse" aria-hidden />
-              {tr("Қазір сатылымда", "Сейчас в продаже", "On sale now")}
-            </Badge>
-          ) : null}
-          {project.tags?.map((tag) => (
-            <Badge key={tag} className="h-6 bg-warning-soft text-warning" variant="secondary">
-              {tag}
-            </Badge>
-          ))}
-          <Badge className={project.built ? "h-6 bg-success-soft text-success" : "h-6"} variant="secondary">
-            {project.status}
-          </Badge>
-          <Badge variant="outline" className="h-6">
-            {project.kind}
-          </Badge>
+      <div className="flex flex-col gap-6 p-6 sm:p-9">
+        <div className="flex flex-col gap-2">
+          <p className={cn("font-semibold", active || !project.built ? "text-primary" : "text-success")}>
+            {[active ? tr("Қазір сатылымда", "Сейчас в продаже", "On sale now") : project.status, project.kind].filter(Boolean).join(", ")}
+          </p>
+          <h3 className="text-3xl leading-none font-bold tracking-tight sm:text-4xl">
+            {project.page ? (
+              <Link to={project.page} className="hover:text-primary">
+                {project.name}
+              </Link>
+            ) : (
+              project.name
+            )}
+          </h3>
+          <p className="text-muted-foreground">
+            {project.cityName}, {project.address}
+          </p>
+          {active ? <DemoViewers /> : null}
         </div>
-      </CardHeader>
-      <CardContent className="flex flex-1 flex-col gap-4">
-        {project.sale === "active" ? <DemoViewers /> : null}
-        <dl className="flex flex-col gap-2">
-          {project.rows.map(({ label, value }) => (
-            <div key={label} className="flex items-baseline justify-between gap-4">
+        <dl className="flex flex-col divide-y border-y">
+          {project.rows.map(({ label, value, id }) => (
+            <div key={label} className="flex items-baseline justify-between gap-4 py-2.5">
               <dt className="shrink-0 text-muted-foreground">{label}</dt>
-              <dd className="text-right font-semibold tabular-nums">{value}</dd>
+              <dd className={cn("text-right font-semibold tabular-nums", id === "price" && "text-xl font-bold")}>{value}</dd>
             </div>
           ))}
         </dl>
-        {project.caveat ? <p className="rounded-2xl bg-warning-soft px-4 py-3 text-warning">{project.caveat}</p> : null}
-        {project.offers.length ? (
-          <div className="flex flex-col gap-2">
-            <span className="text-muted-foreground">{tr("Сатып алу тәсілдері", "Способы покупки", "Purchase options")}</span>
-            <ul className="flex flex-wrap items-center gap-1.5">
-              {project.offers.map(({ label, id }) => {
-                return (
-                  <li key={label}>
-                    {id ? (
-                      <Button variant="secondary" size="sm" className="max-md:h-11" onClick={() => onProgram(id)}>
-                        {label}
-                      </Button>
-                    ) : (
-                      <span className="inline-flex h-8 items-center rounded-4xl border px-3 text-sm max-md:h-11">{label}</span>
-                    )}
-                  </li>
-                )
-              })}
+        {project.nearby || project.tags?.length ? (
+          <p>{[project.nearby, ...(project.tags ?? []).map((tag) => `${tag}.`)].filter(Boolean).join(" ")}</p>
+        ) : null}
+        {project.caveat ? <p className="rounded-lg bg-warning-soft px-4 py-3 text-warning">{project.caveat}</p> : null}
+        <div className="flex flex-col gap-1">
+          <span className="font-semibold">{tr("Сатып алу тәсілдері", "Способы покупки", "Purchase options")}</span>
+          {project.offers.length ? (
+            <ul className="flex flex-wrap gap-x-4">
+              {project.offers.map(({ label, id }) => (
+                <li key={label}>
+                  {id ? (
+                    <button
+                      type="button"
+                      className="min-h-9 rounded-sm text-left text-primary underline decoration-primary/35 underline-offset-4 outline-none hover:decoration-primary focus-visible:ring-3 focus-visible:ring-ring max-md:min-h-11"
+                      onClick={() => onProgram(id)}
+                    >
+                      {label}
+                    </button>
+                  ) : (
+                    <span className="inline-flex min-h-9 items-center max-md:min-h-11">{label}</span>
+                  )}
+                </li>
+              ))}
             </ul>
-          </div>
-        ) : (
-          <p className="text-muted-foreground">
-            {tr("Сатып алу шарттарын нақтылаңыз", "Условия покупки уточняются", "Confirm purchase options")}
-          </p>
-        )}
-      </CardContent>
-      <CardFooter className="flex-col gap-2">
-        <Button
-          variant={compared ? "default" : "secondary"}
-          className="h-11 w-full"
-          aria-pressed={compared}
-          disabled={!compared && picked.length >= COMPARE_LIMIT}
-          onClick={() => toggleCompared(key)}
-        >
-          {compared ? <CheckIcon data-icon="inline-start" /> : <ScaleIcon data-icon="inline-start" />}
-          {compared
-            ? tr("Салыстыруда", "В сравнении", "In comparison")
-            : tr("Салыстыруға қосу", "Добавить к сравнению", "Add to comparison")}
-          <span className="sr-only">: {project.name}</span>
-        </Button>
-        {project.page ? (
-          <Button asChild className="h-11 w-full">
-            <Link to={project.page}>
-              {tr("Пәтер таңдау", "Выбрать квартиру", "Choose a flat")}
-              <span className="sr-only">: {project.name}</span>
-            </Link>
-          </Button>
-        ) : null}
-        {project.sale === "active" ? (
-          <Button asChild className={`h-11 w-full ${WHATSAPP_COLOURS}`}>
-            <a href={chat} target="_blank" rel="noopener noreferrer">
-              {tr("Брондап үлгеріңіз", "Успеть забронировать", "Book your flat")}
-              <span className="sr-only">: {project.name}</span>
-            </a>
-          </Button>
-        ) : null}
-        {project.page ? null : (
-          <Button asChild className={`h-11 w-full ${WHATSAPP_COLOURS}`}>
-            <a href={chat} target="_blank" rel="noopener noreferrer">
-              <WhatsAppIcon className="size-5" />
-              {tr("WhatsApp-та жазу", "Написать в WhatsApp", "Message on WhatsApp")}
-              <span className="sr-only">: {project.name}</span>
-            </a>
-          </Button>
-        )}
-        {project.page ? null : (
-          <Button asChild variant="outline" className="h-11 w-full">
-            <a href={project.source} target="_blank" rel="noopener noreferrer">
-              {tr("Ресми дереккөз", "Официальный источник", "Official source")}
-              <ExternalLinkIcon data-icon="inline-end" />
-              <span className="sr-only">: {project.name}</span>
-            </a>
-          </Button>
-        )}
-      </CardFooter>
-    </Card>
+          ) : (
+            <p className="text-muted-foreground">
+              {tr("Сатып алу шарттарын нақтылаңыз", "Условия покупки уточняются", "Confirm purchase options")}
+            </p>
+          )}
+        </div>
+        <div className="mt-auto flex flex-wrap gap-3">
+          {project.page ? (
+            <Button asChild size="lg" className={button}>
+              <Link to={project.page}>
+                {project.rows.some((row) => row.id === "rooms")
+                  ? tr("Пәтер таңдау", "Выбрать квартиру", "Choose a flat")
+                  : tr("Толығырақ көру", "Подробнее", "See details")}
+                <span className="sr-only">: {project.name}</span>
+              </Link>
+            </Button>
+          ) : null}
+          {active || !project.page
+            ? whatsapp(
+                active
+                  ? tr("Брондап үлгеріңіз", "Успеть забронировать", "Book your flat")
+                  : tr("WhatsApp-та жазу", "Написать в WhatsApp", "Message on WhatsApp")
+              )
+            : null}
+          {project.compare ? (
+            <Button asChild variant="outline" size="lg" className={button}>
+              <Link to="/compare" onClick={() => startComparison(project.compare!, company)}>
+                {tr("Басқалармен салыстыру", "Сравнить с другими", "Compare with others")}
+                <span className="sr-only">: {project.name}</span>
+              </Link>
+            </Button>
+          ) : null}
+          {project.page ? null : (
+            <Button asChild variant="outline" size="lg" className={button}>
+              <a href={project.source} target="_blank" rel="noopener noreferrer">
+                {tr("Ресми дереккөз", "Официальный источник", "Official source")}
+                <ExternalLinkIcon data-icon="inline-end" />
+                <span className="sr-only">: {project.name}</span>
+              </a>
+            </Button>
+          )}
+        </div>
+      </div>
+    </article>
   )
 }
 
-/** A sold-out development stays as history: muted, with no way to buy. */
-function SoldCard({ project }: { project: CompanyProject }) {
+/** A finished sale is shown with pride: full colour, one word about the result, nothing to buy.
+ *  "Commissioned" is said only of buildings GBG itself lists as commissioned. */
+function SoldProject({ project }: { project: CompanyProject }) {
   const { tr } = useI18n()
   return (
-    <Card className="h-full bg-muted/40">
-      <div className="opacity-60 grayscale">
+    <div className="flex flex-col gap-3">
+      <div className="overflow-hidden rounded-xl">
         <Photo src={project.image} name={project.name} />
       </div>
-      <CardHeader>
-        <CardTitle className="text-lg font-semibold text-muted-foreground">
-          <h3>{project.name}</h3>
-        </CardTitle>
-        <CardDescription>
+      <div>
+        <h3 className="text-xl font-bold tracking-tight">{project.name}</h3>
+        <p className="text-muted-foreground">
           {project.cityName}, {project.address}
-        </CardDescription>
-        <div className="pt-1">
-          <Badge variant="outline" className="h-6">
-            {tr("Сатылып кетті", "Продано", "Sold out")}
-          </Badge>
-        </div>
-      </CardHeader>
-    </Card>
+        </p>
+        <p className="font-semibold text-success">
+          {project.built ? tr("Объект тапсырылды", "Объект сдан", "Commissioned") : tr("Сатылып кетті", "Продано", "Sold out")}
+        </p>
+      </div>
+    </div>
   )
 }
 
@@ -271,7 +265,7 @@ export function Projects({
   const others = onSale.filter((project) => project.sale !== "active")
   const card = (project: CompanyProject) => (
     <li key={project.name}>
-      <ProjectCard company={company} project={project} chat={chatAbout(project.name)} onProgram={onProgram} />
+      <ProjectPanel company={company} project={project} chat={chatAbout(project.name)} onProgram={onProgram} />
     </li>
   )
   const available = programs.filter((item) => projects.some((project) => project.programIds.includes(item.id)))
@@ -322,16 +316,16 @@ export function Projects({
         {tr("Көрсетілді", "Показано", "Showing")}: {shown.length} / {projects.length}
       </p>
       {shown.length ? (
-        <div className="flex flex-col gap-10">
-          {featured.length ? <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{featured.map(card)}</ul> : null}
-          {others.length ? <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{others.map(card)}</ul> : null}
+        <div className="flex flex-col gap-16">
+          {featured.length ? <ul className="flex flex-col gap-8">{featured.map(card)}</ul> : null}
+          {others.length ? <ul className="flex flex-col gap-8">{others.map(card)}</ul> : null}
           {sold.length ? (
-            <section className="flex flex-col gap-4">
-              <h2 className="text-xl font-semibold">{tr("Сатылып кеткен кешендер", "Проданные комплексы", "Sold-out developments")}</h2>
-              <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <section className="flex flex-col gap-6">
+              <h2 className="text-2xl sm:text-3xl">{tr("Сатылған объектілер", "Реализованные объекты", "Completed sales")}</h2>
+              <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
                 {sold.map((project) => (
                   <li key={project.name}>
-                    <SoldCard project={project} />
+                    <SoldProject project={project} />
                   </li>
                 ))}
               </ul>
@@ -341,9 +335,6 @@ export function Projects({
       ) : (
         <Empty>
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <SearchXIcon />
-            </EmptyMedia>
             <EmptyTitle>
               {tr("Бұл сүзгіге сәйкес кешен жоқ.", "По этим фильтрам комплексов нет.", "No developments match these filters.")}
             </EmptyTitle>

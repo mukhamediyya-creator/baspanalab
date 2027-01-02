@@ -1,4 +1,4 @@
-import { ListChecksIcon, RotateCcwIcon, TriangleAlertIcon } from "lucide-react"
+import { RotateCcwIcon, TriangleAlertIcon } from "@/components/icons"
 import { useMemo, useRef, useState } from "react"
 import { EXTRA_ID, MatcherForm } from "@/components/matcher/form"
 import { MatcherResults, RulesNote } from "@/components/matcher/results"
@@ -7,7 +7,7 @@ import { Page, PageHeader } from "@/components/shared/page"
 import { PageActions } from "@/components/shared/page-actions"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
+import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { Skeleton } from "@/components/ui/skeleton"
 import { matchMortgages, validateMatcherProfile } from "@/core/matcher-engine.js"
 import { mt } from "@/core/matcher-text.js"
@@ -86,9 +86,6 @@ export default function Matcher() {
         ) : (
           <Empty className="border">
             <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <ListChecksIcon />
-              </EmptyMedia>
               <EmptyTitle>{text(evaluated ? "errors" : "empty")}</EmptyTitle>
               <EmptyDescription>{text("emptyHint")}</EmptyDescription>
             </EmptyHeader>

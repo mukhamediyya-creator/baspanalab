@@ -1,4 +1,4 @@
-import { CheckIcon, LogOutIcon } from "lucide-react"
+import { LogOutIcon } from "@/components/icons"
 import { useEffect, useRef, useState } from "react"
 import { Link } from "react-router"
 import { toast } from "sonner"
@@ -38,11 +38,10 @@ function AccountFacts() {
   ]
   return (
     <section className="flex max-w-lg flex-col gap-5 lg:pt-6">
-      <h2 className="text-2xl font-semibold tracking-tight">{tr("Тіркелгі не береді", "Что даёт аккаунт", "What an account gives you")}</h2>
-      <ul className="flex flex-col gap-4">
+      <h2 className="text-2xl sm:text-3xl">{tr("Тіркелгі не береді", "Что даёт аккаунт", "What an account gives you")}</h2>
+      <ul className="border-t-2 border-foreground">
         {facts.map((fact) => (
-          <li key={fact} className="flex items-start gap-3">
-            <CheckIcon className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
+          <li key={fact} className="border-b py-4 text-lg">
             {fact}
           </li>
         ))}

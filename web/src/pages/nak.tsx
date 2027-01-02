@@ -1,5 +1,6 @@
 import { CompanyPage, ContactLink, type Company } from "@/components/company/company-page"
 import { CONTACTS } from "@/components/company/contacts"
+import { PromotedTop } from "@/components/hub/promoted"
 import { nakPrograms, nakProjects, nakStore } from "@/components/nak/data"
 import { useI18n } from "@/lib/i18n"
 
@@ -19,6 +20,7 @@ export default function Nak() {
     site: "https://nak.kz/projects",
     siteLabel: "NAK.kz",
     ...CONTACTS.NAK,
+    top: <PromotedTop />,
     contacts: [
       [
         tr("Телефон", "Телефон", "Phone"),
@@ -27,7 +29,10 @@ export default function Nak() {
         </ContactLink>,
       ],
       [tr("Кеңсе", "Офис", "Office"), tr("Д. Қонаев көшесі, 2А", "ул. Д. Кунаева, 2А", "2A D. Kunaev Street")],
-      [tr("Екінші кеңсе", "Второй офис", "Second office"), tr("Мәңгілік Ел даңғылы, 38", "просп. Мангилик Ел, 38", "38 Mangilik El Avenue")],
+      [
+        tr("Екінші кеңсе", "Второй офис", "Second office"),
+        tr("Мәңгілік Ел даңғылы, 38", "просп. Мангилик Ел, 38", "38 Mangilik El Avenue"),
+      ],
       [
         "Email",
         <ContactLink key="mail" href="mailto:info@nak-corp.kz">

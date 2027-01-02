@@ -307,14 +307,14 @@ export const messages = {
     "Two options. One clear comparison."
   ],
   "rentIntro": [
-    "Таңдалған мерзімде жалдау мен ипотекаға жұмсалатын ақшаны салыстырыңыз.",
-    "Сравните выплаты за аренду и ипотеку за одинаковый срок.",
-    "Compare cash paid for rent and a mortgage over the same period."
+    "Екеуіне бірдей ақша жұмсасаңыз, соңында қайсысында көбірек қалатынын көріңіз.",
+    "Посмотрите, где у вас останется больше, если тратить одинаковые деньги.",
+    "See which choice leaves you with more if you spend the same money on both."
   ],
   "rentInputs": [
-    "Жалдау шарттары",
-    "Условия аренды",
-    "Rent assumptions"
+    "Жалдау",
+    "Аренда",
+    "Rent"
   ],
   "monthlyRent": [
     "Айлық жалдау ақысы",
@@ -331,40 +331,20 @@ export const messages = {
     "Рост аренды в год",
     "Annual rent increase"
   ],
-  "rentPaid": [
-    "Жалдауға барлығы",
-    "Всего на аренду",
-    "Total rent paid"
-  ],
-  "mortgagePaid": [
-    "Ипотекаға барлығы",
-    "Всего на ипотеку",
-    "Total mortgage outlay"
-  ],
   "cashDifference": [
     "Төлемдер айырмасы",
     "Разница выплат",
     "Payment difference"
   ],
-  "rentLess": [
-    "Жалдауға аз ақша жұмсалады",
-    "На аренду уйдёт меньше",
-    "Renting costs less"
+  "rentWins": [
+    "Жалдап, жинаған тиімдірек",
+    "Выгоднее снимать и откладывать",
+    "Renting and saving leaves more"
   ],
-  "mortgageLess": [
-    "Ипотекаға аз ақша жұмсалады",
-    "На ипотеку уйдёт меньше",
-    "Mortgage outlay is lower"
-  ],
-  "equal": [
-    "Төлемдер тең",
-    "Суммы выплат равны",
-    "Payments are equal"
-  ],
-  "cashChart": [
-    "Төлемдердің жиналуы",
-    "Накопленные выплаты",
-    "Cumulative payments"
+  "buyWins": [
+    "Сатып алған тиімдірек",
+    "Выгоднее купить",
+    "Buying leaves more"
   ],
   "editMortgage": [
     "Ипотека шарттарын өзгерту",
@@ -377,9 +357,9 @@ export const messages = {
     "Uses the terms from your mortgage plan"
   ],
   "rentNote": [
-    "Ипотекаға бастапқы жарна мен мерзім ішіндегі несие төлемдері кіреді. Жалдау ақысы екінші жылдан бастап өседі. Үйдің құны, қалған қарыз, жөндеу, комиссия, депозит пен инфляция есепке кірмейді.",
-    "Ипотека включает первый взнос и платежи за выбранный период. Аренда растёт со второго года. Стоимость жилья, остаток долга, ремонт, комиссии, залог и инфляция не учтены.",
-    "Mortgage outlay includes the down payment and loan payments in the chosen period. Rent increases from year two. Home value, remaining debt, maintenance, fees, rental deposit and inflation are excluded."
+    "Ай сайын екі таңдауға бірдей ақша кетеді: қайсысы арзан болса, айырмасы депозитке салынады. Сатып алғанда рәсімдеуге бағаның 1%, ұстауға жылына 1%, сатқанда 2% кетеді деп алынды. Баға, жалдау ақысы мен депозит өсімі кезең бойы тұрақты. Бұл болжам емес, есеп.",
+    "Каждый месяц на оба варианта уходят одинаковые деньги: где дешевле, там разница идёт на депозит. При покупке учтены 1% цены на оформление, 1% в год на содержание и 2% при продаже. Рост цен, аренды и депозита постоянный весь срок. Это расчёт, а не прогноз.",
+    "The same money goes to both choices each month: the cheaper one puts the difference in a deposit. Buying includes 1% of the price for paperwork, 1% a year for upkeep and 2% on sale. Price, rent and deposit growth stay constant. This is a calculation, not a forecast."
   ],
   "savingsTitle": [
     "Арманыңызға орын ашыңыз.",
@@ -582,9 +562,9 @@ export const messages = {
     "Project source"
   ],
   "catalogNote": [
-    "Тізім толық емес. Баға, әрлеу, бос пәтерлер және рұқсаттарды сатушыдан нақтылаңыз. Қызылордадағы кей жобалар каталог дерегіне сүйенеді.",
-    "Список не исчерпывающий. Уточняйте цены, отделку, наличие и разрешения у продавца. Часть проектов Кызылорды основана на данных каталога.",
-    "This directory is not exhaustive. Confirm prices, finishes, availability and permits with the seller. Some Kyzylorda entries rely on directory information."
+    "Тізім толық емес. Баға, әрлеу, бос пәтерлер және рұқсаттарды сатушыдан нақтылаңыз.",
+    "Список не исчерпывающий. Уточняйте цены, отделку, наличие и разрешения у продавца.",
+    "This directory is not exhaustive. Confirm prices, finishes, availability and permits with the seller."
   ],
   "scenariosTitle": [
     "Жоспарларыңыз бір жерде.",

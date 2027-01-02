@@ -1,4 +1,4 @@
-import { ExternalLinkIcon } from "lucide-react"
+import { ExternalLinkIcon } from "@/components/icons"
 import { useNavigate } from "react-router"
 import { AreaTile } from "@/components/listings/area-tile"
 import { calendarDay, hostName, safeUrl } from "@/components/listings/utils"
@@ -41,7 +41,7 @@ function FlatRow({ listing, largest }: { listing: Listing; largest: number }) {
         </p>
       </div>
       <div className="flex flex-col gap-1 max-lg:col-span-2 lg:text-right">
-        <p className="text-2xl font-semibold tracking-tight tabular-nums">{money(listing.price)}</p>
+        <p className="text-2xl font-bold tracking-tight tabular-nums">{money(listing.price)}</p>
         <p className="text-sm text-muted-foreground tabular-nums">{money(listing.price / listing.area)} / m²</p>
       </div>
       <div className="flex flex-wrap gap-2 max-lg:col-span-2 lg:w-44 lg:flex-col">

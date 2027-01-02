@@ -20,19 +20,6 @@ export function mortgage({price, down, rate, years}) {
     interest: Math.max(0, payment * months - principal), schedule};
 }
 
-export function rentComparison(loan, {monthly, years, growth}) {
-  const mortgageResult = mortgage(loan);
-  const rows = [{year: 0, rent: 0, mortgage: mortgageResult.deposit}];
-  let totalRent = 0;
-  for (let year = 1; year <= years; year++) {
-    totalRent += monthly * 12 * (1 + growth / 100) ** (year - 1);
-    rows.push({year, rent: totalRent, mortgage: mortgageResult.deposit +
-      mortgageResult.payment * Math.min(year * 12, mortgageResult.months)});
-  }
-  return {rent: totalRent, mortgage: rows.at(-1).mortgage, deposit: mortgageResult.deposit,
-    payments: mortgageResult.payment * Math.min(years * 12, mortgageResult.months), rows};
-}
-
 // `premium` {share, cap}: a yearly bonus on that year's contributions (Otbasy Bank state premium).
 export function savings({monthly, years, rate, initial}, premium = null) {
   // Rate is nominal annual interest, capitalised monthly. Contributions arrive at month-end.

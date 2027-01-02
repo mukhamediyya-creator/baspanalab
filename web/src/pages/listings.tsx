@@ -1,15 +1,26 @@
-import { InfoIcon, MapIcon, SearchXIcon, XIcon } from "lucide-react"
+import { InfoIcon, MapIcon, XIcon } from "@/components/icons"
 import { useMemo } from "react"
 import { Link, useSearchParams } from "react-router"
 import { FilterPanel } from "@/components/listings/filter-panel"
-import { ASTANA, clearFilters, filterListings, filterStore, projectCity, type HousingType } from "@/components/listings/filters"
+import {
+  ASTANA,
+  clearFilters,
+  filterListings,
+  filterStore,
+  isUseful,
+  MURAGER,
+  projectCity,
+  type HousingType,
+} from "@/components/listings/filters"
 import { FlatList } from "@/components/listings/flat-list"
+import { useHub } from "@/components/hub/catalog"
+import { PromotedTop } from "@/components/hub/promoted"
 import { LoadError } from "@/components/shared/load-error"
 import { ProjectList } from "@/components/listings/project-list"
 import { Page, PageHeader, SectionTitle } from "@/components/shared/page"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useContent, type Content } from "@/lib/content"
 import { useI18n } from "@/lib/i18n"
@@ -21,9 +32,6 @@ function NothingFound() {
   return (
     <Empty>
       <EmptyHeader>
-        <EmptyMedia variant="icon">
-          <SearchXIcon />
-        </EmptyMedia>
         <EmptyTitle>{t("noResults")}</EmptyTitle>
         <EmptyDescription>
           {filtered
@@ -45,16 +53,18 @@ function NothingFound() {
 function Results({ data, type }: { data: Content; type: HousingType }) {
   const { t, tr, number } = useI18n()
   const filters = filterStore.use()
+  const { data: hub } = useHub()
   const projects = useMemo(
-    () => data.projects.filter((project) => !filters.city || projectCity(project) === filters.city),
+    () => [MURAGER, ...data.projects.filter(isUseful)].filter((project) => !filters.city || projectCity(project) === filters.city),
     [data, filters.city]
   )
+  const astana = !filters.city || filters.city === ASTANA ? (hub?.projects ?? []) : []
   const flats = useMemo(() => filterListings(data.listings ?? [], filters), [data, filters])
   const resale = flats.filter((row) => row.market === "resale")
   const unclassified = flats.filter((row) => row.market !== "new" && row.market !== "resale")
   const largest = Math.max(1, ...flats.map((row) => row.area))
   const isNew = type === "new"
-  const count = isNew ? projects.length : resale.length + unclassified.length
+  const count = isNew ? projects.length + astana.length : resale.length + unclassified.length
   const filtered = !!filters.city || (!isNew && (!!filters.rooms || filters.maxPrice !== null))
 
   return (
@@ -90,7 +100,7 @@ function Results({ data, type }: { data: Content; type: HousingType }) {
       {!count ? (
         <NothingFound />
       ) : isNew ? (
-        <ProjectList projects={projects} />
+        <ProjectList projects={projects} astana={astana} />
       ) : (
         <div className="flex flex-col gap-14">
           {resale.length ? (
@@ -137,10 +147,14 @@ export default function Listings() {
   const type: HousingType = params.get("type") === "resale" ? "resale" : "new"
   const cities = useMemo(
     () =>
-      [...new Set([...(data?.projects ?? []).map(projectCity), ...(data?.listings ?? []).map((row) => row.city)])].sort((a, b) =>
-        translate(a).localeCompare(translate(b), lang)
-      ),
-    [data, lang, translate]
+      [
+        ...new Set(
+          type === "new"
+            ? [ASTANA, projectCity(MURAGER), ...(data?.projects ?? []).filter(isUseful).map(projectCity)]
+            : (data?.listings ?? []).map((row) => row.city)
+        ),
+      ].sort((a, b) => translate(a).localeCompare(translate(b), lang)),
+    [data, lang, translate, type]
   )
   return (
     <Page>
@@ -151,7 +165,18 @@ export default function Listings() {
       />
       {data ? (
         <>
-          <FilterPanel type={type} onType={(next) => setParams({ type: next })} cities={cities} />
+          <FilterPanel
+            type={type}
+            onType={(next) => {
+              // The two markets cover different cities.
+              filterStore.set({ city: "" })
+              setParams({ type: next })
+            }}
+            cities={cities}
+          />
+          <div className="pt-8">
+            <PromotedTop />
+          </div>
           <Results data={data} type={type} />
         </>
       ) : failed ? (

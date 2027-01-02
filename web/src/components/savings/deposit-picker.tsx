@@ -1,4 +1,4 @@
-import { ExternalLinkIcon } from "lucide-react"
+import { ExternalLinkIcon } from "@/components/icons"
 import { useMemo, type ReactNode } from "react"
 import { Link } from "react-router"
 import { compareDeposits, depositProduct, depositTitle, premiumTooEarly, savingsResult } from "@/components/savings/deposit"

@@ -7,3 +7,9 @@ dist/
 .env.*
 .DS_Store
 .claude/
+
+# The 3D district stays on the owner's computer
+web/src/components/gbg/city/
+web/public/city/
+scripts/city-3d.mjs
+tests/city-3d.test.mjs

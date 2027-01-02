@@ -1,4 +1,4 @@
-import { BookmarkIcon, InfoIcon } from "lucide-react"
+import { InfoIcon } from "@/components/icons"
 import { useEffect } from "react"
 import { Link } from "react-router"
 import { Page, PageHeader } from "@/components/shared/page"
@@ -6,7 +6,7 @@ import { PlanList } from "@/components/scenarios/plan-list"
 import { PlanTransfer } from "@/components/scenarios/plan-transfer"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { useI18n } from "@/lib/i18n"
 import { PLAN_LIMIT, syncPlans, usePlans, usePlanSync } from "@/lib/plans"
 
@@ -64,9 +64,6 @@ export default function Scenarios() {
       ) : (
         <Empty className="min-h-96 border">
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <BookmarkIcon />
-            </EmptyMedia>
             <EmptyTitle>{tr("Әзірге сценарий жоқ", "Сценариев пока нет", "No plans yet")}</EmptyTitle>
             <EmptyDescription>{t("emptyText")}</EmptyDescription>
           </EmptyHeader>

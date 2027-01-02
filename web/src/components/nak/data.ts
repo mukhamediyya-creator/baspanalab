@@ -1,4 +1,5 @@
 import type { CompanyFilters, CompanyProgram, CompanyProject } from "@/components/company/types"
+import { flatKey } from "@/core/compare.js"
 import { nakData } from "@/core/nak-data.js"
 import { LANGS, type I18n, type Lang } from "@/lib/i18n"
 import { createStore } from "@/lib/store"
@@ -33,6 +34,8 @@ export function nakProjects({ tr, lang, money }: Pick<I18n, "tr" | "lang" | "mon
       name: project.name,
       source: project.source,
       image: project.image,
+      // The only NAK development with published prices for 1, 2 and 3 rooms.
+      compare: project.name === "Bayaan" ? flatKey("korter-4384", 1) : undefined,
       built: project.built,
       city: "astana",
       cityName: tr("Астана", "Астана", "Astana"),

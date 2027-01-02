@@ -1,4 +1,4 @@
-import { RotateCcwIcon } from "lucide-react"
+import { RotateCcwIcon } from "@/components/icons"
 import { useMemo } from "react"
 import { depositTitle, savingsResult } from "@/components/savings/deposit"
 import { DepositInfo, DepositPicker } from "@/components/savings/deposit-picker"

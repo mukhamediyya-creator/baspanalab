@@ -1,4 +1,4 @@
-import { CircleAlertIcon, PencilIcon, Trash2Icon } from "lucide-react"
+import { CircleAlertIcon, PencilIcon, Trash2Icon } from "@/components/icons"
 import { useState, type FormEvent, type ReactNode } from "react"
 import { toast } from "sonner"
 import { errorMessage } from "@/components/admin/api"

@@ -1,5 +1,12 @@
 import { useEffect, useSyncExternalStore } from "react"
-import { ASTANA_FILTER_DEFAULTS, eligiblePrimaryOffers, filterAstanaProjects, isPortfolioProject, validateAstanaCatalog } from "@/core/astana-map-model.js"
+import {
+  ASTANA_FILTER_DEFAULTS,
+  eligiblePrimaryOffers,
+  filterAstanaProjects,
+  isPortfolioProject,
+  validateAstanaCatalog,
+} from "@/core/astana-map-model.js"
+import { isPromoted } from "@/core/hub.js"
 import { createStore } from "@/lib/store"
 
 export type Status = "building" | "completed" | "mixed" | "planned" | "unknown"
@@ -85,14 +92,35 @@ function withFacts(project: RawDevelopment): Development {
 }
 
 const catalogStore = createStore<{ data: Catalog | null; status: "idle" | "loading" | "ready" | "failed" }>({ data: null, status: "idle" })
+type Own = { id: string; name: string; price: number | null; priceDay: string | null }
+/** GBG's name and price come from its own site, which is newer than the snapshot the catalogue was built from. */
+function withOwnPrice(project: RawDevelopment, own: Own[]): RawDevelopment {
+  const fresh = isPromoted(project) ? own.find((item) => item.id === project.id) : undefined
+  if (!fresh) return project
+  const [first, ...others] = project.offers
+  const offers = first && fresh.price ? [{ ...first, priceFrom: fresh.price, priceUpdatedAt: fresh.priceDay }, ...others] : project.offers
+  return { ...project, name: fresh.name, offers }
+}
 async function loadCatalog() {
   if (catalogStore.get().status === "loading") return
   catalogStore.set({ status: "loading" })
   try {
-    const response = await fetch("/astana-projects.json")
+    const [response, own] = await Promise.all([
+      fetch("/astana-projects.json"),
+      fetch("/hub.json").then(
+        async (hub) => (hub.ok ? ((await hub.json()) as { projects: Own[] }).projects : []),
+        () => []
+      ),
+    ])
     if (!response.ok) throw new Error("catalog")
-    const data = validateAstanaCatalog(await response.json()) as Omit<Catalog, "projects"> & { projects: RawDevelopment[]; portfolio?: RawDevelopment[] }
-    catalogStore.set({ data: { ...data, projects: [...data.projects, ...(data.portfolio ?? [])].map(withFacts) }, status: "ready" })
+    const data = validateAstanaCatalog(await response.json()) as Omit<Catalog, "projects"> & {
+      projects: RawDevelopment[]
+      portfolio?: RawDevelopment[]
+    }
+    catalogStore.set({
+      data: { ...data, projects: [...data.projects, ...(data.portfolio ?? [])].map((project) => withFacts(withOwnPrice(project, own))) },
+      status: "ready",
+    })
   } catch {
     catalogStore.set({ status: "failed" })
   }
@@ -127,8 +155,9 @@ export const viewStore = createStore<{ center: [number, number] | null; zoom: nu
   zoom: null,
   selected: null,
 })
-export const compareStore = createStore<{ ids: string[]; down: number; rate: number; years: number }>({
+export const compareStore = createStore<{ ids: string[]; house: string | null; down: number; rate: number; years: number }>({
   ids: [],
+  house: null,
   down: 20,
   rate: 15,
   years: 20,

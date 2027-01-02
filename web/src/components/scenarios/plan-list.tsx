@@ -1,4 +1,4 @@
-import { Trash2Icon } from "lucide-react"
+import { Trash2Icon } from "@/components/icons"
 import { useRef } from "react"
 import { useNavigate } from "react-router"
 import { toast } from "sonner"
@@ -63,10 +63,7 @@ export function PlanList({ plans }: { plans: Plan[] }) {
             <div className="flex min-w-0 flex-col gap-1">
               <h2 className="text-lg leading-snug font-semibold wrap-anywhere">{plan.name}</h2>
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
-                <span className="inline-flex items-center gap-1.5">
-                  {tool ? <tool.icon className="size-4" aria-hidden /> : null}
-                  {tool ? pick(tool.label) : null}
-                </span>
+                <span className="inline-flex items-center gap-1.5">{tool ? pick(tool.label) : null}</span>
                 <time dateTime={plan.date}>{date(plan.date)}</time>
               </p>
             </div>

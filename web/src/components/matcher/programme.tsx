@@ -6,7 +6,7 @@ import {
   CircleQuestionMarkIcon,
   CircleXIcon,
   ExternalLinkIcon,
-} from "lucide-react"
+} from "@/components/icons"
 import type { ReactNode } from "react"
 import type { Check, MatchResult, Status } from "@/components/matcher/types"
 import { CompanyLogo } from "@/components/shared/company"

@@ -49,106 +49,74 @@
   --color-warning: var(--warning);
   --color-warning-soft: var(--warning-soft);
   --color-danger-soft: var(--danger-soft);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  /* Corners grow with the size of the thing: 5px on marks, 10px on controls, 14px on panels, 28px on the frames of the home page. */
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 7px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
+  --radius-3xl: 24px;
+  --radius-4xl: 28px;
+  /* The only shadow: a card lying on the home page. Warm, because the page is. */
+  --shadow-lift: 0 1px 2px rgb(61 28 13 / 0.07), 0 22px 36px -20px rgb(61 28 13 / 0.3);
+  --color-field: var(--field);
+  --color-track: var(--track);
+  --color-field-edge: var(--field-edge);
+  --color-chosen: var(--chosen);
+  --color-chosen-foreground: var(--chosen-foreground);
 }
 
+/* Rich warm cream, chosen by the owner. Every colour has one job, see DESIGN.md. */
 :root {
   color-scheme: light;
-  --background: #f2f7f3;
-  --foreground: #0f2f29;
-  --card: #ffffff;
-  --card-foreground: #0f2f29;
-  --popover: #ffffff;
-  --popover-foreground: #0f2f29;
-  --primary: #087c64;
+  --background: #f1e4cc;
+  --foreground: #21140a;
+  --card: #fffaf0;
+  --card-foreground: #21140a;
+  --popover: #fffaf0;
+  --popover-foreground: #21140a;
+  --field: #fffdf8;
+  --field-edge: #856a3f;
+  --track: #d9c39a;
+  --primary: #a8431a;
   --primary-foreground: #ffffff;
-  --secondary: #e3efe7;
-  --secondary-foreground: #0f3731;
-  --muted: #eaf2ec;
-  --muted-foreground: #4b665d;
-  --accent: #e3efe7;
-  --accent-foreground: #0f3731;
-  --destructive: #b3363f;
-  --border: #d8e6dc;
-  --input: #cfe0d5;
-  --ring: #087c64;
-  --chart-1: #087c64;
-  --chart-2: #d39a2d;
-  --chart-3: #8cc9ad;
-  --chart-4: #0f3731;
-  --chart-5: #b9d94c;
-  --radius: 0.75rem;
-  --brand: #0f3731;
-  --brand-foreground: #f3fbe9;
-  --brand-muted: #b4d3c6;
-  --lime: #d6f56c;
-  --lime-foreground: #143b2c;
-  --stage: #e1eee5;
-  --success: #0a6b4f;
-  --success-soft: #dff2e6;
-  --warning: #7d5208;
-  --warning-soft: #fdf0cf;
-  --danger-soft: #fbe6e7;
-  --sidebar: #ffffff;
-  --sidebar-foreground: #0f2f29;
-  --sidebar-primary: #087c64;
+  --chosen: #2b1a0e;
+  --chosen-foreground: #fff3da;
+  --secondary: #e6d4b0;
+  --secondary-foreground: #2b1a0e;
+  --muted: #ebdcbf;
+  --muted-foreground: #644c35;
+  --accent: #e6d4b0;
+  --accent-foreground: #2b1a0e;
+  --destructive: #a82530;
+  --border: #d9c6a0;
+  --input: #b79d70;
+  --ring: #a8431a;
+  --chart-1: #a8431a;
+  --chart-2: #d1901f;
+  --chart-3: #d9a06f;
+  --chart-4: #4a2a14;
+  --chart-5: #6f8a3a;
+  --brand: #3d1c0d;
+  --brand-foreground: #fff3da;
+  --brand-muted: #dcbf98;
+  --lime: #f4c86e;
+  --lime-foreground: #2b1a0e;
+  --stage: #e6d4b0;
+  --success: #2f6b2f;
+  --success-soft: #dfe9c6;
+  --warning: #7a4a00;
+  --warning-soft: #fbe3a6;
+  --danger-soft: #f8d9d2;
+  --sidebar: #fffaf0;
+  --sidebar-foreground: #21140a;
+  --sidebar-primary: #a8431a;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #e3efe7;
-  --sidebar-accent-foreground: #0f3731;
-  --sidebar-border: #d8e6dc;
-  --sidebar-ring: #087c64;
-}
-
-.dark {
-  color-scheme: dark;
-  --background: #0a1f1b;
-  --foreground: #eaf5ee;
-  --card: #112b26;
-  --card-foreground: #eaf5ee;
-  --popover: #143029;
-  --popover-foreground: #eaf5ee;
-  --primary: #4cc79f;
-  --primary-foreground: #06231c;
-  --secondary: #1c3d35;
-  --secondary-foreground: #eaf5ee;
-  --muted: #183630;
-  --muted-foreground: #a3c0b5;
-  --accent: #1f443b;
-  --accent-foreground: #eaf5ee;
-  --destructive: #f28b8f;
-  --border: #234840;
-  --input: #2b554b;
-  --ring: #4cc79f;
-  --chart-1: #4cc79f;
-  --chart-2: #e8b65a;
-  --chart-3: #2f7d66;
-  --chart-4: #cfe8dc;
-  --chart-5: #d6f56c;
-  --brand: #17503f;
-  --brand-foreground: #f3fbe9;
-  --brand-muted: #b4d3c6;
-  --lime: #d6f56c;
-  --lime-foreground: #143b2c;
-  --stage: #1a3f36;
-  --success: #7fe0b6;
-  --success-soft: #17463a;
-  --warning: #f2cc7a;
-  --warning-soft: #44360f;
-  --danger-soft: #47232a;
-  --sidebar: #112b26;
-  --sidebar-foreground: #eaf5ee;
-  --sidebar-primary: #4cc79f;
-  --sidebar-primary-foreground: #06231c;
-  --sidebar-accent: #1f443b;
-  --sidebar-accent-foreground: #eaf5ee;
-  --sidebar-border: #234840;
-  --sidebar-ring: #4cc79f;
+  --sidebar-accent: #e6d4b0;
+  --sidebar-accent-foreground: #2b1a0e;
+  --sidebar-border: #d9c6a0;
+  --sidebar-ring: #a8431a;
 }
 
 @font-face {
@@ -166,6 +134,12 @@
     @apply font-sans;
     scroll-padding-top: 6rem;
   }
+  /* A big screen is read from further away: everything grows together. */
+  @media (min-width: 80rem) {
+    html {
+      font-size: 106.25%;
+    }
+  }
   body {
     @apply bg-background text-foreground antialiased;
     font-feature-settings: "tnum" 0;
@@ -175,6 +149,11 @@
   h3 {
     text-wrap: balance;
   }
+  h1,
+  h2 {
+    font-weight: 700;
+    letter-spacing: -0.028em;
+  }
   p {
     text-wrap: pretty;
   }
@@ -182,6 +161,73 @@
     background: var(--lime);
     color: var(--lime-foreground);
   }
+}
+
+/* Basqur, the woven band that girdles a yurt and holds the home together. It opens the footer. */
+.basqur {
+  height: 2.4375rem;
+  /* The colour under the picture closes the hairline some browsers leave between its tiles. */
+  background: #a8431a url("/ornament.svg") 50% 0 / auto 100% repeat-x;
+}
+
+/* The morning sky of the home page: gold above, fading into the page below. */
+.sky {
+  background: linear-gradient(180deg, #efb158 0%, #f4c47a 34%, #f7d9a5 66%, var(--background) 100%);
+}
+.sky-panel {
+  background: linear-gradient(115deg, #f7dba8 0%, #f3bf70 55%, #eda94e 100%);
+}
+/* On a wide screen the header of the home page is a tab cut into the sky, with a strip of page colour above it. */
+@media (min-width: 85rem) {
+  .header-tab {
+    border: 0;
+    background: linear-gradient(var(--background), var(--background)) top / 100% 0.75rem no-repeat;
+    box-shadow: 0 -2px var(--background);
+    pointer-events: none;
+  }
+  .header-tab > div {
+    position: relative;
+    max-width: 71rem;
+    border-radius: 0 0 1.5rem 1.5rem;
+    background: var(--background);
+    box-shadow: 0 18px 22px -22px rgb(61 28 13 / 0.45);
+    pointer-events: auto;
+  }
+  .header-tab > div::before,
+  .header-tab > div::after {
+    content: "";
+    position: absolute;
+    /* One pixel over the strip and the tab, so no seam shows between them. */
+    top: calc(0.75rem - 1px);
+    width: calc(1.5rem + 1px);
+    height: calc(1.5rem + 1px);
+    background: radial-gradient(circle at 0 100%, transparent 1.5rem, var(--background) calc(1.5rem + 0.5px));
+  }
+  .header-tab[data-below] {
+    background: var(--background);
+    box-shadow: 0 1px var(--border);
+    pointer-events: auto;
+  }
+  .header-tab[data-below] > div {
+    box-shadow: none;
+  }
+  .header-tab > div::before {
+    right: calc(100% - 1px);
+  }
+  .header-tab > div::after {
+    left: calc(100% - 1px);
+    transform: scaleX(-1);
+  }
+}
+/* The cards of the first screen are dealt once, from behind the house to their places. */
+@keyframes deal {
+  from {
+    opacity: 0;
+    translate: var(--from, 0) 2rem;
+  }
+}
+.dealt {
+  animation: deal 700ms calc(var(--k, 0) * 90ms) cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
 @keyframes winter-light {
@@ -193,14 +239,6 @@
   to {
     transform: translate(var(--drift), 44rem);
   }
-}
-@keyframes float {
-  50% {
-    transform: translateY(-0.6rem);
-  }
-}
-.house {
-  animation: float 6s ease-in-out infinite;
 }
 .winter-light {
   animation: winter-light 1.8s ease-in-out infinite;
@@ -285,4 +323,12 @@
   [data-print="hide"] {
     display: none !important;
   }
+}
+
+/* Fields and lists need an edge that stands out from the cream (3:1). */
+:is([data-slot="input"], [data-slot="select-trigger"], [data-slot="textarea"], [data-slot="native-select"], [data-slot="input-group"]):not(
+  :focus-visible,
+  [aria-invalid="true"]
+) {
+  border-color: var(--field-edge);
 }

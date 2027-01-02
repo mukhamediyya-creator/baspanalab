@@ -1,6 +1,7 @@
 import { savingsResult } from "@/components/savings/deposit"
-import { mortgage, purchasingPower, rentComparison } from "@/core/finance.js"
-import type { Mortgage, Rent, Savings } from "@/lib/calc"
+import { buyOrRent } from "@/core/delta-w.js"
+import { mortgage, purchasingPower } from "@/core/finance.js"
+import { RENT_DEFAULTS, type Mortgage, type Rent, type Savings } from "@/lib/calc"
 import type { I18n } from "@/lib/i18n"
 import type { Plan } from "@/lib/plans"
 
@@ -25,12 +26,11 @@ export function planFigures(plan: Plan, { t, tr, money, number, years }: I18n): 
     }
   }
   if (plan.page === "rent") {
-    const values = plan.values as Rent
-    const result = rentComparison(plan.mortgage as Mortgage, values)
-    const difference = Math.round(result.mortgage) - Math.round(result.rent)
+    const values = { ...RENT_DEFAULTS, ...(plan.values as Partial<Rent>) }
+    const { delta } = buyOrRent(plan.mortgage as Mortgage, values)
     return {
-      label: t(difference > 0 ? "rentLess" : difference < 0 ? "mortgageLess" : "equal"),
-      value: money(Math.abs(difference)),
+      label: t(delta > 0 ? "buyWins" : "rentWins"),
+      value: money(Math.abs(delta)),
       details: tr(
         `${years(values.years)}, жалдау айына ${money(values.monthly)}`,
         `За ${years(values.years)}, аренда ${money(values.monthly)} в месяц`,

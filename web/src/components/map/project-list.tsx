@@ -1,11 +1,11 @@
-import { ExternalLinkIcon, MapPinIcon, SearchXIcon } from "lucide-react"
+import { ExternalLinkIcon, MapPinIcon } from "@/components/icons"
 import { memo, useState } from "react"
 import { filterStore, type Development } from "@/components/map/catalog"
 import { CompareButton } from "@/components/map/compare"
 import { StatusBadge, UnconfirmedBadge, useMapText } from "@/components/map/text"
 import { Company } from "@/components/shared/company"
 import { Button } from "@/components/ui/button"
-import { Empty, EmptyContent, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
+import { Empty, EmptyContent, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { hasMapPoint, safeSourceUrl } from "@/core/astana-map-model.js"
 import { cn } from "@/lib/utils"
 
@@ -97,9 +97,6 @@ export function ProjectList({ projects, selected, ...actions }: Actions & { proj
     return (
       <Empty>
         <EmptyHeader>
-          <EmptyMedia variant="icon">
-            <SearchXIcon />
-          </EmptyMedia>
           <EmptyTitle>{m("empty")}</EmptyTitle>
         </EmptyHeader>
         <EmptyContent>

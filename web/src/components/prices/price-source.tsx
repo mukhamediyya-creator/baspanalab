@@ -1,4 +1,4 @@
-import { CheckIcon, ExternalLinkIcon } from "lucide-react"
+import { CheckIcon, ExternalLinkIcon } from "@/components/icons"
 import type { ReactNode } from "react"
 import { calendarDay, safeUrl } from "@/components/listings/utils"
 import { SectionTitle } from "@/components/shared/page"

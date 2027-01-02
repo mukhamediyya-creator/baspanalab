@@ -1,4 +1,4 @@
-import { HouseIcon, PlusIcon, UploadIcon } from "lucide-react"
+import { PlusIcon, UploadIcon } from "@/components/icons"
 import { useState } from "react"
 import { toast } from "sonner"
 import { TextField } from "@/components/account/fields"
@@ -9,7 +9,7 @@ import { hostName, safeUrl } from "@/components/listings/utils"
 import { NumberField } from "@/components/shared/number-field"
 import { SectionTitle } from "@/components/shared/page"
 import { Button } from "@/components/ui/button"
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
+import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { Field, FieldLabel } from "@/components/ui/field"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
@@ -184,9 +184,6 @@ export function AdminListings({ listings, cities, onChanged }: { listings: Listi
       ) : (
         <Empty>
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <HouseIcon />
-            </EmptyMedia>
             <EmptyTitle>Записей пока нет</EmptyTitle>
             <EmptyDescription>Добавьте квартиру или импортируйте JSON.</EmptyDescription>
           </EmptyHeader>

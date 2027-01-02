@@ -1,6 +1,7 @@
 import { MATCHER_DEFAULTS, validateMatcherProfile } from "@/core/matcher-engine.js"
 import { changeOwner, emptySync, queueChanges, settle } from "@/core/plan-sync.js"
 import {
+  RENT_DEFAULTS,
   adoptBudget,
   matcherStore,
   mortgageStore,
@@ -183,7 +184,7 @@ export function openPlan(plan: Pick<Plan, "page" | "values" | "mortgage">) {
   if (plan.page === "mortgage") mortgageStore.set({ builtYear: null, bankId: "manual", ...(values as Partial<Mortgage>) })
   if (plan.page === "budget") adoptBudget(values)
   if (plan.page === "rent") {
-    rentStore.set(values as Rent)
+    rentStore.set({ ...RENT_DEFAULTS, ...(values as Partial<Rent>) })
     if (plan.mortgage) rentMortgageStore.set(plan.mortgage)
   }
   if (plan.page === "savings") savingsStore.set({ bankId: "manual", ...(values as Partial<Savings>) })

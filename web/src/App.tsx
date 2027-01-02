@@ -12,6 +12,7 @@ import { I18nProvider, useI18n, type Lang } from "@/lib/i18n"
 import { readSharedPlan } from "@/lib/plans"
 
 const Home = lazy(() => import("@/pages/home"))
+const Homes = lazy(() => import("@/pages/homes"))
 const Matcher = lazy(() => import("@/pages/matcher"))
 const Budget = lazy(() => import("@/pages/budget"))
 const Savings = lazy(() => import("@/pages/savings"))
@@ -22,6 +23,10 @@ const Prices = lazy(() => import("@/pages/prices"))
 const Gbg = lazy(() => import("@/pages/gbg"))
 const GbgProject = lazy(() => import("@/pages/gbg-project"))
 const Nak = lazy(() => import("@/pages/nak"))
+const Development = lazy(() => import("@/pages/development"))
+const Developers = lazy(() => import("@/pages/developers"))
+const Developer = lazy(() => import("@/pages/developer"))
+const ForDevelopers = lazy(() => import("@/pages/for-developers"))
 const Compare = lazy(() => import("@/pages/compare"))
 const Scenarios = lazy(() => import("@/pages/scenarios"))
 const Account = lazy(() => import("@/pages/account"))
@@ -122,6 +127,7 @@ export function App() {
           <Routes>
             <Route element={<Shell />}>
               <Route index element={<Home />} />
+              <Route path="homes" element={<Homes />} />
               <Route path="matcher" element={<Matcher />} />
               <Route path="budget" element={<Budget />} />
               <Route path="savings" element={<Savings />} />
@@ -132,6 +138,10 @@ export function App() {
               <Route path="gbg" element={<Gbg />} />
               <Route path="gbg/:slug" element={<GbgProject />} />
               <Route path="nak" element={<Nak />} />
+              <Route path="zhk/:slug" element={<Development />} />
+              <Route path="developers" element={<Developers />} />
+              <Route path="developers/:slug" element={<Developer />} />
+              <Route path="for-developers" element={<ForDevelopers />} />
               <Route path="compare" element={<Compare />} />
               <Route path="scenarios" element={<Scenarios />} />
               <Route path="account" element={<Account />} />
@@ -141,7 +151,6 @@ export function App() {
               <Route path="plan" element={<Navigate to="/matcher" replace />} />
               <Route path="calculator" element={<Navigate to="/budget" replace />} />
               <Route path="dashboard" element={<Navigate to="/" replace />} />
-              <Route path="developers" element={<Navigate to="/listings?type=new" replace />} />
               <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>

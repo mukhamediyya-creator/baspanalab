@@ -1,4 +1,4 @@
-import { BookmarkPlusIcon, LinkIcon, PrinterIcon } from "lucide-react"
+import { BookmarkPlusIcon, LinkIcon, PrinterIcon } from "@/components/icons"
 import { useState } from "react"
 import { Link } from "react-router"
 import { toast } from "sonner"
@@ -86,6 +86,7 @@ export function PageActions({
         </>
       ) : null}
       <Button
+        variant="outline"
         className="h-11 px-5"
         disabled={disabled}
         onClick={() => {

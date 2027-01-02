@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {deltaW,deltaWValid,breakEvenGrowth,breakEvenRate,DELTA_DEFAULTS} from '../web/src/core/delta-w.js';
+import {buyOrRent,deltaW,deltaWValid,breakEvenGrowth,breakEvenRate,DELTA_DEFAULTS} from '../web/src/core/delta-w.js';
 
 const m=v=>Math.round(v/1e3)/1e3; // million, 3 decimals
 test('base scenario reproduces the research paper numbers',()=>{
@@ -41,4 +41,20 @@ test('validation rejects empty and out-of-range inputs',()=>{
   assert.ok(deltaWValid({...DELTA_DEFAULTS,price:NaN}).includes('price'));
   assert.ok(deltaWValid({...DELTA_DEFAULTS,horizon:2.5}).length>0);
   assert.ok(deltaWValid({...DELTA_DEFAULTS,rate:-1}).includes('rate'));
+});
+test('without a budget the difference is the one any sufficient budget gives',()=>{
+  const fixed=deltaW(DELTA_DEFAULTS),free=deltaW({...DELTA_DEFAULTS,budget:null});
+  assert.ok(Math.abs(fixed.delta-free.delta)<1e-3);
+  assert.equal(free.shortfall,null);
+});
+test('payments stop once the loan is repaid',()=>{
+  const r=deltaW({...DELTA_DEFAULTS,years:5,horizon:10,budget:null});
+  assert.equal(r.debt,0);
+  assert.ok(Math.abs(r.paidBuy-(36e6*0.2+r.payment*60))<1);
+});
+test('the page calculation takes its numbers from the loan and the rent',()=>{
+  const d=DELTA_DEFAULTS,r=buyOrRent({price:d.price,down:d.downPct,rate:d.rate,years:d.years},
+    {monthly:d.rent,growth:d.rentGrowth,years:d.horizon,deposit:d.deposit,priceGrowth:d.priceGrowth});
+  assert.equal(Math.round(r.delta/1e4)/100,-12.55);
+  assert.ok(Math.abs(r.breakEven-7.212)<0.001);
 });

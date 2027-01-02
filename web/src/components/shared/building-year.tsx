@@ -1,4 +1,4 @@
-import { ChevronDownIcon } from "lucide-react"
+import { ChevronDownIcon } from "@/components/icons"
 import { NumberField } from "@/components/shared/number-field"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"

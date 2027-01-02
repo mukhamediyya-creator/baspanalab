@@ -1,7 +1,8 @@
-import { DownloadIcon, LogOutIcon } from "lucide-react"
+import { DownloadIcon, LogOutIcon } from "@/components/icons"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
 import { adminExport, checkOwner, errorMessage, signOutOwner, useOwner } from "@/components/admin/api"
+import { AdminLeads } from "@/components/admin/leads"
 import { AdminListings } from "@/components/admin/listings"
 import { AdminLogin } from "@/components/admin/login"
 import { AdminPrices } from "@/components/admin/prices"
@@ -21,12 +22,16 @@ function Dashboard() {
   const { data, failed, retry } = useContent()
   if (!data) return failed ? <LoadError onRetry={() => void retry()} /> : <Skeleton className="h-96 rounded-4xl" />
   return (
-    <Tabs defaultValue="projects">
-      <TabsList className="w-full max-w-lg group-data-horizontal/tabs:h-12">
+    <Tabs defaultValue="leads">
+      <TabsList className="w-full max-w-xl group-data-horizontal/tabs:h-12">
+        <TabsTrigger value="leads">Заявки</TabsTrigger>
         <TabsTrigger value="projects">Комплексы</TabsTrigger>
         <TabsTrigger value="prices">Цены</TabsTrigger>
         <TabsTrigger value="listings">Квартиры</TabsTrigger>
       </TabsList>
+      <TabsContent value="leads" forceMount className={PANEL}>
+        <AdminLeads />
+      </TabsContent>
       <TabsContent value="projects" forceMount className={PANEL}>
         <AdminProjects projects={data.projects} onChanged={retry} />
       </TabsContent>
@@ -73,7 +78,7 @@ export default function Admin() {
           description={
             status === "in"
               ? `${owner}. После сохранения посетители увидят изменения при открытии страницы.`
-              : "Проекты, цены по городам и каталог квартир."
+              : "Заявки, проекты, цены по городам и каталог квартир."
           }
         >
           {status === "in" ? (

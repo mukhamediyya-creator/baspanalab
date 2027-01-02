@@ -1,6 +1,22 @@
 export const gbgData = {
   "projects": [
     {
+      // Not on gbg.kz yet: from the project passport and pictures GBG shared, read on 2.1.2027. An empty field is one GBG has not given.
+      "name": "MURAGER",
+      "source": "https://gbg.kz",
+      "image": "/renders/murager/facade-1-800.webp",
+      "kind": "",
+      "status": "",
+      "area": "",
+      "floors": "5",
+      "completion": "IV квартал 2027 года",
+      "city": "almaty",
+      "address": "Alatau district, west of Sain Street and north of Monke Bi Street",
+      "programs": [],
+      "built": false,
+      "programIds": []
+    },
+    {
       "name": "KÖKJIEK",
       "source": "https://gbg.kz/en/new-residential/kokjiek",
       "image": "https://gbg.kz/storage/images/residentials/01KPSZCKJ98V5Q34ZM0YDZNXQZ.webp",

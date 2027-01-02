@@ -29,7 +29,7 @@ export function ProfileCard({ user }: { user: User }) {
           <AvatarFallback className="bg-lime text-xl font-bold text-lime-foreground">{initials}</AvatarFallback>
         </Avatar>
         <div className="flex min-w-0 flex-col gap-0.5">
-          <h2 className="text-2xl leading-tight font-semibold tracking-tight break-words">
+          <h2 className="text-2xl leading-tight font-bold tracking-tight break-words">
             {named ? `${user.firstName} ${user.lastName}` : user.username}
           </h2>
           <p className="break-words text-brand-muted">{user.username.includes("@") ? user.username : `@${user.username}`}</p>

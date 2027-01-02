@@ -1,4 +1,4 @@
-import { RotateCcwIcon, RotateCwIcon } from "lucide-react"
+import { RotateCcwIcon, RotateCwIcon } from "@/components/icons"
 import { useEffect, useRef, type ReactNode } from "react"
 import { Button } from "@/components/ui/button"
 import { drawHome, HOME_YAW, roomCount } from "@/core/home3d.js"
@@ -31,6 +31,7 @@ export function Flat3D({
   const canvas = useRef<HTMLCanvasElement>(null)
   const engine = useRef<{ show: (area: number, fit: number) => void; turn: (step: number) => void } | null>(null)
   const meter = tr("м", "м", "m")
+  const zalName = tr("Зал", "Зал", "Living room")
   const count = roomCount(area)
   const rooms =
     area < 30
@@ -57,7 +58,7 @@ export function Flat3D({
       const height = Math.round(box.height * ratio)
       if (node.width !== width || node.height !== height) Object.assign(node, { width, height })
       context.setTransform(ratio, 0, 0, ratio, 0, 0)
-      drawHome(context, box.width, box.height, { ...state, meter: (value: number) => `${number(value, 1)} ${meter}` })
+      drawHome(context, box.width, box.height, { ...state, meter: (value: number) => `${number(value, 1)} ${meter}`, zalName })
     }
     const request = () => {
       if (!frame) frame = requestAnimationFrame(tick)
@@ -123,14 +124,14 @@ export function Flat3D({
       node.removeEventListener("pointercancel", up)
       engine.current = null
     }
-  }, [meter, number])
+  }, [meter, number, zalName])
 
   useEffect(() => {
     if (Number.isFinite(area) && area > 0) engine.current?.show(area, fit ?? area)
   }, [area, fit, lang])
 
   return (
-    <figure className={cn("relative overflow-hidden rounded-3xl bg-stage", className)}>
+    <figure className={cn("relative overflow-hidden rounded-xl bg-stage", className)}>
       {caption ? (
         <figcaption className="pointer-events-none absolute top-4 left-5 z-10" aria-live="polite">
           {caption}
@@ -140,14 +141,14 @@ export function Flat3D({
         ref={canvas}
         role="img"
         aria-label={tr(
-          `${number(area)} m² пәтердің 3D көрінісі`,
-          `3D-вид квартиры ${number(area)} m²`,
-          `3D view of a ${number(area)} m² flat`
+          `${number(area)} m² пәтердің 3D көрінісі: ортасында залы, кілемі мен дастарқаны бар`,
+          `3D-вид квартиры ${number(area)} m²: зал с ковром и дастарханом`,
+          `3D view of a ${number(area)} m² flat with a carpeted living room and a low tea table`
         )}
         className={cn("block h-80 w-full cursor-grab touch-pan-y active:cursor-grabbing", canvasClassName)}
       />
       {Number.isFinite(area) && area > 0 ? (
-        <span className="pointer-events-none absolute bottom-3 left-5 rounded-4xl bg-card px-3 py-1 text-sm font-semibold text-foreground shadow-sm">
+        <span className="pointer-events-none absolute bottom-3 left-5 rounded-sm bg-card px-3 py-1 text-sm font-semibold text-foreground">
           {rooms}
         </span>
       ) : null}

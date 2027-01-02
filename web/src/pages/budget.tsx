@@ -1,4 +1,4 @@
-import { RotateCcwIcon } from "lucide-react"
+import { RotateCcwIcon } from "@/components/icons"
 import { useEffect, useMemo } from "react"
 import { Link, useLocation } from "react-router"
 import { AnimatedNumber } from "@/components/shared/animated-number"
@@ -96,13 +96,6 @@ export default function Budget() {
                 error={error("down")}
               />
             </FieldGroup>
-            <div
-              className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 rounded-3xl bg-lime px-5 py-4 text-lime-foreground"
-              aria-live="polite"
-            >
-              <span className="font-medium">{tr("Барлық мерзімде төлейсіз", "Заплатите за всё время", "You pay over the whole term")}</span>
-              <AnimatedNumber className="text-2xl font-bold" value={result?.total ?? NaN} format={money} />
-            </div>
             <BankProgramInfo value={loan} />
             <BuildingYear year={loan.builtYear} onChange={(builtYear) => set({ builtYear })} />
           </CardContent>
@@ -133,11 +126,19 @@ export default function Budget() {
               <ShareBar
                 onBrand
                 parts={[
-                  { label: t("downAmount"), value: result.deposit, text: money(result.deposit), className: "bg-lime" },
-                  { label: t("loanAmount"), value: result.principal, text: money(result.principal), className: "bg-[#5fd3a8]" },
-                  { label: t("interest"), value: result.interest, text: money(result.interest), className: "bg-[#e8b65a]" },
+                  { label: t("downAmount"), value: result.deposit, text: money(result.deposit), className: "bg-brand-foreground" },
+                  { label: t("loanAmount"), value: result.principal, text: money(result.principal), className: "bg-chart-3" },
+                  { label: t("interest"), value: result.interest, text: money(result.interest), className: "bg-lime" },
                 ]}
               />
+            ) : null}
+            {result ? (
+              <p className="flex flex-wrap items-baseline justify-between gap-x-4 border-t border-brand-foreground/20 pt-5">
+                <span className="font-semibold">
+                  {tr("Барлық мерзімде төлейсіз", "Заплатите за всё время", "You pay over the whole term")}
+                </span>
+                <AnimatedNumber className="text-2xl font-bold" value={result.total} format={money} />
+              </p>
             ) : null}
           </BrandCard>
           {result ? (
@@ -158,11 +159,11 @@ export default function Budget() {
       </section>
 
       <section
-        className="mt-16 flex flex-col items-start gap-5 rounded-4xl bg-secondary p-6 text-secondary-foreground sm:p-10 md:flex-row md:items-center md:justify-between"
+        className="mt-16 flex flex-col items-start gap-5 border-t-2 border-foreground pt-8 md:flex-row md:items-center md:justify-between"
         data-print="hide"
       >
         <div className="flex max-w-xl flex-col gap-2">
-          <h2 className="text-2xl font-semibold tracking-tight">
+          <h2 className="text-2xl sm:text-3xl">
             {tr("Қай бағдарлама сізге сәйкес келеді?", "Какая программа подходит именно вам?", "Which programme fits you?")}
           </h2>
           <p className="text-muted-foreground">
@@ -173,7 +174,7 @@ export default function Budget() {
             )}
           </p>
         </div>
-        <Button asChild size="lg">
+        <Button asChild size="lg" className="h-12 text-base">
           <Link to="/matcher">{tr("Ипотеканы іріктеу", "Подобрать ипотеку", "Match a mortgage")}</Link>
         </Button>
       </section>

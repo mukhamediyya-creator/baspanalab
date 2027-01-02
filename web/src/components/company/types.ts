@@ -14,6 +14,10 @@ export type CompanyProject = {
   tags?: string[]
   /** The page about this development on our own site, where there is one. */
   page?: string
+  /** Its flat that opens the comparison, for developments with published flat prices. */
+  compare?: string
+  /** One sentence about what is around it. */
+  nearby?: string
   city: string
   cityName: string
   address: string

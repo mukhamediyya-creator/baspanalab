@@ -18,7 +18,7 @@ export function CompareBars({ rows, format, onBrand }: { rows: CompareRow[]; for
               <AnimatedNumber className="text-xl font-bold" value={row.value} format={format} />
             </dd>
           </div>
-          <dd aria-hidden className={cn("flex h-4 overflow-hidden rounded-full", onBrand ? "bg-brand-foreground/10" : "bg-muted")}>
+          <dd aria-hidden className={cn("flex h-4 overflow-hidden rounded-sm", onBrand ? "bg-brand-foreground/10" : "bg-muted")}>
             {/* A negative part cannot be drawn, so the bar then shows the sum alone. */}
             {(row.parts.every((part) => part.value >= 0) ? row.parts : [{ ...row.parts[0], value: row.value }]).map((part) => (
               <span
