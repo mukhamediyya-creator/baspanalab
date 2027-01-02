@@ -10,7 +10,7 @@ People in Kazakhstan come here with one worry: can I afford a home, and what wil
 
 One line through the whole site: what can I pay, and which home is that? `/homes` asks it (`components/home/picker.tsx`, state in `home/picks.ts`) and answers it, with GBG on top. The first screen leads there with one gold button; by the owner's decision of 1.1.2027 it has no picker of its own.
 
-The home page follows a landing page the owner chose as a model on 1.1.2027, in our own colours. In order: `hero` (the promise over a morning sky, the house among four cards with real answers), `logos` (who sells homes in Astana, GBG first, then what we did about it), `features` (how we differ, a bento of tools that each hold a piece of their own data), `path` (four steps and the two GBG homes in a comparison table), `affordable-flat`, `figures` (what the site holds, joined by dashed lines to our mark), `start` (one call, to the GBG homes). By the owner's decision there is no list of developments, no picker, no worked matcher example, no "why trust us" block and no list of check dates on it; the dates stand on the pages of the tools. The model shows customer quotes and faces; we have none yet. Never fill that place with invented people. Every number comes from the data or from `core/site-facts.js`, which a test compares with the data, and the logos are introduced as companies that sell homes, never as clients or partners.
+The home page follows a landing page the owner chose as a model on 1.1.2027, in our own colours. In order: `hero` (the promise over a morning sky, the house among four cards with real answers), `logos` (who sells homes in Astana, GBG first, then what we did about it), `features` (how we differ, a bento of tools that each hold a piece of their own data), `path` (four steps and the two GBG homes in a comparison table), `affordable-flat`, `figures` (what the site holds, joined by dashed lines to our mark; its map of Astana is drawn in our colours from OpenStreetMap by `scripts/astana-map.mjs` and asks no outside service), `start` (one call, to the GBG homes). By the owner's decision there is no list of developments, no picker, no worked matcher example, no "why trust us" block and no list of check dates on it; the dates stand on the pages of the tools. The model shows customer quotes and faces; we have none yet. Never fill that place with invented people. Every number comes from the data or from `core/site-facts.js`, which a test compares with the data, and the logos are introduced as companies that sell homes, never as clients or partners.
 
 The drawn flat (`core/home3d.js`, plain canvas, no 3D library) is a Kazakh home: its largest room is the zal, with a carpet, a low table with korpe around it, folded korpe on a chest, a carpet and a dombyra on the wall. Furniture is in several calm colours, not one.
 
@@ -24,7 +24,7 @@ Warm cream, chosen by the owner. Tokens are in `web/src/index.css`. There is one
 |---|---|
 | `primary` | Terracotta. The one action to take next, links, the first chart series. Never a selected state |
 | `chosen` | Dark brown. Whatever is selected: toggles, tabs, language |
-| `brand` | The footer, `BrandCard` (the main answer, once per page) and two dark tiles of the home page |
+| `brand` | The footer, `BrandCard` (the main answer, once per page), two dark tiles of the home page and the name of a GBG home on a map |
 | `lime` | Gold. The one figure to remember |
 | `card`, `field` | Work panels and inputs, lighter than the page |
 | `secondary`, `muted`, `stage` | Quiet fills and picture backdrops |
@@ -68,6 +68,16 @@ shadcn rules that matter here: `FieldGroup` and `Field` for forms, `ToggleGroup`
 By the owner's decision the 3D district stays on their own computer: its code, data, script and test are listed in `.gitignore`, and `components/gbg/city-slot.tsx` shows nothing where they are missing.
 
 `components/gbg/city` shows a development among the real streets, built from OpenStreetMap (`scripts/city-3d.mjs` bakes `public/city/*.json`). The light is a real sun and sky with a day and an evening; the ground takes its colour from a Sentinel-2 picture, traffic follows the real lanes, and the development has the façades of its renders. Everything runs at the size of the screen, so keep new detail in shaders and instances, not in separate meshes. three.js loads after the visitor taps the picture, never with the page.
+
+## Map
+
+`components/map/map.css` styles all that Leaflet draws; the home page has its own drawn map (`home/city-map.tsx`). Both follow the same rules, and `tests/map-style.test.mjs` checks them:
+
+- Ground: `--map-land`, `-built`, `-wood`, `-park`, `-water`, `-street`, `-road` and `-rail` in `index.css`. `scripts/astana-map.mjs` paints with these tokens; the OpenStreetMap tiles are warmed towards them.
+- Status: terracotta (`chart-1`) is finished, gold (`chart-2`) is being built, olive (`chart-5`) is planned, always with the sign inside the pin.
+- `brand` names a GBG home, `chosen` is the development the visitor picked. Nothing else on the map is dark.
+- Corners: 5px on names, 10px on controls, 14px on the card and the legend. Groups are round because their ring is a small chart.
+- One faint shadow (`shadow-float`) for what floats over the map. Pins do not grow under the pointer, their edge darkens. A pin takes a 44px finger.
 
 ## Motion
 

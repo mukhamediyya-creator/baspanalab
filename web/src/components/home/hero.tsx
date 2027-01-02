@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react"
 import { Link } from "react-router"
 import { coverOf } from "@/components/gbg/renders"
-import { CityDots } from "@/components/home/city-map"
+import { CityMap } from "@/components/home/city-map"
 import { useOwnHomes } from "@/components/home/own-homes"
 import { House, Snow } from "@/components/home/winter-house"
 import { useMapText } from "@/components/map/text"
@@ -173,7 +173,7 @@ export function Hero() {
           from="5rem"
           className="flex items-center gap-3 p-3 max-lg:flex-col max-lg:items-start lg:absolute lg:top-[23.5rem] lg:left-24 lg:w-[16.5rem] lg:-rotate-3"
         >
-          <CityDots className="h-16 w-24 shrink-0 max-lg:h-28 max-lg:w-full" />
+          <CityMap small className="h-16 w-24 shrink-0 max-lg:h-28 max-lg:w-full" />
           <span className="leading-snug font-semibold">
             {tr("Бәрі Астана картасында тұр", "Все они на карте Астаны", "All of them on the Astana map")}
           </span>

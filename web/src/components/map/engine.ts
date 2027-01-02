@@ -69,7 +69,7 @@ export function createEngine(container: HTMLElement, options: Options) {
       const unknown = 100 - share("unknown")
       const node = document.createElement("span")
       node.className = "map-cluster"
-      node.style.background = `conic-gradient(var(--pin-completed) 0 ${completed}%, var(--pin-planned) 0 ${planned}%, var(--pin-building) 0 ${unknown}%, var(--pin-unknown) 0)`
+      node.style.background = `conic-gradient(var(--chart-1) 0 ${completed}%, var(--chart-5) 0 ${planned}%, var(--chart-2) 0 ${unknown}%, var(--muted-foreground) 0)`
       node.append(textNode("span", String(members.length)))
       const size = members.length < 10 ? 44 : members.length < 40 ? 52 : 60
       return L.divIcon({ className: "map-cluster-box", html: node, iconSize: [size, size] })

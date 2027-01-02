@@ -232,7 +232,7 @@ export function CompareTray({ projects, onShow }: { projects: Development[]; onS
     <>
       <section
         aria-label={m("cmpTitle")}
-        className="pointer-events-auto flex w-full max-w-xl items-center gap-2 rounded-4xl bg-card p-2 shadow-sm ring-1 ring-foreground/10 lg:w-fit lg:max-w-full"
+        className="pointer-events-auto flex w-full max-w-xl items-center gap-2 rounded-xl bg-card p-2 shadow-float ring-1 ring-border lg:w-fit lg:max-w-full"
       >
         <Button
           variant="ghost"
@@ -247,7 +247,7 @@ export function CompareTray({ projects, onShow }: { projects: Development[]; onS
         <span className="min-w-0 flex-1 truncate text-sm font-medium sm:hidden">{picked.map((project) => project.name).join(", ")}</span>
         <ul className="flex min-w-0 flex-1 gap-1.5 max-sm:hidden">
           {picked.map((project) => (
-            <li key={project.id} className="flex min-h-10 min-w-0 items-center rounded-3xl bg-muted px-3 has-[button]:pr-0">
+            <li key={project.id} className="flex min-h-10 min-w-0 items-center rounded-lg bg-muted px-3 has-[button]:pr-0">
               <span className="truncate text-sm font-medium">{project.name}</span>
               {ids.includes(project.id) ? (
                 <Button

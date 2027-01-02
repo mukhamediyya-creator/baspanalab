@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 import { Link } from "react-router"
-import { astanaCatalogue, CityDots } from "@/components/home/city-map"
+import { astanaCatalogue, CityMap } from "@/components/home/city-map"
 import { CompanyLogo } from "@/components/shared/company"
 import { Skeleton } from "@/components/ui/skeleton"
 import { deposits } from "@/core/deposits.js"
@@ -55,7 +55,7 @@ export function Figures() {
           <Big value={number(astanaCatalogue.total)}>
             {tr("Астанада сатылып жатқан кешен", "комплекса продаются в Астане", "developments on sale in Astana")}
           </Big>
-          <CityDots className="h-56 w-full" />
+          <CityMap className="aspect-[5/4] w-full" />
           <span className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
             <span className="flex items-center gap-2">
               <span className="size-2.5 rounded-full bg-chart-1" aria-hidden />
@@ -65,6 +65,7 @@ export function Figures() {
               <span className="size-2.5 rounded-full bg-chart-2" aria-hidden />
               {tr("Салынып жатыр", "Строятся", "Under construction")}
             </span>
+            <span className="ml-auto text-xs text-muted-foreground">© OpenStreetMap</span>
           </span>
         </Panel>
 
@@ -79,9 +80,9 @@ export function Figures() {
             {tr("ипотека бағдарламасын тексереміз", "ипотечных программ проверяем", "mortgage programmes we check")}
           </Big>
           {programmes.size ? (
-            <span className="mt-auto flex flex-col max-sm:hidden">
+            <span className="flex flex-1 flex-col max-sm:hidden">
               {[...programmes].map(([bank, count]) => (
-                <span key={bank} className={cn(row, "py-1.5")}>
+                <span key={bank} className={cn(row, "flex-1 py-1.5")}>
                   <span className="grid w-20 shrink-0 place-items-center">
                     <CompanyLogo name={bank} size="sm" />
                   </span>

@@ -72,11 +72,7 @@ export type MapText = ReturnType<typeof useMapText>
 /** The pin's colour and shape in small, always next to the status in words. */
 export function StatusMark({ status, className }: { status: Status; className?: string }) {
   return (
-    <span
-      aria-hidden
-      data-status={status}
-      className={cn("map-status-mark grid size-5 shrink-0 place-items-center rounded-full", className)}
-    >
+    <span aria-hidden data-status={status} className={cn("map-status-mark grid size-5 shrink-0 place-items-center", className)}>
       <svg viewBox="0 0 24 24" className="size-3">
         <path className="map-pin-glyph" d={PIN_GLYPHS[status]} />
       </svg>

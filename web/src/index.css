@@ -51,14 +51,16 @@
   --color-danger-soft: var(--danger-soft);
   /* Corners grow with the size of the thing: 5px on marks, 10px on controls, 14px on panels, 28px on the frames of the home page. */
   --radius-xs: 3px;
-  --radius-sm: 5px;
+  --radius-sm: var(--corner-mark);
   --radius-md: 7px;
-  --radius-lg: 10px;
-  --radius-xl: 14px;
+  --radius-lg: var(--corner-control);
+  --radius-xl: var(--corner-panel);
   --radius-2xl: 18px;
   --radius-3xl: 24px;
   --radius-4xl: 28px;
-  /* The only shadow: a card lying on the home page. Warm, because the page is. */
+  /* For what floats over the map. */
+  --shadow-float: var(--float);
+  /* A card lying on the home page. Warm, because the page is. */
   --shadow-lift: 0 1px 2px rgb(61 28 13 / 0.07), 0 22px 36px -20px rgb(61 28 13 / 0.3);
   --color-field: var(--field);
   --color-track: var(--track);
@@ -109,6 +111,22 @@
   --warning: #7a4a00;
   --warning-soft: #fbe3a6;
   --danger-soft: #f8d9d2;
+  /* Corners and the faint shadow as plain variables, for styles written outside Tailwind (the map). */
+  --corner-mark: 5px;
+  --corner-control: 10px;
+  --corner-panel: 14px;
+  --float: 0 1px 3px rgb(61 28 13 / 0.22);
+  /* The ground of the map. scripts/astana-map.mjs reads these, so the drawn map and the styles cannot drift apart. */
+  --map-land: #f3ead6;
+  --map-built: #e9dcc0;
+  --map-wood: #dbe0b8;
+  --map-park: #cbd8a0;
+  --map-water: #a5cbd8;
+  --map-water-name: #336575;
+  --map-street: #fffaf0;
+  --map-road: #fbe3ae;
+  --map-road-edge: #d9b679;
+  --map-rail: #bfa98a;
   --sidebar: #fffaf0;
   --sidebar-foreground: #21140a;
   --sidebar-primary: #a8431a;

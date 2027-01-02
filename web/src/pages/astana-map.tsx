@@ -234,7 +234,7 @@ export default function AstanaMap() {
       ) : (
         <div className="flex flex-col gap-3 px-5 pb-5" role="status" aria-label={m("loading")}>
           {[0, 1, 2, 3].map((key) => (
-            <Skeleton key={key} className="h-36 rounded-3xl" />
+            <Skeleton key={key} className="h-36 rounded-xl" />
           ))}
         </div>
       )}
@@ -253,10 +253,10 @@ export default function AstanaMap() {
           id="map-panel"
           hidden={desktop && !panel}
           aria-label={tr("Табылған ЖК тізімі", "Список найденных ЖК", "List of developments")}
-          className="relative z-10 min-h-0 bg-card max-lg:order-2 max-lg:-mt-7 max-lg:rounded-t-4xl max-lg:border-t max-lg:pb-4 lg:border-r"
+          className="relative z-10 min-h-0 bg-card max-lg:order-2 max-lg:-mt-7 max-lg:rounded-t-xl max-lg:border-t max-lg:pb-4 lg:border-r"
         >
           <div ref={listTop} className="absolute top-0 h-px w-full" aria-hidden />
-          <span aria-hidden className="mx-auto mt-3 block h-1.5 w-11 rounded-full bg-border lg:hidden" />
+          <span aria-hidden className="mx-auto mt-3 block h-1.5 w-11 rounded-sm bg-border lg:hidden" />
           {desktop ? (
             <ScrollArea inert={open} className="h-full *:data-[slot=scroll-area-viewport]:[&>div]:block!">
               {list}
@@ -304,7 +304,7 @@ export default function AstanaMap() {
           />
           <Button
             variant="secondary"
-            className="absolute top-1/2 left-0 h-16 w-7 -translate-y-1/2 rounded-l-none bg-card px-0 shadow-sm max-lg:hidden"
+            className="absolute top-1/2 left-0 h-16 w-7 -translate-y-1/2 rounded-l-none bg-card px-0 shadow-float max-lg:hidden"
             aria-label={m("togglePanel")}
             aria-expanded={panel}
             aria-controls="map-panel"
@@ -315,7 +315,7 @@ export default function AstanaMap() {
           {data ? (
             <Legend
               projects={projects}
-              className="pointer-events-none absolute bottom-4 left-4 flex-col gap-1.5 rounded-3xl bg-card/95 px-4 py-3 shadow-sm ring-1 ring-foreground/10 max-lg:hidden"
+              className="pointer-events-none absolute bottom-4 left-4 flex-col gap-1.5 rounded-xl bg-card px-4 py-3 shadow-float ring-1 ring-border max-lg:hidden"
             />
           ) : null}
         </div>
@@ -327,7 +327,7 @@ export default function AstanaMap() {
           )}
         >
           {mapHidden && !desktop ? (
-            <Button className="pointer-events-auto h-11 shadow-sm" onClick={backToMap}>
+            <Button className="pointer-events-auto h-11 shadow-float" onClick={backToMap}>
               <MapIcon data-icon="inline-start" />
               {tr("Картаға оралу", "К карте", "Back to the map")}
             </Button>
